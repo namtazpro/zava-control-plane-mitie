@@ -138,8 +138,10 @@ FUNCTIONS: dict[str, Function] = {
         display="Revenue",
         operator_surface="account-director",
         # Phase 4 IP5 graduates the synthetic ``lead-to-cash`` meta-workflow.
+        # Mitie FM overlay adds ``bid-go-no-go`` and ``mobilisation`` stubs.
         owns_domains=("lead-to-cash", "account-onboarding",
-                      "client-renewal", "new-business-pipeline-scrub"),
+                      "client-renewal", "new-business-pipeline-scrub",
+                      "bid-go-no-go", "mobilisation"),
         ambient_agents=(),
         kpis=("pipeline-coverage", "win-rate", "arr-growth-pct", "nrr"),
         # D1 (pitch-d1): regional_account_lead → account_manager → coordinator.
@@ -157,9 +159,13 @@ FUNCTIONS: dict[str, Function] = {
     ),
     "ops": Function(
         name="ops",
-        display="Operations",
+        display="Service Delivery",
         operator_surface="change-manager",
-        owns_domains=("crisis-response",),
+        # Mitie FM overlay: SOC + SHEQ + engineering + helpdesk stubs.
+        owns_domains=("crisis-response",
+                      "soc-shift-handover", "hs-safety-walk",
+                      "riddor-incident-report",
+                      "reactive-work-order", "ppm-cycle"),
         ambient_agents=(),
         kpis=("on-time-delivery-pct", "cycle-time", "incident-rate", "cost-per-unit"),
         # D1 (pitch-d1): change_manager → program_manager → project_manager → delivery_lead.
@@ -176,9 +182,11 @@ FUNCTIONS: dict[str, Function] = {
     ),
     "legal": Function(
         name="legal",
-        display="Legal",
+        display="Legal & Regulatory",
         operator_surface="general-counsel",
-        owns_domains=("contract-review", "privacy-dpia"),
+        # Mitie FM overlay: quality + sustainability disclosure stubs live under legal.
+        owns_domains=("contract-review", "privacy-dpia",
+                      "iso-audit-cycle", "secr-csrd-tcfd-disclosure"),
         ambient_agents=(),
         kpis=("contract-cycle-time", "litigation-exposure",
               "policy-coverage-pct", "dpia-on-time-pct"),
@@ -316,9 +324,10 @@ FUNCTIONS: dict[str, Function] = {
     ),
     "customer-success": Function(
         name="customer-success",
-        display="Customer Success",
+        display="Client Success",
         operator_surface="account-director",
-        owns_domains=(),
+        # Mitie FM overlay: QBR cadence owned by client-facing side.
+        owns_domains=("client-qbr",),
         ambient_agents=(),
         kpis=("nps", "gross-retention-pct", "expansion-arr-pct", "csat"),
         # D1 (pitch-d1): cs_director → cs_account_director → cs_manager → cs_specialist.
