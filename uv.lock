@@ -5872,7 +5872,7 @@ wheels = [
 ]
 
 [[package]]
-name = "zava-control-plane-py"
+name = "zava-control-plane-mitie-py"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
