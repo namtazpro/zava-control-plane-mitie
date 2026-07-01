@@ -65,9 +65,9 @@ const fxRates: Record<string, number> = {
 };
 
 const recharges: Recharge[] = [
-  { id: "IC-5001", from_company: "ZAVA-UK", to_company: "ZAVA-DE", amount: 14_200.00, currency: "EUR", memo: "Shared agency — Q1 split", created_at: iso("2026-04-03") },
-  { id: "IC-5002", from_company: "ZAVA-US", to_company: "ZAVA-JP", amount: 22_500.00, currency: "USD", memo: "Tokyo launch — central support", created_at: iso("2026-04-12") },
-  { id: "IC-5003", from_company: "ZAVA-DE", to_company: "ZAVA-ES", amount: 4_800.00, currency: "EUR", memo: "Translation services pass-through", created_at: iso("2026-04-20") },
+  { id: "IC-5001", from_company: "MITIE-UK", to_company: "MITIE-DE", amount: 14_200.00, currency: "EUR", memo: "Shared agency — Q1 split", created_at: iso("2026-04-03") },
+  { id: "IC-5002", from_company: "MITIE-US", to_company: "MITIE-JP", amount: 22_500.00, currency: "USD", memo: "Tokyo launch — central support", created_at: iso("2026-04-12") },
+  { id: "IC-5003", from_company: "MITIE-DE", to_company: "MITIE-ES", amount: 4_800.00, currency: "EUR", memo: "Translation services pass-through", created_at: iso("2026-04-20") },
 ];
 
 const accruals: Accrual[] = [];

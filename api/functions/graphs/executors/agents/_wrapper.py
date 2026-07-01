@@ -42,7 +42,7 @@ from api.functions.graphs.executors.agents.runtime import _get_runtime, LLMRunti
 
 _SKILLS_DIR = Path(__file__).resolve().parents[4] / "server" / "skills"
 SKILLS_DIR = _SKILLS_DIR
-_tracer = trace.get_tracer("zava.agents.finance")
+_tracer = trace.get_tracer("mitie.agents.finance")
 _MAX_RESPONSE_EVENT_BYTES = 4096
 
 
@@ -208,9 +208,9 @@ def _make_session_otel_bridge(
                     except Exception:
                         args = str(args)
                 span = _tracer.start_span(f"tool.{name}", context=parent_ctx)
-                span.set_attribute("zava.tool.name", str(name))
+                span.set_attribute("mitie.tool.name", str(name))
                 if call_id:
-                    span.set_attribute("zava.tool.call_id", str(call_id))
+                    span.set_attribute("mitie.tool.call_id", str(call_id))
                     open_spans[call_id] = span
                     open_meta[call_id] = {
                         "name": str(name), "args": args, "started_at": time.monotonic(),
@@ -336,13 +336,13 @@ async def run_agent_session(
         span.set_attribute("gen_ai.request.model", model)
         span.set_attribute("gen_ai.agent.name", agent_name)
         if skill_label:
-            span.set_attribute("zava.skill", skill_label)
+            span.set_attribute("mitie.skill", skill_label)
         # 2026-05-05: workflow_id stamped so Foundry Tracing can filter
         # spans by workflow. Span attribute → App Insights customDimensions.
         if workflow_id:
             span.set_attribute("workflow.id", workflow_id)
-            span.set_attribute("zava.workflow.id", workflow_id)
-        span.set_attribute("zava.tools.count", len(tools))
+            span.set_attribute("mitie.workflow.id", workflow_id)
+        span.set_attribute("mitie.tools.count", len(tools))
         if attachments:
             span.set_attribute("gen_ai.attachments.count", len(attachments))
 

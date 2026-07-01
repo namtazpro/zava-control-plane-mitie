@@ -9,7 +9,7 @@ the simulator ramp loop.
 Underlying mechanism: each script POSTs to the existing
 `/api/simulator/*` inject endpoints, lets the simulator settle for a
 few seconds, then calls `make snapshot-save NAME=<scenario>` (which
-delegates to `scripts/zava-snapshot.py`). The bundle lands in
+delegates to `scripts/mitie-snapshot.py`). The bundle lands in
 `data/snapshots/<scenario>.tgz`.
 
 ## Build flow (one-time, demo prep)

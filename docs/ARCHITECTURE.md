@@ -964,22 +964,22 @@ single-tenant state, unauthenticated write surfaces, or LLM cost that
 the live stack carries. Spec:
 [`docs/superpowers/specs/2026-05-22-public-replay-landing-design.md`](superpowers/specs/2026-05-22-public-replay-landing-design.md).
 The verify deployment at
-`https://zava-zava-verify-fruocco.thankfulsand-2576b58e.swedencentral.azurecontainerapps.io/`
+`https://mitie-mitie-verify-fruocco.thankfulsand-2576b58e.swedencentral.azurecontainerapps.io/`
 runs in this mode.
 
 ### 14.1 Three modes, one codebase
 
-Selected via `ZAVA_MODE`:
+Selected via `MITIE_MODE`:
 
 | Mode | Boots | Used for |
 |---|---|---|
 | `live` (default) | Full stack: governance, FM, ambient dispatcher, simulator, persona responder, durable callbacks. | Local dev (`make up`). |
-| `record` (implicit) | Same as `live` plus the `Recorder` is attached via `ZAVA_RECORD_TO=/path/to/tape.tar.gz`. Driven by [`scripts/record_tape.sh`](../scripts/record_tape.sh). | Capturing a tape. |
-| `replay` | Lifespan branches into `Player` + read-only middleware; FM / dispatcher / cadence loops / persona responder all skipped. Requires `ZAVA_TAPE_PATH`. | Public verify deploy. |
+| `record` (implicit) | Same as `live` plus the `Recorder` is attached via `MITIE_RECORD_TO=/path/to/tape.tar.gz`. Driven by [`scripts/record_tape.sh`](../scripts/record_tape.sh). | Capturing a tape. |
+| `replay` | Lifespan branches into `Player` + read-only middleware; FM / dispatcher / cadence loops / persona responder all skipped. Requires `MITIE_TAPE_PATH`. | Public verify deploy. |
 
 [`api/server/services/replay/mode.py`](../api/server/services/replay/mode.py)
 is the only consumer of those env vars; `api/server/main.py:67` raises
-on `ZAVA_MODE=replay` without a tape path.
+on `MITIE_MODE=replay` without a tape path.
 
 ### 14.2 Tape format
 
@@ -1012,7 +1012,7 @@ Tapes shipped today: `tapes/landing-2h-20260522-1710.tar.gz` (the 4MB
 ### 14.3 Recorder
 
 [`api/server/services/replay/recorder.py`](../api/server/services/replay/recorder.py),
-attached to the FastAPI lifespan when `ZAVA_RECORD_TO` is set
+attached to the FastAPI lifespan when `MITIE_RECORD_TO` is set
 ([`main.py` ~line 285](../api/server/main.py)):
 
 1. Warms up the live stack so the t=0 snapshot is populated (so the
@@ -1025,7 +1025,7 @@ attached to the FastAPI lifespan when `ZAVA_RECORD_TO` is set
    call) into `mutations.ndjson` via the in-process `mutation_bus`
    ([`mutation_bus.py`](../api/server/services/replay/mutation_bus.py)).
 5. On graceful shutdown, tars everything under
-   `ZAVA_RECORD_TO`.
+   `MITIE_RECORD_TO`.
 
 ### 14.4 Player
 
@@ -1074,11 +1074,11 @@ copies the venv, the SPA bundles, the baked-in tape
 [`entrypoint.sh`](../deploy/entrypoint.sh). nginx routes `/` → client,
 `/blueprint/` → essay, `/portal/` → portal, `/api/*` + `/internal/*` →
 uvicorn on `127.0.0.1:80`. Env defaults set in the image:
-`ZAVA_MODE=replay`, `ZAVA_TAPE_PATH=/app/tape/tape.tar.gz`,
+`MITIE_MODE=replay`, `MITIE_TAPE_PATH=/app/tape/tape.tar.gz`,
 `LLM_RUNTIME=fake`, `PERSIST_DATA=false`.
 
 Infra: [`infra/main.bicep`](../infra/main.bicep) + modules; deployed
-with `azd up` against the `zava-verify-fruocco` environment. The bicep
+with `azd up` against the `mitie-verify-fruocco` environment. The bicep
 supports two RBAC paths — the standard `AcrPull` assignment via UAMI,
 and a Contributor-only fallback that uses ACR admin credentials when
 the deploying principal can't grant role assignments.

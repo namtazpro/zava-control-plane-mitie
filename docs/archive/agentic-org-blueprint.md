@@ -22,14 +22,14 @@ phase, in `plan/archive/feature-agentic-org-phase-N-*.md`.
   derived back-ref at boot. Boot validator catches orphans.
 - **Tenancy dropped entirely.** Each customer gets a forked repo. No
   `TenantState`, no `data/portal/graph/<tenant>.kuzu`, no per-tenant
-  paths. Removes a whole layer of complexity from every phase. **Zava is
+  paths. Removes a whole layer of complexity from every phase. **Mitie is
   the canonical reference org we build out.**
 - Decision id: **ULID per decision**, persisted; idempotency dedupe at
   write-time keyed on `(workflow_id, phase, persona_role)` so re-emits
   don't double-write.
 - Trigger model: bus + cypher + cadence as discriminated union, confirmed.
 - compose-domain catalogue: per-customer repo fork, not per-tenant in one
-  process. Zava domains are the canonical catalogue.
+  process. Mitie domains are the canonical catalogue.
 - PersonaTree lives on `FUNCTIONS` registry in Phase 3, confirmed.
 - **POC1 and POC2 deprioritised.** We push on with synthetic / fleet
   journeys only. Entity projections are not authored for `expense-claim`
@@ -74,7 +74,7 @@ organisation*, not a manual stitch across N isolated `payload: dict`s.
 When we say "digital clone" we mean: the substrate exposes the same surface
 area a CEO would query about a real org, and it can simulate forward (run
 workflows, watch ambient signals, fire on cadence) the same way the real
-org operates. **Zava is the org we are cloning** — one codebase, one
+org operates. **Mitie is the org we are cloning** — one codebase, one
 canonical org. EasyJet/GSK/Unilever each get a fork when we go customer.
 
 ---
@@ -661,7 +661,7 @@ sub-orchestrator calls instead of agent graphs.
 ## 7. Single-tenant — one repo per org
 
 We do not run multiple customer organisations in the same process. Each
-customer (Zava, EasyJet, GSK, Unilever, …) gets its own forked repo with
+customer (Mitie, EasyJet, GSK, Unilever, …) gets its own forked repo with
 its own canonical `FUNCTIONS` + `DOMAINS` + entity graph.
 
 This means we can:
@@ -670,16 +670,16 @@ This means we can:
 - Use one `kpis.sqlite` per repo.
 - Customise `FUNCTIONS` per customer in their fork (EasyJet has crew
   rostering and irops; Unilever has trade promo and demand planning;
-  Zava has the 13 synthetic-journey domains we author here).
+  Mitie has the 13 synthetic-journey domains we author here).
 
 The catalogue of domains (compose-domain briefs in
 `docs/superpowers/specs/`) is **per-fork**. The compose-domain skill
 itself is **shared mechanism**. Forks diverge on what they author; they
 share how it's authored.
 
-Zava is the canonical reference fork — the one we build out top-down
+Mitie is the canonical reference fork — the one we build out top-down
 through the 4 phases below. Customer-specific forks happen later, by
-copying Zava and overlaying.
+copying Mitie and overlaying.
 
 ---
 
@@ -785,7 +785,7 @@ Plan: `plan/archive/feature-agentic-org-phase-4-ceo-fm.md`
 - Strategic workflows (FY close, board-prep) — composed via compose-domain
   v4 like any other domain, but with `function: ceo`.
 
-**Done means:** the org-clone is end-to-end. The blueprint shows Zava
+**Done means:** the org-clone is end-to-end. The blueprint shows Mitie
 running on cadences, FMs alerting, meta-workflows firing across functions,
 the CEO-FM producing a daily brief from real data the substrate generated
 overnight.
@@ -798,7 +798,7 @@ overnight.
 |---|---|---|
 | 1 | Graph engine | **KuzuDB** — embedded property graph, MIT, Cypher 9, file-backed at `data/portal/entity_graph.kuzu` |
 | 2 | Function source of truth | **`FUNCTIONS` owns domain lists; `Domain.function` derived back-ref at boot; orphan validator** |
-| 3 | Tenancy | **Dropped.** One repo per customer. Zava is canonical. |
+| 3 | Tenancy | **Dropped.** One repo per customer. Mitie is canonical. |
 | 4 | Decision id | **ULID per decision, persisted; reflector dedupes on `(workflow_id, phase, persona_role)`** |
 | 5 | Ambient trigger shapes | **Bus + Cypher + Cadence as discriminated union** |
 | 6 | Domain catalogue | **Per-fork.** Shared compose-domain mechanism, per-customer briefs. |

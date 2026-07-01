@@ -94,7 +94,7 @@ export function PolicyRipple({ enabled = true }: { enabled?: boolean }) {
             <div
               key={delayMs}
               data-testid="policy-ripple-ring"
-              className="zava-policy-ripple"
+              className="mitie-policy-ripple"
               style={{
                 position: "absolute",
                 top: "50%",
@@ -106,14 +106,14 @@ export function PolicyRipple({ enabled = true }: { enabled?: boolean }) {
                 borderRadius: "50%",
                 boxShadow: `0 0 18px ${r.color}`,
                 opacity: 0,
-                animation: `zavaPolicyRipple ${RIPPLE_MS}ms ease-out ${delayMs}ms forwards`,
+                animation: `mitiePolicyRipple ${RIPPLE_MS}ms ease-out ${delayMs}ms forwards`,
               }}
             />
           ))}
         </div>
       ))}
       <style>{`
-        @keyframes zavaPolicyRipple {
+        @keyframes mitiePolicyRipple {
           0%   { width: 8vmin;   height: 8vmin;   opacity: 0.85; }
           60%  { opacity: 0.55; }
           100% { width: 220vmin; height: 220vmin; opacity: 0; }

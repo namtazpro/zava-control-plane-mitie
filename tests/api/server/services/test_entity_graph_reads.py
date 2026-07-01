@@ -49,7 +49,7 @@ def _seed_two_persons_and_org(graph: EntityGraph) -> None:
         EntityWrite(
             kind="Organisation",
             id="ORG-1",
-            attrs={"name": "Zava"},
+            attrs={"name": "Mitie"},
             source_workflows=("WF-A", "WF-B"),
         )
     )
@@ -76,7 +76,7 @@ def test_get_returns_organisation_when_id_resolves_there(graph: EntityGraph) -> 
     node = graph.get("ORG-1")
     assert node is not None
     assert node["_label"] == "Organisation"
-    assert node["name"] == "Zava"
+    assert node["name"] == "Mitie"
 
 
 def test_get_returns_none_when_id_does_not_exist(graph: EntityGraph) -> None:

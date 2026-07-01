@@ -1,7 +1,7 @@
-# Zava Living Simulator — Tiny digital twin of an agency
+# Mitie Living Simulator — Tiny digital twin of an agency
 
 > **Status:** Locked v2 — scope refined by user 2026-05-11  
-> **Goal:** Build a **small but absolutely real** Zava agency simulator: an autonomous control plane you can spin up, leave running for hours, and come back to find that things have actually happened — workflows interfering with each other through shared entities, precedents accumulating, the org observably learning and optimising itself.  
+> **Goal:** Build a **small but absolutely real** Mitie agency simulator: an autonomous control plane you can spin up, leave running for hours, and come back to find that things have actually happened — workflows interfering with each other through shared entities, precedents accumulating, the org observably learning and optimising itself.  
 > **Owner:** TBD
 
 ## 0. What we are actually building (the philosophy)
@@ -29,18 +29,18 @@ You start it on Monday morning, walk away, come back at lunch, and the system ha
 - "Brand X's campaign Y went over budget by £4,200 at 11:42; the budget-variance ambient agent caught it and spawned an exception-claim workflow."
 - "Sub-workflow chain depth reached 4 (account-onboarding → MSA → DPIA → onboarding-it-access)."
 
-**Tiny doesn't mean toy.** A 100-person Zava with this property set is more impressive than a 100k-person Unilever fake.
+**Tiny doesn't mean toy.** A 100-person Mitie with this property set is more impressive than a 100k-person Unilever fake.
 
 ## 1. Locked decisions (2026-05-11)
 
 | # | Question | Decision | Implication |
 |---|---|---|---|
-| 1 | Vertical priority | **Agency/Holdings only** (Zava is a small but real creative agency holding) | One pack, deep |
+| 1 | Vertical priority | **Agency/Holdings only** (Mitie is a small but real creative agency holding) | One pack, deep |
 | 2 | Multi-tenant vs fork-per-pack | **One pack per fork/branch** | No multi-tenant primitive needed |
 | 3 | Fixture format | **Programmatic-only + Kuzu snapshot files** | Generated, not hand-edited |
 | 4 | Mock framework | **Hand-crafted** | Each new system mock is its own ~200-line TS file |
 | 5 | Persona DSL | **Keep YAML + `exec()`/`eval()`** | PoC-acceptable security debt; documented |
-| 6 | Branding | **Zava** (no real customer branding) | All naming stays "Zava" |
+| 6 | Branding | **Mitie** (no real customer branding) | All naming stays "Mitie" |
 | 7 | **Demo scale** | **Tiny-but-absolutely-real** (~100 employees, ~50 vendors, ~10 brands, ~5 subsidiaries, ~25 in-flight workflows, ~3,000 entities, ~10,000 edges) | Cosmic lens stays smooth on a laptop |
 | 8 | **Demo philosophy** | **Living simulator** — emphasise concurrency, feedback loops, longitudinal observability over volume | Pass criteria measured in **emergent behaviour**, not entity counts |
 
@@ -50,7 +50,7 @@ You start it on Monday morning, walk away, come back at lunch, and the system ha
 |---|---:|---|
 | Employees (Person) | **~100** | Every one named, photographed, in an org chart, with a personality knob |
 | Vendors / freelancers (Org) | **~50** | Named — production houses, freelancers, software, ad-tech, research, talent |
-| Subsidiaries (Org) | **~5** | "Zava Creative", "Zava Media", "Zava Production", "Zava Data", "Zava Group" |
+| Subsidiaries (Org) | **~5** | "Mitie Creative", "Mitie Media", "Mitie Production", "Mitie Data", "Mitie Group" |
 | Holding clients (Org) | **~6** | Top 6 holding-level clients |
 | Brands (new entity kind) | **~10** | 1–3 brands per holding client |
 | Campaigns / Pitches / MediaPlans | **~30 / ~15 / ~10** | Mix of in-flight, recent-won, recent-lost |
@@ -120,7 +120,7 @@ Tracks A and B are still the foundation. Tracks H, I, J are **the new headline**
 
 ### Track B — Data fabric & generated entity baseline (P0, scale)
 
-Generator that produces the small-but-real Zava org from a typed `DataPack(...)` config. Per locked decision #3, no hand-edited JSON.
+Generator that produces the small-but-real Mitie org from a typed `DataPack(...)` config. Per locked decision #3, no hand-edited JSON.
 
 | ID | Title | Output |
 |---|---|---|
@@ -162,7 +162,7 @@ Generator that produces the small-but-real Zava org from a typed `DataPack(...)`
 |---|---|
 | e1 | New entity kinds: **Brand, Campaign, Pitch, MediaPlan, Subsidiary** + rels (BRAND_OF, CAMPAIGN_FOR, EXECUTED_BY, SUPPLIED_BY, PITCH_FOR, RESULTED_IN, PART_OF) |
 | e2 | Entity projections for the new agency-specific domains in c3 |
-| e3 | 5 named subsidiaries under Zava Group ("Zava Creative", "Zava Media", "Zava Production", "Zava Data", "Zava Group") |
+| e3 | 5 named subsidiaries under Mitie Group ("Mitie Creative", "Mitie Media", "Mitie Production", "Mitie Data", "Mitie Group") |
 | e4 | Realistic agency KPIs surfaced on the HUD (win-rate %, billable utilisation, gross profit per brand, client churn, time-to-launch, freelancer mix %, intercompany recharge volume) |
 | e5 | Cross-functional cadenced rituals (weekly pitch review, monthly client P&L, quarterly creative awards, annual budget setting, new-business pipeline scrub) |
 | e6 | "Network effect" panel showing holding-level views across the 5 subsidiaries (which subsidiary owns which brand, which talent moves between agencies, which clients overlap) |
@@ -307,7 +307,7 @@ The simulator is "pitch-ready" when, after **booting cold and running for 1 hour
 3. Cosmic lens stays at >30 fps with the demo dataset loaded.
 4. Every persona that appears in the demo has a name, role, photo, and 2-line bio.
 5. ~25 workflows in flight at boot, hard visual cap with overflow indicator.
-6. Naming stays "Zava" throughout.
+6. Naming stays "Mitie" throughout.
 
 ### Concurrency (Property 1)
 7. **At least 5 entities** (1+ vendor, 1+ brand, 1+ person, 1+ period, 1+ subsidiary) are touched by **3 or more workflows** during a 1-hour run.

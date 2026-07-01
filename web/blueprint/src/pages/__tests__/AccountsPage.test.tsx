@@ -6,7 +6,7 @@ import { AccountsPage } from "../AccountsPage";
 const SUMMARY = {
   accounts: [
     { id: "ACC-6010", code: "6010", name: "Production cost — external",
-      type: "expense", total_gbp: 154300, row_count: 47, cost_centres: ["CC-zava-creative"] },
+      type: "expense", total_gbp: 154300, row_count: 47, cost_centres: ["CC-mitie-creative"] },
     { id: "ACC-4100", code: "4100", name: "Revenue — media commission",
       type: "revenue", total_gbp: 88200, row_count: 23, cost_centres: [] },
   ],
@@ -18,7 +18,7 @@ beforeEach(() => {
     if (u.includes("/by-brand")) {
       return new Response(JSON.stringify({
         brands: [{ brand_id: "BRAND-aurora", brand_name: "Aurora",
-                   client_name: "Zava Creative", total_gbp: 9999, row_count: 3 }],
+                   client_name: "Mitie Creative", total_gbp: 9999, row_count: 3 }],
       }), { status: 200, headers: { "Content-Type": "application/json" } });
     }
     return new Response(JSON.stringify(SUMMARY), {

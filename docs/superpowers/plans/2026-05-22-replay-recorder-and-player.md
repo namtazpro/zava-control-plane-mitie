@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Add `ZAVA_MODE=record` to capture a tape of live substrate activity, `ZAVA_MODE=replay` to load + replay a tape at wall-clock pace, and a read-only middleware that blocks all writes in replay mode. Visitors get a header badge + a 3-second restart banner on loop. Locally proven; cloud deploy is Plan C.
+**Goal:** Add `MITIE_MODE=record` to capture a tape of live substrate activity, `MITIE_MODE=replay` to load + replay a tape at wall-clock pace, and a read-only middleware that blocks all writes in replay mode. Visitors get a header badge + a 3-second restart banner on loop. Locally proven; cloud deploy is Plan C.
 
 **Architecture:** Tape is a gzip-tar containing `meta.json`, `snapshot_t0/*.json` (REST-shaped state at recording start), `events.ndjson` (bus events with `t` seconds-since-start), `mutations.ndjson` (state deltas). Recorder taps the EventBus and a new MutationBus; Player loads the snapshot into in-memory stores, ticks events at real-time pace, applies mutations on cue, on EOT emits a banner event, sleeps 3 s, re-hydrates from t=0.
 
@@ -77,7 +77,7 @@
 - `scripts/record_tape.sh`
 
 - [ ] Entrypoint: imports `app_state` (triggers init), constructs Recorder, registers SIGINT/SIGTERM handlers, enforces a minimum duration. CLI args: `--out`, `--min-seconds`.
-- [ ] Shell script: parses `DURATION=5m|30m|2h` env var → seconds; exports `DEMO_LOUD=1 DREAM_PASS_DEMO_CADENCE_SECONDS=180 DREAM_PASS_TRIGGER_BACKLOG=5 MEMORY_DOMAINS=hiring ZAVA_APP_SHA=$(git rev-parse --short HEAD)`; runs the entrypoint via `uv run python`.
+- [ ] Shell script: parses `DURATION=5m|30m|2h` env var → seconds; exports `DEMO_LOUD=1 DREAM_PASS_DEMO_CADENCE_SECONDS=180 DREAM_PASS_TRIGGER_BACKLOG=5 MEMORY_DOMAINS=hiring MITIE_APP_SHA=$(git rev-parse --short HEAD)`; runs the entrypoint via `uv run python`.
 - [ ] Smoke: `DURATION=10s OUT=tapes/test.tar.gz scripts/record_tape.sh`; SIGINT after 12 s; `tar tzf tapes/test.tar.gz` shows the expected layout.
 - [ ] Commit: `feat(replay): scripts/record_tape.sh`.
 
@@ -116,16 +116,16 @@
 - [ ] Implement: asyncio task loop. Maintain `events_remaining` deque and `mutations_remaining` deque. Sleep until next `t`, apply mutation (if mutation's `t` is the smallest), or emit event (if event's `t` is smallest). Expose `current_t()`, `meta`, `stop()`.
 - [ ] Commit: `feat(replay): Player with loop`.
 
-### Task 3.4: `ZAVA_MODE=replay` wiring
+### Task 3.4: `MITIE_MODE=replay` wiring
 
 **Files (create/modify):**
 - `api/server/services/replay/mode.py` — `is_replay()` helper.
 - `api/server/state.py` — gate cadence loops + simulator + persona insight/sweep loops on `not is_replay()`.
-- `api/server/main.py` — in lifespan, if `is_replay()`, build TapeLoader from `ZAVA_TAPE_PATH`, hydrate, start Player task; teardown cancels the task.
+- `api/server/main.py` — in lifespan, if `is_replay()`, build TapeLoader from `MITIE_TAPE_PATH`, hydrate, start Player task; teardown cancels the task.
 
-- [ ] Test: with `ZAVA_MODE=replay`, the simulator's autonomous loop does not start; the Player task does start.
-- [ ] Smoke: `ZAVA_MODE=replay ZAVA_TAPE_PATH=tapes/test.tar.gz uv run uvicorn api.server.main:app --port 3199`; `curl /api/workflows` returns the snapshot's workflows; `curl -N /api/blueprint/stream` shows replayed events.
-- [ ] Commit: `feat(replay): ZAVA_MODE=replay boots Player + disables write loops`.
+- [ ] Test: with `MITIE_MODE=replay`, the simulator's autonomous loop does not start; the Player task does start.
+- [ ] Smoke: `MITIE_MODE=replay MITIE_TAPE_PATH=tapes/test.tar.gz uv run uvicorn api.server.main:app --port 3199`; `curl /api/workflows` returns the snapshot's workflows; `curl -N /api/blueprint/stream` shows replayed events.
+- [ ] Commit: `feat(replay): MITIE_MODE=replay boots Player + disables write loops`.
 
 ---
 
@@ -202,10 +202,10 @@
 
 This phase is operator-driven (Artur on the MacBook Pro). Output is a single committed tape file used by Plan C.
 
-- [ ] **5-minute smoke** — `DURATION=5m OUT=tapes/smoke.tar.gz scripts/record_tape.sh`. Verify locally: `ZAVA_MODE=replay ZAVA_TAPE_PATH=tapes/smoke.tar.gz uv run uvicorn api.server.main:app --port 3199`, open `:3199`, confirm restart banner at ~5 min.
+- [ ] **5-minute smoke** — `DURATION=5m OUT=tapes/smoke.tar.gz scripts/record_tape.sh`. Verify locally: `MITIE_MODE=replay MITIE_TAPE_PATH=tapes/smoke.tar.gz uv run uvicorn api.server.main:app --port 3199`, open `:3199`, confirm restart banner at ~5 min.
 - [ ] **30-minute recording** — same.
 - [ ] **2-hour landing tape** — `DURATION=2h OUT=tapes/landing.tar.gz scripts/record_tape.sh`.
-- [ ] If `landing.tar.gz` > 25 MB, push to Azure Blob and set `ZAVA_TAPE_URL` in the container (Plan C will pull on boot). Otherwise commit directly.
+- [ ] If `landing.tar.gz` > 25 MB, push to Azure Blob and set `MITIE_TAPE_URL` in the container (Plan C will pull on boot). Otherwise commit directly.
 - [ ] Commit: `tape: 2h landing recording $(date -u +%Y%m%d)`.
 
 ---
@@ -213,7 +213,7 @@ This phase is operator-driven (Artur on the MacBook Pro). Output is a single com
 ## Done criteria
 
 - `scripts/record_tape.sh` produces valid tapes at 5 min / 30 min / 2 h durations.
-- `ZAVA_MODE=replay ZAVA_TAPE_PATH=... uvicorn ...` boots and serves a fully-clickable read-only operator UI.
+- `MITIE_MODE=replay MITIE_TAPE_PATH=... uvicorn ...` boots and serves a fully-clickable read-only operator UI.
 - In replay mode, every write returns 403 with the friendly message; the front-end shows a toast.
 - The badge is visible in replay mode; on EOT the restart banner shows for 3 s and the loop continues.
 - All pre-existing tests still pass; new tests cover all six replay services + the middleware + the endpoint.

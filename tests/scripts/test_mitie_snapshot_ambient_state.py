@@ -1,9 +1,9 @@
 """Pitch-j7: persistent ambient + learning state across restarts.
 
 These tests cover the round-trip of the ``ambient_state.json`` sidecar
-inside the zava-snapshot bundle.
+inside the mitie-snapshot bundle.
 
-We import ``scripts/zava-snapshot.py`` with ``REPO_ROOT`` pinned to a
+We import ``scripts/mitie-snapshot.py`` with ``REPO_ROOT`` pinned to a
 ``tmp_path`` so the live ``data/portal/entity_graph.kuzu`` is never
 touched. The ambient-state targets are the *real* in-process modules,
 because the dump/restore protocol is wired by import path — that is the
@@ -21,11 +21,11 @@ import kuzu
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SCRIPT_PATH = REPO_ROOT / "scripts" / "zava-snapshot.py"
+SCRIPT_PATH = REPO_ROOT / "scripts" / "mitie-snapshot.py"
 
 
 # Mirror of the modules wired into the snapshot bundle (kept in sync
-# with ``AMBIENT_STATE_MODULES`` in scripts/zava-snapshot.py).
+# with ``AMBIENT_STATE_MODULES`` in scripts/mitie-snapshot.py).
 AMBIENT_MODULES = (
     "api.server.services.ambient_agents.auto_block_rule_learner",
     "api.server.services.classifier_cache",
@@ -38,7 +38,7 @@ AMBIENT_MODULES = (
 
 
 def _load_snapshot_module(monkeypatch, fake_root: Path):
-    spec = importlib.util.spec_from_file_location("zava_snapshot_j7", SCRIPT_PATH)
+    spec = importlib.util.spec_from_file_location("mitie_snapshot_j7", SCRIPT_PATH)
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
     spec.loader.exec_module(module)
@@ -116,7 +116,7 @@ def test_save_then_restore_rolls_back_learned_state(fake_repo):
 
     vendor_block_watcher._BLOCKED_VENDORS.add("VND-9")
     brand_budget_watcher._BUDGET_EXCEPTIONS_FIRED.add(("brand-acme", "2025-01"))
-    subsidiary_capacity_watcher._WATCHER._seen.add(("ORG-zava-media", 14))
+    subsidiary_capacity_watcher._WATCHER._seen.add(("ORG-mitie-media", 14))
 
     assert mod.cmd_save("morning") == 0
 
@@ -128,7 +128,7 @@ def test_save_then_restore_rolls_back_learned_state(fake_repo):
     auto_block_rule_learner._INSTALLED.add("VND-DRIFT")
     vendor_block_watcher._BLOCKED_VENDORS.add("VND-DRIFT")
     brand_budget_watcher._BUDGET_EXCEPTIONS_FIRED.add(("brand-drift", "2025-99"))
-    subsidiary_capacity_watcher._WATCHER._seen.add(("ORG-zava-data", 23))
+    subsidiary_capacity_watcher._WATCHER._seen.add(("ORG-mitie-data", 23))
 
     assert mod.cmd_restore("morning") == 0
 
@@ -153,7 +153,7 @@ def test_save_then_restore_rolls_back_learned_state(fake_repo):
     assert brand_budget_watcher._BUDGET_EXCEPTIONS_FIRED == {
         ("brand-acme", "2025-01")
     }
-    assert subsidiary_capacity_watcher._WATCHER._seen == {("ORG-zava-media", 14)}
+    assert subsidiary_capacity_watcher._WATCHER._seen == {("ORG-mitie-media", 14)}
 
 
 # ---------------------------------------------------------------------------

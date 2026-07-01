@@ -16,7 +16,7 @@ export type PanelId =
 // Filtered out on read so they don't keep panels permanently hidden.
 const RETIRED_IDS = new Set<string>(["vital-signs"]);
 
-const STORAGE_KEY = "zava.hud.hidden";
+const STORAGE_KEY = "mitie.hud.hidden";
 
 // Default-visible panels at first load. Anything added after a user hid it
 // stays hidden until they un-hide it.
@@ -44,7 +44,7 @@ function writeHidden(s: Set<PanelId>) {
     /* ignore */
   }
   // Notify other instances of the hook in the same window.
-  window.dispatchEvent(new CustomEvent("zava-panel-visibility"));
+  window.dispatchEvent(new CustomEvent("mitie-panel-visibility"));
 }
 
 export function usePanelVisibility() {
@@ -52,10 +52,10 @@ export function usePanelVisibility() {
 
   useEffect(() => {
     const reload = () => setHidden(readHidden());
-    window.addEventListener("zava-panel-visibility", reload);
+    window.addEventListener("mitie-panel-visibility", reload);
     window.addEventListener("storage", reload);
     return () => {
-      window.removeEventListener("zava-panel-visibility", reload);
+      window.removeEventListener("mitie-panel-visibility", reload);
       window.removeEventListener("storage", reload);
     };
   }, []);

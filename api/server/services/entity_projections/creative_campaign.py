@@ -46,7 +46,7 @@ def project(workflow: Workflow) -> list[EntityWrite | RelWrite | DecisionWrite]:
     campaign_id = f"CAMPAIGN-{workflow.id}"
     mediaplan_id = f"MEDIAPLAN-{workflow.id}"
     brand_id = f"BRAND-{slug(client_brand)}"
-    zava_creative_id = "ORG-zava-creative"
+    mitie_creative_id = "ORG-mitie-creative"
     sw = (workflow.id,)
 
     asset_extra = {
@@ -100,7 +100,7 @@ def project(workflow: Workflow) -> list[EntityWrite | RelWrite | DecisionWrite]:
             source_workflows=sw,
         ),
         RelWrite(src_id=campaign_id, rel="CAMPAIGN_FOR", dst_id=brand_id),
-        RelWrite(src_id=campaign_id, rel="EXECUTED_BY", dst_id=zava_creative_id),
+        RelWrite(src_id=campaign_id, rel="EXECUTED_BY", dst_id=mitie_creative_id),
     ]
 
     for jur in jurisdictions:

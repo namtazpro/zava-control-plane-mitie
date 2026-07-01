@@ -2,7 +2,7 @@
 # Record a replay tape with the substrate fully alive (DEMO_LOUD on).
 #
 # Boots the full demo stack via scripts/boot-demo.sh with
-# ZAVA_RECORD_TO=$OUT exported, so the FastAPI lifespan attaches a
+# MITIE_RECORD_TO=$OUT exported, so the FastAPI lifespan attaches a
 # Recorder that subscribes to the SAME bus the Functions host + Fleet
 # Manager + simulator are firing on. After $DURATION the boot-demo
 # process tree is sent SIGTERM and the lifespan teardown finalises the
@@ -45,11 +45,11 @@ export SIMULATOR_RAMP_AVG_INTERVAL_SECONDS="${SIMULATOR_RAMP_AVG_INTERVAL_SECOND
 # trigger ONE explicit dream pass below to also produce lessons.
 export DREAM_PASS_TRIGGER_BACKLOG=999
 export MEMORY_DOMAINS=hiring
-export ZAVA_APP_SHA="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
-export ZAVA_RECORD_TO="$OUT"
+export MITIE_APP_SHA="$(git rev-parse --short HEAD 2>/dev/null || echo unknown)"
+export MITIE_RECORD_TO="$OUT"
 # Default 40s warmup so the t=0 snapshot has seeded workflows AND the
 # memory seed batches + explicit dream pass complete BEFORE snapshot.
-export ZAVA_RECORD_WARMUP_S="${ZAVA_RECORD_WARMUP_S:-40}"
+export MITIE_RECORD_WARMUP_S="${MITIE_RECORD_WARMUP_S:-40}"
 # Force in-memory FallbackMemory during recording so seeded working
 # memories persist even if the Azure OpenAI / GitHub Copilot quota is
 # exhausted (Mem0 silently drops writes when its LLM embed calls
@@ -60,13 +60,13 @@ export AZURE_OPENAI_EMBED_DEPLOYMENT=""
 
 mkdir -p "$(dirname "$OUT")"
 ABS_OUT="$(cd "$(dirname "$OUT")" && pwd)/$(basename "$OUT")"
-export ZAVA_RECORD_TO="$ABS_OUT"
+export MITIE_RECORD_TO="$ABS_OUT"
 
 # The recorder only arms AFTER warmup, so extend the boot-demo lifetime
 # so the user gets DURATION of actual captured activity.
-TOTAL_SECS=$(( SECS + ${ZAVA_RECORD_WARMUP_S%.*} + 5 ))
+TOTAL_SECS=$(( SECS + ${MITIE_RECORD_WARMUP_S%.*} + 5 ))
 
-echo "[record_tape] DURATION=${DURATION} (${SECS}s) WARMUP=${ZAVA_RECORD_WARMUP_S}s OUT=${ABS_OUT} APP_SHA=${ZAVA_APP_SHA}"
+echo "[record_tape] DURATION=${DURATION} (${SECS}s) WARMUP=${MITIE_RECORD_WARMUP_S}s OUT=${ABS_OUT} APP_SHA=${MITIE_APP_SHA}"
 echo "[record_tape] booting full demo stack with recorder attached (total runtime: ${TOTAL_SECS}s)..."
 
 # Run boot-demo in the background. boot-demo.sh already installs
@@ -107,7 +107,7 @@ trap request_stop INT TERM
 seed_memories() {
   # Wait for warmup + 3s grace so the Recorder is armed and listening
   # on the bus when memory mutations land.
-  sleep "$(( ${ZAVA_RECORD_WARMUP_S%.*} + 3 ))" || return 0
+  sleep "$(( ${MITIE_RECORD_WARMUP_S%.*} + 3 ))" || return 0
   # Wait for the FastAPI port to actually accept connections.
   for _ in $(seq 1 30); do
     if curl -s -o /dev/null -w "%{http_code}" http://localhost:3101/api/replay/meta 2>/dev/null | grep -q "^200$"; then
@@ -165,7 +165,7 @@ seed_memories &
 # decide the gate, durable.step.completed fires, the next phase runs,
 # and we get a continuous river of completions in the tape.
 auto_resolve_hitl() {
-  sleep "$(( ${ZAVA_RECORD_WARMUP_S%.*} + 10 ))" || return 0
+  sleep "$(( ${MITIE_RECORD_WARMUP_S%.*} + 10 ))" || return 0
   for _ in $(seq 1 30); do
     if curl -s -o /dev/null -w "%{http_code}" http://localhost:3101/api/replay/meta 2>/dev/null | grep -q "^200$"; then
       break

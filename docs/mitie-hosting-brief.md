@@ -1,24 +1,24 @@
-# Hosting the Zava Agentic Substrate in Your Azure — A One-Page Brief
+# Hosting the Mitie Agentic Substrate in Your Azure — A One-Page Brief
 
-**Audience:** any delivery partner or internal platform team standing up the Zava control plane in a customer's (or their own) Azure tenant for evaluation purposes.
+**Audience:** any delivery partner or internal platform team standing up the Mitie control plane in a customer's (or their own) Azure tenant for evaluation purposes.
 
 **Bottom line:** don't write anything. The recipe already exists as a published skill. This brief lists the small set of prerequisites you must provision in the target tenant and points you at the canonical instructions.
 
 ## The recipe is already written — use it
 
-The MS GBB skills catalogue ships a three-skill pipeline. Overview & visuals: <https://aiappsgbb.github.io/awesome-gbb/zava/>
+The MS GBB skills catalogue ships a three-skill pipeline. Overview & visuals: <https://aiappsgbb.github.io/awesome-gbb/mitie/>
 
 | Order | Skill | Purpose | Wall clock |
 |---|---|---|---|
 | 1 (optional) | `research-company` | Profile a target company from its public footprint into an `org-brief.yaml` | 15–40 min |
 | 2 (optional) | `compose-org` | Fork the substrate into a customer-branded clone (rebrand, named ELT, vertical entity kinds, vertical workflow stubs) | 30–60 min |
-| 3 (required) | **`zava-workspace-deploy`** | `azd up` the substrate (branded or generic) to Azure Container Apps | ~10 min |
+| 3 (required) | **`mitie-workspace-deploy`** | `azd up` the substrate (branded or generic) to Azure Container Apps | ~10 min |
 
 Skip steps 1–2 if a generic-looking demo is fine. Run them if you want the workspace to look like the customer's org.
 
 **Skills repo:** <https://github.com/aiappsgbb/awesome-gbb>
-**Deploy skill:** `skills/zava-workspace-deploy/SKILL.md`
-**Substrate repo:** <https://github.com/arturcrmbot/zava-control-plane>
+**Deploy skill:** `skills/mitie-workspace-deploy/SKILL.md`
+**Substrate repo:** <https://github.com/arturcrmbot/zava-control-plane-mitie>
 
 ## What the deploy skill creates (workload-scoped, one resource group)
 
@@ -49,11 +49,11 @@ The deploy skill mandates the **`azure-tenant-isolation`** skill (also in `aweso
 
 1. Install `az` ≥ 2.60, `azd` (Azure Developer CLI), Docker, Node 20, Python 3.13, `uv`.
 2. Clone `aiappsgbb/awesome-gbb`; follow the `azure-tenant-isolation` skill once per workstation.
-3. Provision shared infra (items 2–4 above) in the target subscription. Standard `az` commands or a small Bicep are fine; this is one-off and not Zava-specific.
+3. Provision shared infra (items 2–4 above) in the target subscription. Standard `az` commands or a small Bicep are fine; this is one-off and not Mitie-specific.
 4. (Optional, recommended for customer-facing demos) Run `research-company` then `compose-org` to produce a branded fork of the substrate.
-5. Clone `arturcrmbot/zava-control-plane` (or the branded fork from step 4).
-6. Follow `skills/zava-workspace-deploy/SKILL.md` step by step:
-   - `azd init` + `azd env new zava`
+5. Clone `arturcrmbot/zava-control-plane-mitie` (or the branded fork from step 4).
+6. Follow `skills/mitie-workspace-deploy/SKILL.md` step by step:
+   - `azd init` + `azd env new mitie`
    - `azd env set …` for ACR / App Insights / LLM endpoint values (full ~80-var reference in `.env.azd.example` in the repo).
    - `azd up` → ~10 min on first run.
 7. Smoke-test via the health / workflow / SSE `curl` commands at the bottom of the skill.

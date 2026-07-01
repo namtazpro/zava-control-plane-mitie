@@ -38,11 +38,11 @@ export function MetaSkill() {
               extend the substrate after we leave (see{" "}
               <a
                 className="footer__link"
-                href="https://aiappsgbb.github.io/zava-constellation/"
+                href="https://aiappsgbb.github.io/mitie-constellation/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                zava-constellation
+                mitie-constellation
               </a>
               {" "}for the companion pipeline).
             </p>

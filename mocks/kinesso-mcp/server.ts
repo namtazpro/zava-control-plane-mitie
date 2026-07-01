@@ -48,15 +48,15 @@ const audiences: Audience[] = [
 ];
 
 const cleanRooms: CleanRoom[] = [
-  { clean_room_id: "cr-001", name: "Zava × Northwind Grocers — loyalty overlap", parties: ["zava-data", "northwind-grocers"], brand_id: "brand-northwind-grocers", created_at: "2026-04-08T09:12:00Z", approved_query_ids: ["q-001", "q-002"] },
-  { clean_room_id: "cr-002", name: "Zava × Fabrikam Fashion — measurement", parties: ["zava-data", "fabrikam-fashion"], brand_id: "brand-fabrikam-fashion", created_at: "2026-04-15T14:30:00Z", approved_query_ids: ["q-003"] },
-  { clean_room_id: "cr-003", name: "Zava × Contoso Finance — propensity", parties: ["zava-data", "contoso-finance"], brand_id: "brand-contoso-finance", created_at: "2026-04-22T11:05:00Z", approved_query_ids: [] },
+  { clean_room_id: "cr-001", name: "Mitie × Northwind Grocers — loyalty overlap", parties: ["mitie-data", "northwind-grocers"], brand_id: "brand-northwind-grocers", created_at: "2026-04-08T09:12:00Z", approved_query_ids: ["q-001", "q-002"] },
+  { clean_room_id: "cr-002", name: "Mitie × Fabrikam Fashion — measurement", parties: ["mitie-data", "fabrikam-fashion"], brand_id: "brand-fabrikam-fashion", created_at: "2026-04-15T14:30:00Z", approved_query_ids: ["q-003"] },
+  { clean_room_id: "cr-003", name: "Mitie × Contoso Finance — propensity", parties: ["mitie-data", "contoso-finance"], brand_id: "brand-contoso-finance", created_at: "2026-04-22T11:05:00Z", approved_query_ids: [] },
 ];
 
 const queries: CleanRoomQuery[] = [
-  { query_id: "q-001", clean_room_id: "cr-001", sql: "SELECT COUNT(*) FROM overlap WHERE loyalty_tier='gold'", submitted_by: "planner@zava.example", submitted_at: "2026-04-08T10:01:00Z", status: "approved", result: { row_count: 1, aggregate: { overlap_count: 38_400 } } },
-  { query_id: "q-002", clean_room_id: "cr-001", sql: "SELECT region, COUNT(*) FROM overlap GROUP BY region", submitted_by: "planner@zava.example", submitted_at: "2026-04-09T08:44:00Z", status: "approved", result: { row_count: 4, aggregate: { london: 14_200, manchester: 9_800, leeds: 6_400, glasgow: 8_000 } } },
-  { query_id: "q-003", clean_room_id: "cr-002", sql: "SELECT COUNT(*) FROM exposed_buyers WHERE campaign='ss26'", submitted_by: "measurement@zava.example", submitted_at: "2026-04-16T16:20:00Z", status: "approved", result: { row_count: 1, aggregate: { exposed_buyers: 51_200 } } },
+  { query_id: "q-001", clean_room_id: "cr-001", sql: "SELECT COUNT(*) FROM overlap WHERE loyalty_tier='gold'", submitted_by: "planner@mitie.example", submitted_at: "2026-04-08T10:01:00Z", status: "approved", result: { row_count: 1, aggregate: { overlap_count: 38_400 } } },
+  { query_id: "q-002", clean_room_id: "cr-001", sql: "SELECT region, COUNT(*) FROM overlap GROUP BY region", submitted_by: "planner@mitie.example", submitted_at: "2026-04-09T08:44:00Z", status: "approved", result: { row_count: 4, aggregate: { london: 14_200, manchester: 9_800, leeds: 6_400, glasgow: 8_000 } } },
+  { query_id: "q-003", clean_room_id: "cr-002", sql: "SELECT COUNT(*) FROM exposed_buyers WHERE campaign='ss26'", submitted_by: "measurement@mitie.example", submitted_at: "2026-04-16T16:20:00Z", status: "approved", result: { row_count: 1, aggregate: { exposed_buyers: 51_200 } } },
 ];
 
 const app = express();

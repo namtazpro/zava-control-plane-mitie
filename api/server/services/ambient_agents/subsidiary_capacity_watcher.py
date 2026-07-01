@@ -30,14 +30,14 @@ log = logging.getLogger(__name__)
 # Per-subsidiary headcount, mirroring ``_SUBSIDIARY_META`` in
 # ``api.server.data_fabric.pack``. Duplicated here so the watcher does
 # not pay the cost of importing the data-fabric pack on boot. The
-# holding (``ORG-zava-group``) is intentionally absent — utilisation is
+# holding (``ORG-mitie-group``) is intentionally absent — utilisation is
 # tracked per operating subsidiary, not the parent. Override via the
 # ``headcounts`` constructor kwarg in tests.
 DEFAULT_SUBSIDIARY_HEADCOUNTS: dict[str, int] = {
-    "ORG-zava-creative":   20,
-    "ORG-zava-media":      20,
-    "ORG-zava-production": 20,
-    "ORG-zava-data":       20,
+    "ORG-mitie-creative":   20,
+    "ORG-mitie-media":      20,
+    "ORG-mitie-production": 20,
+    "ORG-mitie-data":       20,
 }
 
 # Threshold above which a new pitch trips the no_capacity exception.

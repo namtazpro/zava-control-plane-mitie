@@ -5,14 +5,14 @@ from pathlib import Path
 
 import pytest
 
-from api.server.data_fabric.pack import DataPack, build_zava_pack
+from api.server.data_fabric.pack import DataPack, build_mitie_pack
 from api.server.services.entity_graph import EntityGraph
 
 
-def test_build_zava_pack_defaults():
-    pack = build_zava_pack()
+def test_build_mitie_pack_defaults():
+    pack = build_mitie_pack()
     assert isinstance(pack, DataPack)
-    assert pack.name == "zava"
+    assert pack.name == "mitie"
     assert pack.seed == 42
     assert pack.fiscal_year == 2026
     assert pack.employee_count == 100
@@ -25,7 +25,7 @@ def test_build_zava_pack_defaults():
 
 
 def test_materialise_writes_full_graph(tmp_path: Path):
-    pack = build_zava_pack()
+    pack = build_mitie_pack()
     result = pack.materialise(tmp_path / "g.kuzu")
 
     assert result["fiscal_year"] == 2026
@@ -44,7 +44,7 @@ def test_materialise_writes_full_graph(tmp_path: Path):
 
 
 def test_materialised_graph_reopens_with_positive_counts(tmp_path: Path):
-    pack = build_zava_pack()
+    pack = build_mitie_pack()
     pack.materialise(tmp_path / "g.kuzu")
 
     fresh = EntityGraph(tmp_path / "g.kuzu")
@@ -60,8 +60,8 @@ def test_materialised_graph_reopens_with_positive_counts(tmp_path: Path):
 
 
 def test_materialised_subsidiaries_have_part_of_edges(tmp_path: Path):
-    """4 of 5 subsidiaries PART_OF the ORG-zava-group holding org."""
-    pack = build_zava_pack()
+    """4 of 5 subsidiaries PART_OF the ORG-mitie-group holding org."""
+    pack = build_mitie_pack()
     pack.materialise(tmp_path / "g.kuzu")
 
     fresh = EntityGraph(tmp_path / "g.kuzu")
@@ -74,13 +74,13 @@ def test_materialised_subsidiaries_have_part_of_edges(tmp_path: Path):
         fresh.close()
 
     assert len(rows) == 4, rows
-    assert all(r["holding"] == "ORG-zava-group" for r in rows), rows
-    assert "ORG-zava-group" not in {r["sub"] for r in rows}, rows
+    assert all(r["holding"] == "ORG-mitie-group" for r in rows), rows
+    assert "ORG-mitie-group" not in {r["sub"] for r in rows}, rows
 
 
 def test_materialise_is_deterministic(tmp_path: Path):
-    a = build_zava_pack().materialise(tmp_path / "a.kuzu")
-    b = build_zava_pack().materialise(tmp_path / "b.kuzu")
+    a = build_mitie_pack().materialise(tmp_path / "a.kuzu")
+    b = build_mitie_pack().materialise(tmp_path / "b.kuzu")
     assert a["node_count"] == b["node_count"]
     assert a["edge_count"] == b["edge_count"]
     assert a["generator_summary"] == b["generator_summary"]
@@ -88,7 +88,7 @@ def test_materialise_is_deterministic(tmp_path: Path):
 
 def test_materialise_idempotent_overwrites_existing(tmp_path: Path):
     target = tmp_path / "g.kuzu"
-    pack = build_zava_pack()
+    pack = build_mitie_pack()
     first = pack.materialise(target)
     # Second run on the same path should wipe + rebuild without error.
     second = pack.materialise(target)
@@ -132,7 +132,7 @@ def test_cost_centres_one_per_subsidiary(materialised):
     db = kuzu.Database(str(db_path), read_only=True)
     conn = kuzu.Connection(db)
     n = int(conn.execute("MATCH (cc:CostCentre) RETURN count(*) AS c").get_next()[0])
-    # 5 subsidiaries in _SUBSIDIARY_META but the holding (ORG-zava-group)
+    # 5 subsidiaries in _SUBSIDIARY_META but the holding (ORG-mitie-group)
     # doesn't get a CC — holdings don't take cost. So 4.
     assert n == 4, f"expected 4 cost centres (one per non-holding subsidiary), got {n}"
 

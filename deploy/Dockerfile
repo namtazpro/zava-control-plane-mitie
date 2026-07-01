@@ -1,4 +1,4 @@
-# Zava control plane — single uvicorn container, three React SPAs baked in.
+# Mitie control plane — single uvicorn container, three React SPAs baked in.
 #
 # Stage 1 (node:20-slim)     → npm ci + vite build for 3 SPAs (client, portal, blueprint)
 # Stage 2 (python:3.11-slim) → uv sync — lean Python deps (no torch, no weasyprint)
@@ -104,13 +104,13 @@ COPY --from=spa-build /src/web/blueprint/dist    /app/static/blueprint
 RUN mkdir -p /data && chmod 0777 /data
 
 # Bake the replay tape into the image. ACA replay mode reads this path
-# via ZAVA_TAPE_PATH (set in infra/modules/aca-app.bicep). Keep .gitignored
+# via MITIE_TAPE_PATH (set in infra/modules/aca-app.bicep). Keep .gitignored
 # tapes out of the build context via .dockerignore; explicitly copy the
 # named tape file we want to ship.
 COPY tapes/demo.tar.gz /app/tape/tape.tar.gz
 
 # Production marker — main.py loads static_production.py when this is set
-ENV ZAVA_STATIC_BUNDLE_DIR=/app/static \
+ENV MITIE_STATIC_BUNDLE_DIR=/app/static \
     PYTHONUNBUFFERED=1 \
     PYTHONDONTWRITEBYTECODE=1 \
     PATH="/app/.venv/bin:${PATH}" \
@@ -118,8 +118,8 @@ ENV ZAVA_STATIC_BUNDLE_DIR=/app/static \
 
 # Container entrypoint: backgrounds `func host start` (Durable orchestrator
 # on :7071) then exec's uvicorn (:80). See deploy/entrypoint.sh.
-COPY deploy/entrypoint.sh /usr/local/bin/zava-entrypoint
-RUN chmod +x /usr/local/bin/zava-entrypoint
+COPY deploy/entrypoint.sh /usr/local/bin/mitie-entrypoint
+RUN chmod +x /usr/local/bin/mitie-entrypoint
 
 EXPOSE 80
 
@@ -131,4 +131,4 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=90s --retries=5 \
     CMD curl -fsS http://127.0.0.1:80/healthz || exit 1
 
 ENTRYPOINT ["/usr/bin/tini", "--"]
-CMD ["/usr/local/bin/zava-entrypoint"]
+CMD ["/usr/local/bin/mitie-entrypoint"]

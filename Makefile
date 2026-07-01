@@ -111,14 +111,14 @@ agt-verify:
 	.venv/bin/agt verify
 
 snapshot-save:        ## save the current sim state to data/snapshots/<NAME>.tgz (NAME=<your-name>)
-	uv run python scripts/zava-snapshot.py save "$(NAME)"
+	uv run python scripts/mitie-snapshot.py save "$(NAME)"
 
 snapshot-restore:     ## restore data/snapshots/<NAME>.tgz over the live db
-	uv run python scripts/zava-snapshot.py restore "$(NAME)"
+	uv run python scripts/mitie-snapshot.py restore "$(NAME)"
 
 snapshot-list:        ## list available snapshots
-	uv run python scripts/zava-snapshot.py list
+	uv run python scripts/mitie-snapshot.py list
 
-data-pack-save:       ## materialise the Zava DataPack into data/portal/entity_graph.kuzu and snapshot it
-	uv run python -c "from api.server.data_fabric.pack import build_zava_pack; r = build_zava_pack().materialise('data/portal/entity_graph.kuzu'); print(r)"
-	uv run python scripts/zava-snapshot.py save zava-baseline
+data-pack-save:       ## materialise the Mitie DataPack into data/portal/entity_graph.kuzu and snapshot it
+	uv run python -c "from api.server.data_fabric.pack import build_mitie_pack; r = build_mitie_pack().materialise('data/portal/entity_graph.kuzu'); print(r)"
+	uv run python scripts/mitie-snapshot.py save mitie-baseline

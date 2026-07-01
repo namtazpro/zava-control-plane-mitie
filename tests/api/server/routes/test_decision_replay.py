@@ -107,7 +107,7 @@ def test_replay_flipped_verdict_changed_mind_true_with_hints(
         created_at=0.0,
         sla_due_at=0.0,
         jurisdiction="US",
-        agency="zava",
+        agency="mitie",
         payload={"_replay_verdict": "escalate"},
     )
     app_state.store.upsert_workflow(workflow)
@@ -139,7 +139,7 @@ def test_replay_does_not_mutate_original_decision(graph, stub_persona, client):
     workflow = Workflow(
         id=workflow_id, type="expense-claim",
         created_at=0.0, sla_due_at=0.0,
-        jurisdiction="US", agency="zava",
+        jurisdiction="US", agency="mitie",
         payload={"_replay_verdict": "reject"},
     )
     app_state.store.upsert_workflow(workflow)

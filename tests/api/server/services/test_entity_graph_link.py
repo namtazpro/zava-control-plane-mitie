@@ -45,7 +45,7 @@ def _seed_person_and_org(graph: EntityGraph) -> None:
         EntityWrite(
             kind="Organisation",
             id="ORG-1",
-            attrs={"name": "Zava"},
+            attrs={"name": "Mitie"},
             source_workflows=("bootstrap",),
         )
     )

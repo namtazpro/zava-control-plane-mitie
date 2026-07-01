@@ -1,5 +1,5 @@
 import { getDemoUrl } from "../lib/useDemoUrl";
-import { BOOKING_URL, ZAVA_CONSTELLATION_URL } from "../lib/links";
+import { BOOKING_URL, MITIE_CONSTELLATION_URL } from "../lib/links";
 
 export function Closing() {
   return (
@@ -73,7 +73,7 @@ export function Closing() {
           </li>
           <li>
             <a
-              href={ZAVA_CONSTELLATION_URL}
+              href={MITIE_CONSTELLATION_URL}
               className="closing__cta"
               rel="noopener noreferrer"
               target="_blank"
@@ -83,7 +83,7 @@ export function Closing() {
             <span className="closing__cta-note">
               The companion pipeline (<code className="mono">research-company</code>,{" "}
               <code className="mono">compose-org</code>,{" "}
-              <code className="mono">zava-workspace-deploy</code>) takes a
+              <code className="mono">mitie-workspace-deploy</code>) takes a
               company name and produces a branded fork of this substrate,
               deployed to your Azure in a single session.
             </span>

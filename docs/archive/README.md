@@ -6,9 +6,9 @@ Historical docs kept for audit. **Do not read as current state.**
 
 | File | Why kept |
 |---|---|
-| [poc1-prd-submitted.md](poc1-prd-submitted.md) | PRD sent to Zava on 2026-04-16, pre-pivot Procure-to-Pay framing. Submission record. |
+| [poc1-prd-submitted.md](poc1-prd-submitted.md) | PRD sent to Mitie on 2026-04-16, pre-pivot Procure-to-Pay framing. Submission record. |
 | [poc1-inventory.md](poc1-inventory.md) | Pivot-moment R/A/D grading of every artefact (2026-04-27). Decision audit. |
-| [poc1-brief.md](poc1-brief.md) | The Zava POC1 brief, verbatim. The 13 acceptance criteria live here. Source document — never edited. |
+| [poc1-brief.md](poc1-brief.md) | The Mitie POC1 brief, verbatim. The 13 acceptance criteria live here. Source document — never edited. |
 
 ## Status snapshots (frozen)
 
@@ -31,4 +31,4 @@ Historical docs kept for audit. **Do not read as current state.**
 
 | File | Why kept |
 |---|---|
-| [rebrand-known-issues.md](rebrand-known-issues.md) | Binary-payload pixel-leak inventory from the 2026-05-08 legacy-brand→Zava rebrand. Cosmetic risks deferred per CON-003 of `plan/archive/refactor-rebrand-zava-1.md`. |
+| [rebrand-known-issues.md](rebrand-known-issues.md) | Binary-payload pixel-leak inventory from the 2026-05-08 legacy-brand→Mitie rebrand. Cosmetic risks deferred per CON-003 of `plan/archive/refactor-rebrand-mitie-1.md`. |

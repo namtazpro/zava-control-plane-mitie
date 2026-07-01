@@ -12,14 +12,14 @@ from __future__ import annotations
 import random
 from dataclasses import dataclass
 
-# 5 Zava subsidiary ids — duplicated here so the module imports cleanly
+# 5 Mitie subsidiary ids — duplicated here so the module imports cleanly
 # even before b1+b8 have published a locale registry.
 DEFAULT_SUBSIDIARIES: tuple[str, ...] = (
-    "ORG-zava-creative",
-    "ORG-zava-media",
-    "ORG-zava-production",
-    "ORG-zava-data",
-    "ORG-zava-group",
+    "ORG-mitie-creative",
+    "ORG-mitie-media",
+    "ORG-mitie-production",
+    "ORG-mitie-data",
+    "ORG-mitie-group",
 )
 
 # Money kinds + sampling weights (mix only — does not control value).

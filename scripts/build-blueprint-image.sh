@@ -9,8 +9,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-REGISTRY="${REGISTRY:-blueprintacrzavademo}"
-RG="${RG:-zava-control-plane-demo}"
+REGISTRY="${REGISTRY:-blueprintacrmitiedemo}"
+RG="${RG:-zava-control-plane-mitie-demo}"
 APP_NAME="${APP_NAME:-blueprint}"
 TAG="$(date -u +%Y%m%d-%H%M%S)"
 

@@ -3,7 +3,7 @@ goal: Expand the org simulator from a workflow-launch surface into a full demo-d
 version: 1.0
 date_created: 2026-05-10
 last_updated: 2026-05-10
-owner: Zava Control Plane — substrate
+owner: Mitie Control Plane — substrate
 status: 'Draft'
 tags: [feature, backend, simulator, observatory, agentic-org, demo]
 ---

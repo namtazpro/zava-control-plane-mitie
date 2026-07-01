@@ -3,7 +3,7 @@ goal: Land Plane 4 of the Agentic Org Blueprint — graduate the CEO-FM as a `fu
 version: 1.0
 date_created: 2026-05-08
 last_updated: 2026-05-08
-owner: Zava Control Plane — substrate
+owner: Mitie Control Plane — substrate
 status: 'Shipped'
 tags: [feature, architecture, agentic-org, plane-4, ceo-fm, cadences, meta-workflows, precedent]
 ---
@@ -192,7 +192,7 @@ Phase 4 also resolves the five open questions left in blueprint §12 — see the
 
 Quoting blueprint §9 Phase 4 verbatim:
 
-> **Done means:** the org-clone is end-to-end. The blueprint shows Zava running on cadences, FMs alerting, meta-workflows firing across functions, the CEO-FM producing a daily brief from real data the substrate generated overnight.
+> **Done means:** the org-clone is end-to-end. The blueprint shows Mitie running on cadences, FMs alerting, meta-workflows firing across functions, the CEO-FM producing a daily brief from real data the substrate generated overnight.
 
 Smoke commands:
 

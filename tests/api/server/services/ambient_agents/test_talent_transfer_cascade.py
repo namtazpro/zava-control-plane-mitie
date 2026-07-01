@@ -25,8 +25,8 @@ def _completed_event(
     *,
     workflow_id: str = "ITT-T1",
     employee_id: str = "EMP-9999",
-    from_sub: str = "Zava-UK",
-    to_sub: str = "Zava-DE",
+    from_sub: str = "Mitie-UK",
+    to_sub: str = "Mitie-DE",
 ) -> FleetEvent:
     return FleetEvent(
         type="workflow.completed",
@@ -94,7 +94,7 @@ def test_cascade_reassigns_owns_assets_to_destination(cascade):
     bus, audit, graph, _casc = cascade
     person_id = "PERSON-EMP-9999"
     asset_ids = ["ASSET-LAPTOP-1", "ASSET-PHONE-2"]
-    _seed_person_with_assets(graph, person_id, asset_ids, from_sub="zava-uk")
+    _seed_person_with_assets(graph, person_id, asset_ids, from_sub="mitie-uk")
 
     linked: list[FleetEvent] = []
     bus.on("entity.linked", lambda e: linked.append(e))
@@ -106,8 +106,8 @@ def test_cascade_reassigns_owns_assets_to_destination(cascade):
         {"ids": asset_ids},
     )
     by_id = {r["id"]: json.loads(r["attrs"]) for r in rows}
-    assert by_id["ASSET-LAPTOP-1"]["subsidiary_id"] == "ORG-subsidiary-zava-de"
-    assert by_id["ASSET-PHONE-2"]["subsidiary_id"] == "ORG-subsidiary-zava-de"
+    assert by_id["ASSET-LAPTOP-1"]["subsidiary_id"] == "ORG-subsidiary-mitie-de"
+    assert by_id["ASSET-PHONE-2"]["subsidiary_id"] == "ORG-subsidiary-mitie-de"
 
     re_linked = [e for e in linked
                  if e.model_dump().get("src_id") == person_id
@@ -122,7 +122,7 @@ def test_cascade_reassigns_owns_assets_to_destination(cascade):
 
 def test_cascade_is_idempotent_on_retry(cascade):
     bus, _audit, graph, _casc = cascade
-    _seed_person_with_assets(graph, "PERSON-EMP-9999", ["ASSET-A"], "zava-uk")
+    _seed_person_with_assets(graph, "PERSON-EMP-9999", ["ASSET-A"], "mitie-uk")
     seen: list[FleetEvent] = []
     bus.on("workflow.sub_spawned", lambda e: seen.append(e))
 

@@ -2,7 +2,7 @@
 
 Covers:
 - both severity branches (`out_of_envelope` vs `delegation_threshold`),
-- stable schema fields (type, $schema, version, zava metadata),
+- stable schema fields (type, $schema, version, mitie metadata),
 - formatting of GBP figures (thousands separator + signed delta),
 - webhook URL composition for each action button.
 """
@@ -31,23 +31,23 @@ def test_compose_returns_adaptive_card_envelope():
     assert card["version"] == "1.5"
 
 
-def test_zava_metadata_includes_workflow_id_and_card_kind():
+def test_mitie_metadata_includes_workflow_id_and_card_kind():
     card = compose_finance_bp_card(**_common_args(workflow_id="WF-XYZ-9"))
-    meta = card["zava"]
+    meta = card["mitie"]
     assert meta["workflow_id"] == "WF-XYZ-9"
     assert meta["card_kind"] == "finance_bp_budget"
 
 
 def test_severity_delegation_threshold_when_in_envelope():
     card = compose_finance_bp_card(**_common_args(out_of_envelope=False))
-    assert card["zava"]["severity"] == "delegation_threshold"
+    assert card["mitie"]["severity"] == "delegation_threshold"
     title = card["body"][0]["text"]
     assert "delegation" in title.lower() or "10k" in title.lower()
 
 
 def test_severity_out_of_envelope_when_flagged():
     card = compose_finance_bp_card(**_common_args(out_of_envelope=True))
-    assert card["zava"]["severity"] == "out_of_envelope"
+    assert card["mitie"]["severity"] == "out_of_envelope"
     title = card["body"][0]["text"]
     assert "out of envelope" in title.lower()
 

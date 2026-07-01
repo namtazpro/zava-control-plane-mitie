@@ -186,7 +186,7 @@ def snapshot() -> dict[str, dict]:
 
 # ---------------------------------------------------------------------------
 # Snapshot protocol (pitch-j7) — module-level dump/restore so the
-# zava-snapshot bundle preserves learned routing weights across restarts.
+# mitie-snapshot bundle preserves learned routing weights across restarts.
 # Tuple keys (domain, gate, role) are JSON-encoded as "domain|gate|role".
 # ---------------------------------------------------------------------------
 

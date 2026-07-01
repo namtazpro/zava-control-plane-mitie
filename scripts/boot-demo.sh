@@ -72,14 +72,14 @@ fi
 
 if [[ -n "${BOOT_DEMO_SNAPSHOT:-}" ]]; then
   echo "==> snapshot restore: ${BOOT_DEMO_SNAPSHOT}"
-  if [[ ! -f "data/snapshots/${BOOT_DEMO_SNAPSHOT}.tgz" && "${BOOT_DEMO_SNAPSHOT}" == "zava-baseline" ]]; then
-    echo "    cold start: materialising Zava DataPack first..."
-    uv run python -c "from api.server.data_fabric.pack import build_zava_pack; r = build_zava_pack().materialise('data/portal/entity_graph.kuzu'); print(r)" \
-      && uv run python scripts/zava-snapshot.py save "${BOOT_DEMO_SNAPSHOT}" \
+  if [[ ! -f "data/snapshots/${BOOT_DEMO_SNAPSHOT}.tgz" && "${BOOT_DEMO_SNAPSHOT}" == "mitie-baseline" ]]; then
+    echo "    cold start: materialising Mitie DataPack first..."
+    uv run python -c "from api.server.data_fabric.pack import build_mitie_pack; r = build_mitie_pack().materialise('data/portal/entity_graph.kuzu'); print(r)" \
+      && uv run python scripts/mitie-snapshot.py save "${BOOT_DEMO_SNAPSHOT}" \
       || echo "    DataPack materialise FAILED — will fall back to whatever DB is on disk"
   fi
   if [[ -f "data/snapshots/${BOOT_DEMO_SNAPSHOT}.tgz" ]]; then
-    uv run python scripts/zava-snapshot.py restore "${BOOT_DEMO_SNAPSHOT}" \
+    uv run python scripts/mitie-snapshot.py restore "${BOOT_DEMO_SNAPSHOT}" \
       || echo "    snapshot restore FAILED — continuing with whatever DB is on disk"
   else
     echo "    warn: data/snapshots/${BOOT_DEMO_SNAPSHOT}.tgz not found — skipping"

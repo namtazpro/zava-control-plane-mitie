@@ -28,12 +28,12 @@ def test_accounts_summary_groups_by_period(client_with_seed):
 
 def test_accounts_summary_filters_by_subsidiary(client_with_seed):
     r = client_with_seed.get(
-        "/api/accounts/summary?cost_centre=CC-zava-creative"
+        "/api/accounts/summary?cost_centre=CC-mitie-creative"
     )
     assert r.status_code == 200
-    # Every returned account row must trace to CC-zava-creative
+    # Every returned account row must trace to CC-mitie-creative
     for a in r.json()["accounts"]:
-        assert "CC-zava-creative" in a.get("cost_centres", [])
+        assert "CC-mitie-creative" in a.get("cost_centres", [])
 
 
 def test_accounts_by_brand_returns_per_brand_totals(client_with_seed):

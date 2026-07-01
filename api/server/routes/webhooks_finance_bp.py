@@ -38,7 +38,7 @@ async def receive_finance_bp_decision(
     w = app_state.store.get_workflow(workflow_id)
     if not w or not w.orchestration_instance_id:
         raise HTTPException(status_code=404, detail="workflow_or_instance_not_found")
-    payload = {"decision": decision, "resolved_by": "finance_bp@zava.com"}
+    payload = {"decision": decision, "resolved_by": "finance_bp@mitie.com"}
     await raise_orchestration_event(
         w.orchestration_instance_id, "budget_approval", payload,
     )

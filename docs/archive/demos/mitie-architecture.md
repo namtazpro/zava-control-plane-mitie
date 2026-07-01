@@ -1,4 +1,4 @@
-# Zava Architecture — One-Page Reference
+# Mitie Architecture — One-Page Reference
 
 This page is the single visual artefact for the enterprise pitch. It shows
 how the **substrate** (Cosmic Lens UI, FastAPI control plane, Kuzu entity
@@ -324,18 +324,18 @@ second source of truth.
 
 ---
 
-## 4. Network-effect view — Zava holding network
+## 4. Network-effect view — Mitie holding network
 
 ```mermaid
 flowchart LR
-    Z["🏢 Zava Group<br/>(holding company)"]
+    Z["🏢 Mitie Group<br/>(holding company)"]
 
     subgraph SUBS["5 subsidiaries"]
-        S1["Zava Creative"]
-        S2["Zava Media"]
-        S3["Zava Data"]
-        S4["Zava Production"]
-        S5["Zava Strategy"]
+        S1["Mitie Creative"]
+        S2["Mitie Media"]
+        S3["Mitie Data"]
+        S4["Mitie Production"]
+        S5["Mitie Strategy"]
     end
 
     subgraph BRANDS["Managed brands"]
@@ -387,10 +387,10 @@ flowchart LR
 ```
 
 **How to present this slide (~100 words).** This is the **network-effect
-panel** in the lens. **Zava Group** is the holding company. It owns
+panel** in the lens. **Mitie Group** is the holding company. It owns
 **five subsidiaries** — creative, media, data, production, strategy —
 each running its own brands. Brands share clients across subsidiaries
-(see Client 2 served by both Zava Creative and Zava Media), so a single
+(see Client 2 served by both Mitie Creative and Mitie Media), so a single
 client conversation touches multiple P&Ls. Because every workflow projects
 into the **same entity graph**, the lens can show, in one view: which
 subsidiary touched which brand, which brand touched which client, and

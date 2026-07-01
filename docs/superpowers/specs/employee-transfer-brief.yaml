@@ -1,6 +1,6 @@
 # Employee transfer between organisations — compose-domain v4 brief.
 #
-# Story: An employee of one Zava agency subsidiary (source org) is
+# Story: An employee of one Mitie agency subsidiary (source org) is
 # being transferred to another subsidiary (target org) — for example
 # a senior planner moving from "Helios Creative UK" to "Northwind Data DE"
 # as part of a regional rebalance.
@@ -22,7 +22,7 @@ domain:
   owner_role: hr_bp
   description: |
     An HR business partner proposes moving an employee from a source
-    Zava agency subsidiary to a target subsidiary. The orchestrator
+    Mitie agency subsidiary to a target subsidiary. The orchestrator
     captures the request (employee_id, source_org, target_org,
     effective_date, target_role), reads the employee's current grade /
     cost-centre / contract terms from Workday, reasons over transfer

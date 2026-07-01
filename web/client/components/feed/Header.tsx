@@ -74,7 +74,7 @@ export default function Header({
   const { density, toggle: toggleDensity } = useDensity();
   const replayMeta = useReplayMeta();
   const ESSAY_URL = ((import.meta as any).env?.VITE_ESSAY_URL as string | undefined)
-    ?? "https://arturcrmbot.github.io/zava-control-plane/";
+    ?? "https://arturcrmbot.github.io/zava-control-plane-mitie/";
 
   return (
     <header className="flex items-center gap-4 px-6 h-12 border-b border-slate-200 bg-white sticky top-0 z-30 dark:bg-slate-900 dark:border-slate-700">

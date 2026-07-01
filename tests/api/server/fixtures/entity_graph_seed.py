@@ -27,21 +27,21 @@ def seed_account_demo(graph: EntityGraph) -> None:
         attrs={"label": "FY26 Q1", "kind": "quarter"},
     ))
     graph.upsert(EntityWrite(
-        kind="Organisation", id="ORG-zava-creative",
-        attrs={"name": "Zava Creative", "kind": "subsidiary"},
+        kind="Organisation", id="ORG-mitie-creative",
+        attrs={"name": "Mitie Creative", "kind": "subsidiary"},
     ))
     graph.upsert(EntityWrite(
-        kind="Organisation", id="ORG-zava-media",
-        attrs={"name": "Zava Media", "kind": "subsidiary"},
+        kind="Organisation", id="ORG-mitie-media",
+        attrs={"name": "Mitie Media", "kind": "subsidiary"},
     ))
     graph.upsert(EntityWrite(
-        kind="CostCentre", id="CC-zava-creative",
-        attrs={"name": "Zava Creative", "subsidiary_id": "ORG-zava-creative",
+        kind="CostCentre", id="CC-mitie-creative",
+        attrs={"name": "Mitie Creative", "subsidiary_id": "ORG-mitie-creative",
                "owner_role": "regional_account_lead"},
     ))
     graph.upsert(EntityWrite(
-        kind="CostCentre", id="CC-zava-media",
-        attrs={"name": "Zava Media", "subsidiary_id": "ORG-zava-media",
+        kind="CostCentre", id="CC-mitie-media",
+        attrs={"name": "Mitie Media", "subsidiary_id": "ORG-mitie-media",
                "owner_role": "regional_account_lead"},
     ))
     graph.upsert(EntityWrite(
@@ -65,15 +65,15 @@ def seed_account_demo(graph: EntityGraph) -> None:
                "period": "PER-2026-Q1"},
     ))
     graph.link("MONEY-INV-1", "BOOKED_AGAINST", "ACC-6010")
-    graph.link("MONEY-INV-1", "COSTED_TO", "CC-zava-creative")
+    graph.link("MONEY-INV-1", "COSTED_TO", "CC-mitie-creative")
     graph.link("MONEY-INV-1", "BELONGS_TO", "PER-2026-Q1")
     graph.link("MONEY-COM-1", "BOOKED_AGAINST", "ACC-4100")
-    graph.link("MONEY-COM-1", "COSTED_TO", "CC-zava-media")
+    graph.link("MONEY-COM-1", "COSTED_TO", "CC-mitie-media")
     graph.link("MONEY-COM-1", "BELONGS_TO", "PER-2026-Q1")
     graph.upsert(EntityWrite(
         kind="Brand", id="BRAND-aurora",
         attrs={"name": "Aurora", "market_segment": "fmcg",
                "annual_budget_gbp": 1000.0, "budget_remaining_gbp": 1000.0},
     ))
-    graph.link("BRAND-aurora", "BRAND_OF", "ORG-zava-creative")
+    graph.link("BRAND-aurora", "BRAND_OF", "ORG-mitie-creative")
     graph.link("MONEY-INV-1", "COSTED_TO_BRAND", "BRAND-aurora")

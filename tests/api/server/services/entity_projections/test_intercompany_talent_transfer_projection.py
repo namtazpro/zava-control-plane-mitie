@@ -10,8 +10,8 @@ from ._helpers import make_workflow
 
 
 def test_intercompany_talent_transfer_emits_person_and_two_orgs():
-    payload = {"employee_id": "EMP-9999", "from_subsidiary": "Zava-UK",
-               "to_subsidiary": "Zava-DE"}
+    payload = {"employee_id": "EMP-9999", "from_subsidiary": "Mitie-UK",
+               "to_subsidiary": "Mitie-DE"}
     wf = make_workflow("ITT-T1", WORKFLOW_TYPE, payload, nest_under="transfer")
     ops = project(wf)
     entities = [o for o in ops if isinstance(o, EntityWrite)]

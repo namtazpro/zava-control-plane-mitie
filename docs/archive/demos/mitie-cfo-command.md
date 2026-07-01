@@ -1,4 +1,4 @@
-# Zava — live "CFO command" demo (90 seconds)
+# Mitie — live "CFO command" demo (90 seconds)
 
 A scripted closer for the end of the 30-minute demo. The operator
 issues one voice command; the system fans out across the visualisation,

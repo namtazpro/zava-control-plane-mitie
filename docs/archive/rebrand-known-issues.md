@@ -1,7 +1,7 @@
-# Rebrand legacy-brand → Zava — known issues
+# Rebrand legacy-brand → Mitie — known issues
 
 Tracked binary artefacts where a legacy brand token may appear inside
-binary payloads. Per CON-003 of [`plan/archive/refactor-rebrand-zava-1.md`](../../plan/archive/refactor-rebrand-zava-1.md),
+binary payloads. Per CON-003 of [`plan/archive/refactor-rebrand-mitie-1.md`](../../plan/archive/refactor-rebrand-mitie-1.md),
 these are NOT regenerated in this rebrand — logged here as known cosmetic risks.
 
 ## KNOWN-ISSUE-LEGACY-PIXEL-LEAK — welcome-video MP4 files

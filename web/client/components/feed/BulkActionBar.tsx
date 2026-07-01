@@ -38,7 +38,7 @@ export default function BulkActionBar({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          exceptionIds, resolution, resolvedBy: "operator@zava",
+          exceptionIds, resolution, resolvedBy: "operator@mitie",
         }),
       });
       onCleared();

@@ -34,7 +34,7 @@ export function Authority() {
             The substrate&apos;s agent governance toolkit sits in{" "}
             <a
               className="footer__link"
-              href="https://github.com/arturcrmbot/zava-control-plane/tree/main/api/server/services/governance"
+              href="https://github.com/arturcrmbot/zava-control-plane-mitie/tree/main/api/server/services/governance"
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -45,7 +45,7 @@ export function Authority() {
             single JSON file (
             <a
               className="footer__link"
-              href="https://github.com/arturcrmbot/zava-control-plane/blob/main/data/synthetic/authority/matrix.json"
+              href="https://github.com/arturcrmbot/zava-control-plane-mitie/blob/main/data/synthetic/authority/matrix.json"
               target="_blank"
               rel="noopener noreferrer"
             >

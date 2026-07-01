@@ -1,4 +1,4 @@
-# Zava — ROI calculator + price points
+# Mitie — ROI calculator + price points
 
 > The original plan asked for a `.xlsx`. We are intentionally shipping a
 > markdown table instead: the formulas are readable inline, the file
@@ -22,7 +22,7 @@ mid-market holdings, 800–2,500 FTE). Override them in your own copy.
 
 ## Time-to-decision savings (the headline table)
 
-| Metric | Today (typical agency holding) | With Zava | Saving |
+| Metric | Today (typical agency holding) | With Mitie | Saving |
 |---|---|---|---|
 | AP-invoice cycle time | 4 days | 18 min (auto-cascade) | ~99% |
 | Pitch decision cycle | 7 days | 2 hours | ~99% |

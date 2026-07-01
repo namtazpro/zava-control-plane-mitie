@@ -1,7 +1,7 @@
 # Add a Domain
 
 This is the canonical "how do I add a new business workflow_type to the
-Zava control-plane substrate?" doc. It answers two questions you might
+Mitie control-plane substrate?" doc. It answers two questions you might
 arrive with:
 
 1. **What gets added?** A new `Domain` row in `api/shared/domains.py`,

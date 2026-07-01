@@ -28,7 +28,7 @@ interface Props {
   children: ReactNode;
 }
 
-const STORAGE_PREFIX = "zava.hud.collapsed.";
+const STORAGE_PREFIX = "mitie.hud.collapsed.";
 
 function anchorStyle(anchor: HUDAnchor, width: Props["width"]): React.CSSProperties {
   // VitalSignsBar is a fixed strip at top:0; agency-pack HUD lives BELOW it.

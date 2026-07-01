@@ -10,7 +10,7 @@ from ._helpers import make_workflow
 
 
 def test_fy_close_projection_emits_period_and_org():
-    payload = {"fiscal_year": "FY2026", "entity": "Zava-Group"}
+    payload = {"fiscal_year": "FY2026", "entity": "Mitie-Group"}
     wf = make_workflow("FYC-T1", WORKFLOW_TYPE, payload, nest_under="close")
     ops = project(wf)
     entities = [o for o in ops if isinstance(o, EntityWrite)]

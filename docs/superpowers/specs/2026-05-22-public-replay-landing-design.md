@@ -1,9 +1,9 @@
-# Zava Control Plane — Public Replay Landing
+# Mitie Control Plane — Public Replay Landing
 **Date:** 2026-05-22
 **Status:** Draft — pending user approval before implementation
 
 ## What we're building
-A public always-on demo of the Zava Control Plane at the existing Azure Container Apps URL (`blueprint.jollygrass-c41bb8b9.swedencentral.azurecontainerapps.io`). Visitors land on the operator UI (the control plane on port 5273 today), watch a 2-hour recorded loop of the substrate doing its thing — workflows arriving, personae deciding **on their own cadence** (visitor never needs to click), dream passes firing, lessons crystallising, **and the governance matrix mutating live as domain agents take ownership decisions** — and can drill into anything they see. No decision-making asked of the visitor, no LLM cost, no abuse vector. A persistent badge tells them it's a replay.
+A public always-on demo of the Mitie Control Plane at the existing Azure Container Apps URL (`blueprint.jollygrass-c41bb8b9.swedencentral.azurecontainerapps.io`). Visitors land on the operator UI (the control plane on port 5273 today), watch a 2-hour recorded loop of the substrate doing its thing — workflows arriving, personae deciding **on their own cadence** (visitor never needs to click), dream passes firing, lessons crystallising, **and the governance matrix mutating live as domain agents take ownership decisions** — and can drill into anything they see. No decision-making asked of the visitor, no LLM cost, no abuse vector. A persistent badge tells them it's a replay.
 
 ## Why a replay (not the real thing)
 The substrate has:
@@ -19,8 +19,8 @@ A read-only replay sidesteps every one of those for ~5 days of work instead of w
 ### Two modes, one codebase
 The FastAPI control plane gains two new modes flipped by env:
 
-- `ZAVA_MODE=record` — boot the existing local stack; subscribe a recorder service to the EventBus; periodically snapshot REST-shaped state. On graceful shutdown (`Ctrl-C` after ≥ 2 h), write a `tape.tar.gz` containing everything needed for playback.
-- `ZAVA_MODE=replay` — load `tape.tar.gz` into in-memory state stores; gate all POST routes behind a read-only middleware; replay bus events at real-time pace; on EOT hard-reset to t=0 with a 3-second banner.
+- `MITIE_MODE=record` — boot the existing local stack; subscribe a recorder service to the EventBus; periodically snapshot REST-shaped state. On graceful shutdown (`Ctrl-C` after ≥ 2 h), write a `tape.tar.gz` containing everything needed for playback.
+- `MITIE_MODE=replay` — load `tape.tar.gz` into in-memory state stores; gate all POST routes behind a read-only middleware; replay bus events at real-time pace; on EOT hard-reset to t=0 with a 3-second banner.
 
 Local development and the existing demo stack are unaffected (default mode is `live`).
 
@@ -56,15 +56,15 @@ A new `api/server/services/replay/recorder.py` that:
 No new bus event types — we tap the existing surface. Recording the local stack with the simulator running for 2 h produces a real tape.
 
 ### Replayer
-A new `api/server/services/replay/player.py` that runs at startup when `ZAVA_MODE=replay`:
-1. Loads `tape.tar.gz` from a configurable path (env `ZAVA_TAPE_PATH=...`).
+A new `api/server/services/replay/player.py` that runs at startup when `MITIE_MODE=replay`:
+1. Loads `tape.tar.gz` from a configurable path (env `MITIE_TAPE_PATH=...`).
 2. Hydrates `app_state.store`, `app_state.entities`, `app_state.domain_memories`, etc. from `snapshot_t0/`.
 3. Spawns one asyncio task that ticks at wall-clock pace, advancing through `events.ndjson` and `mutations.ndjson` in order, applying mutations to state and emitting events onto the bus.
 4. At EOT: emit a `playback.restart.pending` event, sleep 3 s, reload the snapshot, reset the playback clock to `t=0`, continue.
 5. The simulator, AmbientDispatcher, cadence loops, persona responder, and any background task that *writes* state is disabled in replay mode. Only the SSE relay and read endpoints stay live.
 
 ### Read-only middleware
-A FastAPI middleware that, when `ZAVA_MODE=replay`:
+A FastAPI middleware that, when `MITIE_MODE=replay`:
 - Allows: all `GET`, plus the read-only SSE routes.
 - Rejects: every `POST`, `PUT`, `PATCH`, `DELETE` with a 403 JSON `{ "error": "replay", "message": "This is a recorded replay — actions are observed, not made." }`.
 - Whitelist exception: `POST /api/blueprint/stream/connect` if any existing route truly needs POST for connect (none today; verify).
@@ -163,7 +163,7 @@ A new GitHub Action `.github/workflows/deploy-replay.yml` rebuilds + redeploys o
 ## Verification
 - Replayer pytest sweep: snapshot → replay → assert REST + SSE match recorded shape at each tick.
 - Read-only middleware test: every POST returns 403 with the friendly message.
-- Playwright E2E against `localhost` with `ZAVA_MODE=replay` and a test tape: visit `/`, see the badge, drill into a workflow drawer, see phases populated from the snapshot, watch the SSE events arrive, see the restart banner at EOT.
+- Playwright E2E against `localhost` with `MITIE_MODE=replay` and a test tape: visit `/`, see the badge, drill into a workflow drawer, see phases populated from the snapshot, watch the SSE events arrive, see the restart banner at EOT.
 - Cloud smoke test once deployed: hit the FQDN, capture a screenshot, verify the badge text matches the tape `meta.json`.
 
 ## Success criteria

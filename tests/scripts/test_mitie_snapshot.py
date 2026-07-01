@@ -1,4 +1,4 @@
-"""Tests for scripts/zava-snapshot.py.
+"""Tests for scripts/mitie-snapshot.py.
 
 Each test runs the script against an isolated REPO_ROOT under tmp_path so
 the live `data/portal/entity_graph.kuzu` is never touched.
@@ -16,12 +16,12 @@ import kuzu
 import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-SCRIPT_PATH = REPO_ROOT / "scripts" / "zava-snapshot.py"
+SCRIPT_PATH = REPO_ROOT / "scripts" / "mitie-snapshot.py"
 
 
 def _load_module(monkeypatch, fake_root: Path):
-    """Import scripts/zava-snapshot.py with REPO_ROOT pinned to fake_root."""
-    spec = importlib.util.spec_from_file_location("zava_snapshot", SCRIPT_PATH)
+    """Import scripts/mitie-snapshot.py with REPO_ROOT pinned to fake_root."""
+    spec = importlib.util.spec_from_file_location("mitie_snapshot", SCRIPT_PATH)
     module = importlib.util.module_from_spec(spec)
     assert spec.loader is not None
     spec.loader.exec_module(module)

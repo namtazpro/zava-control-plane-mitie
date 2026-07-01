@@ -14,7 +14,7 @@
 # v5  (sealed)                    : ready for codegen + graduate.sh
 
 $schema: "https://json-schema.org/draft/2020-12/schema"
-$id: "https://zava.dev/compose-domain/brief.schema.yaml"
+$id: "https://mitie.dev/compose-domain/brief.schema.yaml"
 title: "compose-domain v4 brief"
 type: object
 required: [domain, phases]

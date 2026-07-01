@@ -2,13 +2,13 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Align zava-control-plane's substrate (deps, governance adapter, model defaults, MCP servers, telemetry, Azure tenancy preflight) literally to the conventions prescribed by [`aiappsgbb/awesome-gbb`](https://github.com/aiappsgbb/awesome-gbb) and [`aiappsgbb/threadlight-skills`](https://github.com/aiappsgbb/threadlight-skills) so that a snippet from `foundry-hosted-agents`, `foundry-mcp-aca`, `foundry-observability`, `foundry-agt`, or `azure-tenant-isolation` can be copy-pasted into zava with **no edits beyond resource names**.
+**Goal:** Align zava-control-plane-mitie's substrate (deps, governance adapter, model defaults, MCP servers, telemetry, Azure tenancy preflight) literally to the conventions prescribed by [`aiappsgbb/awesome-gbb`](https://github.com/aiappsgbb/awesome-gbb) and [`aiappsgbb/threadlight-skills`](https://github.com/aiappsgbb/threadlight-skills) so that a snippet from `foundry-hosted-agents`, `foundry-mcp-aca`, `foundry-observability`, `foundry-agt`, or `azure-tenant-isolation` can be copy-pasted into mitie with **no edits beyond resource names**.
 
 **Architecture:** Six independent phases (A–F). Each is shippable on its own and leaves the laptop-PoC behaviour unchanged. Phase A pins Python deps to the awesome-gbb stack. Phase B re-shapes our GHCP-SDK governance adapter to expose `create_governance_middleware`-equivalent surface on top of the existing kernel. Phase C bumps model defaults to `gpt-5.4`. Phase D makes each `mocks/*` Node server speak MCP streamable-http on `/mcp` so the foundry-mcp-aca Bicep + `client.get_mcp_tool(...)` patterns work unchanged; ships one mock end-to-end as the template, then replicates. Phase E wires the three-layer `foundry-observability` substrate (LAW + AppIn + `azure-monitor-opentelemetry`). Phase F adds the `azure-tenant-isolation` preflight gate. Out of scope: MAF runtime, Foundry Memory, Teams HITL (user-directed in the brainstorm).
 
 **Tech Stack:** Python 3.11/3.13 · `agent-framework-core~=1.6.0` · `agent-framework-foundry~=1.6.0` · `agent-governance-toolkit==3.6.0` (`agent_os.policies`) · `mcp>=1.10.0` · `azure-monitor-opentelemetry>=1.6.0` · `fastmcp>=2.0.0,<3.0.0` (new mock runtime) · Bicep + `azd` · GHCP SDK (`copilot.session` — unchanged) · existing FastAPI + Azure Durable Functions.
 
-**Drop-in test (acceptance bar for the whole plan):** After this lands, the following four blobs paste into zava with only resource-name edits:
+**Drop-in test (acceptance bar for the whole plan):** After this lands, the following four blobs paste into mitie with only resource-name edits:
 1. `foundry-mcp-aca` § "Bicep: ACA for MCP Server" snippet → drops into `infra/modules/aca-mcp.bicep`.
 2. `foundry-observability/references/python/otel_init.py` → drops into `api/server/observability.py`.
 3. `foundry-agt/references/maf-middleware-snippet.py:build_governed_agent(...)` → drops into a new agent file (without our wrapper rejecting the call shape).
@@ -77,7 +77,7 @@ These were explicitly punted by the user and **must not be touched** in this pla
 - ❌ Foundry Memory Store adapter (we keep our `DomainMemory` + dream-pass).
 - ❌ Teams Adaptive Cards / `foundry-teams-bot` integration (we keep the web Drawer + Fleet Manager HITL surface).
 - ❌ Foundry Skill Catalog REST publishing (we keep filesystem `api/server/skills/<name>/SKILL.md`).
-- ❌ `foundry-iq`, `foundry-evals`, `citadel-*` — these are awesome-gbb skills but not in zava's scope.
+- ❌ `foundry-iq`, `foundry-evals`, `citadel-*` — these are awesome-gbb skills but not in mitie's scope.
 
 ---
 
@@ -92,7 +92,7 @@ These were explicitly punted by the user and **must not be touched** in this pla
 
 - [ ] **Step 1: Read the current dependency layout**
 
-Run: `view /Users/arturzielinski/dev/github-repos/zava-control-plane/pyproject.toml`
+Run: `view /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/pyproject.toml`
 Note current `[project.dependencies]` content and any `[tool.uv]` config.
 
 - [ ] **Step 2: Replace the dependency block**
@@ -118,7 +118,7 @@ dependencies = [
     # Azure auth — capped <1.26.0a0 to avoid the beta azure-identity 1.26.0b2
     # (per foundry-hosted-agents §Dependencies, `prerelease = "if-necessary-or-explicit"`)
     "azure-identity>=1.19.0,<1.26.0a0",
-    # GHCP SDK + everything else zava currently pulls — preserve verbatim
+    # GHCP SDK + everything else mitie currently pulls — preserve verbatim
     # (copilot SDK, httpx, fastapi, durable-functions, pydantic, etc.)
     # ... PRESERVE existing non-agent-framework lines exactly ...
 ]
@@ -135,7 +135,7 @@ packages = []
 
 - [ ] **Step 3: Recompile the lockfile**
 
-Run: `cd /Users/arturzielinski/dev/github-repos/zava-control-plane && uv pip compile pyproject.toml -o requirements.txt`
+Run: `cd /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie && uv pip compile pyproject.toml -o requirements.txt`
 Expected: clean compile, no resolver errors. Inspect the diff — there should be no leftover `agent-framework==1.0.1`, no `b260409` transitives.
 
 - [ ] **Step 4: Install + smoke-import**
@@ -168,7 +168,7 @@ Refs: docs/superpowers/plans/2026-05-27-foundry-substrate-unification.md Phase A
 
 ## Phase B — Governance: expose `create_governance_middleware` surface
 
-**Context:** zava already uses upstream `agent_os.policies.PolicyEvaluator` (see `api/server/services/governance/kernel.py:216` and `policy_compiler.py:41`). What's missing is the `create_governance_middleware(...)` / `build_governed_agent(...)` factory shape that `foundry-agt` snippets use — so threadlight code currently doesn't paste in cleanly. This phase adds a thin factory on top of the existing kernel.
+**Context:** mitie already uses upstream `agent_os.policies.PolicyEvaluator` (see `api/server/services/governance/kernel.py:216` and `policy_compiler.py:41`). What's missing is the `create_governance_middleware(...)` / `build_governed_agent(...)` factory shape that `foundry-agt` snippets use — so threadlight code currently doesn't paste in cleanly. This phase adds a thin factory on top of the existing kernel.
 
 ### Task B.1: Test the factory contract
 
@@ -182,7 +182,7 @@ Refs: docs/superpowers/plans/2026-05-27-foundry-substrate-unification.md Phase A
 
 Mirrors the surface expected by foundry-agt
 references/maf-middleware-snippet.py:build_governed_agent so threadlight
-code pastes into zava unchanged.
+code pastes into mitie unchanged.
 """
 from pathlib import Path
 
@@ -272,8 +272,8 @@ Create `api/server/services/governance/middleware.py`:
 
 This module exposes the call shape that foundry-agt
 references/maf-middleware-snippet.py expects, so threadlight code that
-imports `create_governance_middleware` pastes into a zava agent
-unchanged. Backed by the existing zava governance kernel (which already
+imports `create_governance_middleware` pastes into a mitie agent
+unchanged. Backed by the existing mitie governance kernel (which already
 uses upstream agent_os.policies.PolicyEvaluator), so policy semantics
 are identical — only the surface is renamed.
 
@@ -374,7 +374,7 @@ git add api/server/services/governance/middleware.py tests/api/services/governan
 git commit -m "feat(governance): add create_governance_middleware factory per foundry-agt 1.0.4
 
 Mirror the upstream agent-governance-toolkit surface so threadlight
-snippets paste into zava unchanged. Backed by the existing kernel
+snippets paste into mitie unchanged. Backed by the existing kernel
 (which already uses agent_os.policies). Pure addition — no behaviour
 change to the live PermissionHandler.
 
@@ -395,7 +395,7 @@ Create `api/server/services/governance/build_governed_agent.py`:
 
 The foundry-agt SKILL.md §"Wiring snippet" ships
 references/maf-middleware-snippet.py:build_governed_agent as the
-shortest working integration. For zava we expose the same call shape
+shortest working integration. For mitie we expose the same call shape
 but route through the GHCP CopilotSession used by `run_agent_session`
 in api/functions/graphs/executors/agents/_wrapper.py.
 
@@ -573,7 +573,7 @@ git commit -m "refactor(governance): route AGTPermissionHandler through Governed
 Same kernel + audit + Ed25519 identity behaviour, but the deny decision
 flows through the create_governance_middleware factory now — so
 threadlight code that constructs its own guard hits the identical
-evaluation path zava's session adapter does.
+evaluation path mitie's session adapter does.
 
 Refs: docs/superpowers/plans/2026-05-27-foundry-substrate-unification.md Phase B"
 ```
@@ -582,7 +582,7 @@ Refs: docs/superpowers/plans/2026-05-27-foundry-substrate-unification.md Phase B
 
 ## Phase C — Model defaults: bump to gpt-5.4
 
-**Why:** `foundry-hosted-agents` §"Runtime Pattern (MAF Variant)" prescribes `gpt-5.4` for any chain ≥3 tool steps. zava segments invoke 2–5 MCP tools per run — `gpt-4.1` is below the recommended floor. Mini variant is reserved for trivial 1–2-step flows.
+**Why:** `foundry-hosted-agents` §"Runtime Pattern (MAF Variant)" prescribes `gpt-5.4` for any chain ≥3 tool steps. mitie segments invoke 2–5 MCP tools per run — `gpt-4.1` is below the recommended floor. Mini variant is reserved for trivial 1–2-step flows.
 
 ### Task C.1: Bump segment defaults
 
@@ -597,7 +597,7 @@ Refs: docs/superpowers/plans/2026-05-27-foundry-substrate-unification.md Phase B
 
 - [ ] **Step 1: Find every `model="gpt-4.1"` literal under segments**
 
-Run: `grep -n 'model="gpt-4.1"' /Users/arturzielinski/dev/github-repos/zava-control-plane/api/functions/segments/*.py`
+Run: `grep -n 'model="gpt-4.1"' /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/api/functions/segments/*.py`
 Expected: 7 hits (one per segment file).
 
 - [ ] **Step 2: Edit each segment file**
@@ -606,7 +606,7 @@ For each match, replace `model="gpt-4.1"` with `model="gpt-5.4"`. Use the edit t
 
 - [ ] **Step 3: Verify**
 
-Run: `grep -n 'model=' /Users/arturzielinski/dev/github-repos/zava-control-plane/api/functions/segments/*.py | grep -v "gpt-5.4"`
+Run: `grep -n 'model=' /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/api/functions/segments/*.py | grep -v "gpt-5.4"`
 Expected: no matches.
 
 - [ ] **Step 4: Run segment tests**
@@ -661,7 +661,7 @@ Refs: docs/superpowers/plans/2026-05-27-foundry-substrate-unification.md Phase C
 
 ## Phase D — MCP onto ACA: protocol-conform every mock
 
-**Why:** to make `client.get_mcp_tool(name=..., url=...)` from `foundry-mcp-aca` work against zava's mocks, every mock must speak MCP streamable-http on `/mcp` with all 6 mandatory JSON-RPC methods returning 200. Today's mocks speak proprietary HTTP+JSON.
+**Why:** to make `client.get_mcp_tool(name=..., url=...)` from `foundry-mcp-aca` work against mitie's mocks, every mock must speak MCP streamable-http on `/mcp` with all 6 mandatory JSON-RPC methods returning 200. Today's mocks speak proprietary HTTP+JSON.
 
 **Strategy:** Ship ONE mock end-to-end as the reference (`concur-mcp`), then replicate the pattern to the other 18 in batched commits. The pattern is documented as a `mocks/_mcp_protocol/` shared module so per-mock changes are small.
 
@@ -740,9 +740,9 @@ Expected: ImportError — `mocks._mcp_protocol.server` does not exist.
 Create `mocks/_mcp_protocol/server.py`:
 
 ```python
-"""Shared FastMCP wrapper for zava mock servers.
+"""Shared FastMCP wrapper for mitie mock servers.
 
-All zava mocks were originally Node/Express servers exposing ad-hoc
+All mitie mocks were originally Node/Express servers exposing ad-hoc
 HTTP+JSON. To drop into the foundry-mcp-aca deployment pattern,
 they must speak MCP streamable-http on /mcp with all six mandatory
 JSON-RPC methods returning HTTP 200, plus a /health endpoint for ACA
@@ -803,7 +803,7 @@ Create `mocks/_mcp_protocol/pyproject.toml`:
 
 ```toml
 [project]
-name = "zava-mcp-wrapper"
+name = "mitie-mcp-wrapper"
 version = "1.0.0"
 requires-python = ">=3.11"
 dependencies = [
@@ -846,7 +846,7 @@ Refs: docs/superpowers/plans/2026-05-27-foundry-substrate-unification.md Phase D
 
 - [ ] **Step 1: Inspect what the existing server.ts exposes**
 
-Run: `view /Users/arturzielinski/dev/github-repos/zava-control-plane/mocks/concur-mcp/server.ts`
+Run: `view /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/mocks/concur-mcp/server.ts`
 Note the route paths + the payload shape of `data.expense.json`. The tool surface we need to recreate as `@mcp.tool()` async functions: typically `claim_lookup`, `claim_get_receipt`, `claim_get_structured`, `claim_summary` (cross-check the existing `api/server/mcp_tools/claim_*.py` files for the canonical contract).
 
 - [ ] **Step 2: Implement `mcp_server.py` exposing the same tools as FastMCP tools**
@@ -972,7 +972,7 @@ Create `mocks/concur-mcp/pyproject.toml`:
 
 ```toml
 [project]
-name = "zava-concur-mcp"
+name = "mitie-concur-mcp"
 version = "1.0.0"
 requires-python = ">=3.12"
 dependencies = [
@@ -1022,7 +1022,7 @@ Refs: docs/superpowers/plans/2026-05-27-foundry-substrate-unification.md Phase D
 
 - [ ] **Step 1: Drop the foundry-mcp-aca Bicep verbatim**
 
-Create `infra/modules/aca-mcp.bicep`. Paste literally from `foundry-mcp-aca` SKILL.md §"Bicep: ACA for MCP Server" (lines 377–470 of that file), preserving the comment about `transport: 'http'` not `'auto'` and the liveness/startup probe block. Substitute zava-specific defaults:
+Create `infra/modules/aca-mcp.bicep`. Paste literally from `foundry-mcp-aca` SKILL.md §"Bicep: ACA for MCP Server" (lines 377–470 of that file), preserving the comment about `transport: 'http'` not `'auto'` and the liveness/startup probe block. Substitute mitie-specific defaults:
 
 ```bicep
 // One ACA per MCP server. Drop-in from foundry-mcp-aca 1.0.5.
@@ -1195,7 +1195,7 @@ subsequent tool call returns HTTP 404 silently; the agent self-reports
 
 **Recovery:** after `azd deploy <mcp-name>`, also run
 `azd deploy <agent-service-name>` to drop the agent's in-memory cache.
-For zava's web/FastAPI variant, restart the ACA replica:
+For mitie's web/FastAPI variant, restart the ACA replica:
 
     az containerapp revision restart \
       -g <rg> -n <agent-aca-name> \
@@ -1391,7 +1391,7 @@ Expected: ImportError.
 Create `api/server/observability.py`:
 
 ```python
-"""init_telemetry() — single OTel-init entry point for every zava workload.
+"""init_telemetry() — single OTel-init entry point for every mitie workload.
 
 Mirrors foundry-observability 1.1.1 §"Step 3.1 — Python init" exactly,
 with the defensive-guard pattern from §"Layer 2 caveat — hosted-agent
@@ -1428,7 +1428,7 @@ def init_telemetry(*, service_name: str) -> None:
 
     Args:
         service_name: cloudRoleName in App Insights (kebab-case).
-            Examples: "zava-control-plane", "concur-mcp",
+            Examples: "zava-control-plane-mitie", "concur-mcp",
             "deadline-watcher-job".
 
     No-op when APPLICATIONINSIGHTS_CONNECTION_STRING is unset (local-dev
@@ -1483,7 +1483,7 @@ from api.server.observability import init_telemetry
 
 # foundry-observability §3.1: init OTel as the very first thing before any
 # I/O, any imports of Cosmos/SDK clients, any environment lookups.
-init_telemetry(service_name="zava-control-plane")
+init_telemetry(service_name="zava-control-plane-mitie")
 ```
 
 - [ ] **Step 6: Wire into each FastMCP mock's main()**
@@ -1529,7 +1529,7 @@ Refs: docs/superpowers/plans/2026-05-27-foundry-substrate-unification.md Phase E
 
 - [ ] **Step 1: Copy the queries verbatim from foundry-observability**
 
-For each file, copy the exact KQL from `/tmp/awesome-gbb/skills/foundry-observability/references/queries/<file>.kql`. The queries match on `cloudRoleName` (which our `init_telemetry(service_name=...)` populates), so they work against zava traces without modification.
+For each file, copy the exact KQL from `/tmp/awesome-gbb/skills/foundry-observability/references/queries/<file>.kql`. The queries match on `cloudRoleName` (which our `init_telemetry(service_name=...)` populates), so they work against mitie traces without modification.
 
 Run: `ls /tmp/awesome-gbb/skills/foundry-observability/references/queries/ 2>/dev/null && for f in agent-traces mcp-tool-calls first-trace-probe; do echo "=== $f.kql ==="; cat /tmp/awesome-gbb/skills/foundry-observability/references/queries/$f.kql 2>/dev/null; done`
 
@@ -1545,7 +1545,7 @@ Create `docs/queries/README.md`:
 These queries are paste-compatible drops from `foundry-observability` 1.1.1
 `references/queries/`. They match on `cloudRoleName` (populated by
 `api/server/observability.py:init_telemetry(service_name=...)`), so they
-work against zava telemetry unchanged.
+work against mitie telemetry unchanged.
 
 Run them in the App Insights "Logs" blade (or `az monitor app-insights query`).
 ```
@@ -1644,7 +1644,7 @@ echo "✓ tenant: $ACTUAL_TENANT  subscription: $ACTUAL_SUB  config: $AZURE_CONF
 
 - [ ] **Step 2: Make it executable**
 
-Run: `chmod +x /Users/arturzielinski/dev/github-repos/zava-control-plane/scripts/preflight-tenant.sh`
+Run: `chmod +x /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/scripts/preflight-tenant.sh`
 
 - [ ] **Step 3: Smoke-test (negative path)**
 
@@ -1676,7 +1676,7 @@ Create `docs/tenant-isolation.md`:
 ```markdown
 # Azure tenant isolation
 
-Zava deploys touch real Azure subscriptions. Per
+Mitie deploys touch real Azure subscriptions. Per
 [`azure-tenant-isolation` 1.1.0](https://github.com/aiappsgbb/awesome-gbb/blob/main/skills/azure-tenant-isolation/SKILL.md)
 every shell that runs `az` or `azd` MUST set `AZURE_CONFIG_DIR` (and
 `AZD_CONFIG_DIR`) to a per-tenant directory so multiple terminals do
@@ -1723,7 +1723,7 @@ scripts/preflight-tenant.sh
 # ✓ tenant: <id>  subscription: <name>  config: ~/.azure-tenants/dev
 ```
 
-Any zava `scripts/deploy-*.sh` or `azd up` invocation runs this preflight
+Any mitie `scripts/deploy-*.sh` or `azd up` invocation runs this preflight
 first. Failure aborts the deploy.
 
 ## Mandatory rules (from the skill, abridged)
@@ -1766,7 +1766,7 @@ Refs: docs/superpowers/plans/2026-05-27-foundry-substrate-unification.md Phase F
 
 - [ ] **Step 1: Find the deploy-touching paths in boot-demo.sh**
 
-Run: `grep -n "azd\|az \|az.exe" /Users/arturzielinski/dev/github-repos/zava-control-plane/scripts/boot-demo.sh`
+Run: `grep -n "azd\|az \|az.exe" /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/scripts/boot-demo.sh`
 For each match, determine whether it's a deploy path or pure-localhost (vite preview, function-host, FastAPI). The localhost paths SKIP preflight; deploy paths REQUIRE it.
 
 - [ ] **Step 2: Insert preflight call before each deploy-touching block**

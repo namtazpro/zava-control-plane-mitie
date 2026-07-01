@@ -2,7 +2,7 @@
 
 Produces ~150 ``GeneratedAsset`` rows representing campaigns, MSAs,
 SOWs, media plans, briefs, decks, and asset libraries — every asset
-linked to a brand (where applicable), a client, and a Zava subsidiary.
+linked to a brand (where applicable), a client, and a Mitie subsidiary.
 
 Plan: plan/feature-enterprise-pitch-readiness-1.md (task ``pitch-b5``).
 """
@@ -14,11 +14,11 @@ from dataclasses import dataclass
 # 5 named subsidiaries — duplicated from employee_gen.py so this module
 # stays importable even before the b1+b8 locale registry is wired.
 DEFAULT_SUBSIDIARIES: tuple[str, ...] = (
-    "ORG-zava-creative",
-    "ORG-zava-media",
-    "ORG-zava-production",
-    "ORG-zava-data",
-    "ORG-zava-group",
+    "ORG-mitie-creative",
+    "ORG-mitie-media",
+    "ORG-mitie-production",
+    "ORG-mitie-data",
+    "ORG-mitie-group",
 )
 
 # Target distribution per asset kind (must sum to 1.0).

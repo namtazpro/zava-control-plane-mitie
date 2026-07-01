@@ -40,8 +40,8 @@ def _make_workflow(workflow_id: str, workflow_type: str) -> Workflow:
         current_phase="Intake",
         created_at=now,
         sla_due_at=now + 86400,
-        jurisdiction="London-Zava",
-        agency="Zava-Test",
+        jurisdiction="London-Mitie",
+        agency="Mitie-Test",
     )
 
 

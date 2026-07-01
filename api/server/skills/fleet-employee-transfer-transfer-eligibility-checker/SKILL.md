@@ -1,6 +1,6 @@
 ---
 name: fleet-employee-transfer-transfer-eligibility-checker
-description: Decide whether a proposed employee transfer between two Zava agency subsidiaries is eligible. Check visa, notice period, releasing manager authority, receiving manager authority, and target legal-entity standing. Emit verdict ∈ {eligible, blocked} with a one-sentence reason naming the first failing gate.
+description: Decide whether a proposed employee transfer between two Mitie agency subsidiaries is eligible. Check visa, notice period, releasing manager authority, receiving manager authority, and target legal-entity standing. Emit verdict ∈ {eligible, blocked} with a one-sentence reason naming the first failing gate.
 allowed-tools: policy_search, delegated_authority_resolve_approver, delegated_authority_check_authority, vendor_registry_lookup_vendor
 ---
 

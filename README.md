@@ -1,4 +1,4 @@
-# Zava Control Plane — Apex Substrate
+# Mitie Control Plane — Apex Substrate
 
 [![OWASP Agentic AI Top 10 — 10/10 covered](https://img.shields.io/badge/OWASP%20Agentic%20Top%2010-10%2F10%20covered-brightgreen)](plan/archive/feature-agent-governance-toolkit-1.md)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
@@ -67,13 +67,13 @@ the live editorial microsite that visualises the substrate is
 
 - **Editorial essay** (static, fixture-driven) — auto-published to
   GitHub Pages on every push to `main`:
-  https://arturcrmbot.github.io/zava-control-plane/
-- **Full operator UI on a recorded tape** (`ZAVA_MODE=replay`) — the
+  https://arturcrmbot.github.io/zava-control-plane-mitie/
+- **Full operator UI on a recorded tape** (`MITIE_MODE=replay`) — the
   whole substrate in one Azure Container App, serving the operator UI
   at `/`, the essay at `/blueprint/`, the candidate portal at
   `/portal/`, and a read-only `/api/*` whose state advances against a
   2-hour tape that loops every ~15 minutes:
-  https://zava-zava-verify-fruocco.thankfulsand-2576b58e.swedencentral.azurecontainerapps.io/
+  https://mitie-mitie-verify-fruocco.thankfulsand-2576b58e.swedencentral.azurecontainerapps.io/
 
 See [`docs/blueprint-microsite-contributor-guide.md`](docs/blueprint-microsite-contributor-guide.md)
 for the editorial deploy and §14 of [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md#14-replay-mode--recorder-player-public-deploy)

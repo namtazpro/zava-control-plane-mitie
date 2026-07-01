@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Snapshot / restore the Zava simulator state.
+"""Snapshot / restore the Mitie simulator state.
 
 Bundles the Kuzu entity graph (`data/portal/entity_graph.kuzu/`) plus an
 ambient-state JSON sidecar into a portable tarball at
@@ -397,8 +397,8 @@ def _human_size(n: int) -> str:
 
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(
-        prog="zava-snapshot",
-        description="Snapshot / restore the Zava simulator state "
+        prog="mitie-snapshot",
+        description="Snapshot / restore the Mitie simulator state "
                     "(Kuzu entity graph + ambient-state sidecar).",
     )
     sub = p.add_subparsers(dest="cmd", required=True)

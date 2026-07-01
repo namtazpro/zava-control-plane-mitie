@@ -3,7 +3,7 @@ goal: Stand up Plane 2 of the Agentic Org Blueprint — a `FUNCTIONS` registry a
 version: 1.0
 date_created: 2026-05-08
 last_updated: 2026-05-09
-owner: Zava Control Plane — substrate
+owner: Mitie Control Plane — substrate
 status: 'Shipped'
 tags: [feature, architecture, agentic-org, plane-2, function-fms, ambient-agents]
 ---

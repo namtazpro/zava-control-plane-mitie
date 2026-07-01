@@ -4,7 +4,7 @@
 
 **Goal:** Ship the replay-mode container to the existing Azure Container App so visitors land on the operator UI at the existing FQDN and watch the recorded tape loop, with all three SPA bundles served by the same image.
 
-**Architecture:** Multi-stage Docker image — Node stages build the three SPA bundles (`web/client/dist`, `web/blueprint/dist`, `web/portal/dist`); final stage runs FastAPI in `ZAVA_MODE=replay` on `127.0.0.1:3101` behind nginx on `:80`. nginx routes `/` → control plane bundle, `/blueprint/` → essay bundle, `/portal/` → candidate portal, `/api/*` + SSE → uvicorn. The 2-hour tape (from Plan B Phase 6) is baked into the image at `/app/tape/tape.tar.gz`. GitHub Action rebuilds + rolls the existing ACA revision on push to `main`.
+**Architecture:** Multi-stage Docker image — Node stages build the three SPA bundles (`web/client/dist`, `web/blueprint/dist`, `web/portal/dist`); final stage runs FastAPI in `MITIE_MODE=replay` on `127.0.0.1:3101` behind nginx on `:80`. nginx routes `/` → control plane bundle, `/blueprint/` → essay bundle, `/portal/` → candidate portal, `/api/*` + SSE → uvicorn. The 2-hour tape (from Plan B Phase 6) is baked into the image at `/app/tape/tape.tar.gz`. GitHub Action rebuilds + rolls the existing ACA revision on push to `main`.
 
 **Tech Stack:** Docker multi-stage · nginx · uv · supervisord (or simple background process via shell) · Azure Container Registry · Azure Container Apps · GitHub Actions.
 
@@ -24,7 +24,7 @@
 - `deploy/replay/entrypoint.sh`
 - `deploy/replay/.dockerignore`
 
-- [ ] Dockerfile stages: `client-build` (Node 20, build all three SPAs); `api-build` (Python 3.11 + uv, sync dependencies, copy `api/` + `data/`); final (Python 3.11 slim + nginx + supervisord or a tiny entrypoint). Copy SPA bundles to `/var/www/{client,blueprint,portal}`. Copy `tapes/landing.tar.gz` to `/app/tape/tape.tar.gz`. Set env defaults: `ZAVA_MODE=replay`, `ZAVA_TAPE_PATH=/app/tape/tape.tar.gz`, `GOVERNANCE_HOT_RELOAD=0`.
+- [ ] Dockerfile stages: `client-build` (Node 20, build all three SPAs); `api-build` (Python 3.11 + uv, sync dependencies, copy `api/` + `data/`); final (Python 3.11 slim + nginx + supervisord or a tiny entrypoint). Copy SPA bundles to `/var/www/{client,blueprint,portal}`. Copy `tapes/landing.tar.gz` to `/app/tape/tape.tar.gz`. Set env defaults: `MITIE_MODE=replay`, `MITIE_TAPE_PATH=/app/tape/tape.tar.gz`, `GOVERNANCE_HOT_RELOAD=0`.
 - [ ] nginx config: root `/` → `/var/www/client`; `/blueprint/` → `/var/www/blueprint`; `/portal/` → `/var/www/portal`; `/api/` + `/internal/durable-event` → `proxy_pass http://127.0.0.1:3101` (with SSE-friendly `proxy_buffering off` + `proxy_read_timeout` extended).
 - [ ] entrypoint: start uvicorn in background bound to `127.0.0.1:3101`, then `exec nginx -g 'daemon off;'` (so nginx is PID 1).
 - [ ] `.dockerignore`: exclude `node_modules`, `.venv`, `dist`, `azurite-data`, `tests`, `.git` so the build context stays small.
@@ -32,8 +32,8 @@
 
 ### Task 1.2: Local image smoke test
 
-- [ ] `docker build -f deploy/replay/Dockerfile -t zava-replay:local .` — succeeds, image size < 1 GB.
-- [ ] `docker run --rm -p 8080:80 zava-replay:local` boots; uvicorn log shows `ZAVA_MODE=replay` + tape loaded.
+- [ ] `docker build -f deploy/replay/Dockerfile -t mitie-replay:local .` — succeeds, image size < 1 GB.
+- [ ] `docker run --rm -p 8080:80 mitie-replay:local` boots; uvicorn log shows `MITIE_MODE=replay` + tape loaded.
 - [ ] `curl http://localhost:8080/ -o /dev/null -w "%{http_code}\n"` → 200.
 - [ ] `curl http://localhost:8080/api/replay/meta` returns the tape's meta.
 - [ ] `curl -N http://localhost:8080/api/blueprint/stream | head -5` shows events arriving.
@@ -54,9 +54,9 @@
 - [ ] Steps:
   1. Checkout.
   2. Azure login (federated identity).
-  3. `az acr build` against the existing `blueprintacrzavademo` registry, image `replay:<TIMESTAMP>` + `replay:latest`, dockerfile `deploy/replay/Dockerfile`, context `.`.
+  3. `az acr build` against the existing `blueprintacrmitiedemo` registry, image `replay:<TIMESTAMP>` + `replay:latest`, dockerfile `deploy/replay/Dockerfile`, context `.`.
   4. Resolve the new digest.
-  5. `az containerapp update --name blueprint --resource-group zava-control-plane-demo --image <registry>/replay@<digest>` to roll the existing app (URL stays `blueprint.jollygrass-c41bb8b9.swedencentral.azurecontainerapps.io`).
+  5. `az containerapp update --name blueprint --resource-group zava-control-plane-mitie-demo --image <registry>/replay@<digest>` to roll the existing app (URL stays `blueprint.jollygrass-c41bb8b9.swedencentral.azurecontainerapps.io`).
 - [ ] Concurrency group on the workflow so two pushes don't race a revision swap.
 - [ ] Commit: `ci(deploy): deploy-replay workflow`.
 
@@ -94,7 +94,7 @@
 **Files (modify):** environment defaults for `VITE_DEMO_URL` + `VITE_ESSAY_URL` in `web/blueprint/.env.production` and `web/client/.env.production` (create if missing).
 
 - [ ] `VITE_DEMO_URL=https://blueprint.jollygrass-c41bb8b9.swedencentral.azurecontainerapps.io/`
-- [ ] `VITE_ESSAY_URL=https://arturcrmbot.github.io/zava-control-plane/`
+- [ ] `VITE_ESSAY_URL=https://arturcrmbot.github.io/zava-control-plane-mitie/`
 - [ ] Rebuild both bundles, deploy. Verify the two CTAs round-trip.
 - [ ] Commit: `chore(deploy): wire bidirectional CTA URLs to production`.
 
@@ -107,7 +107,7 @@
 **Files (modify):** `README.md`, `.poc-safety`.
 
 - [ ] In README, add a "Live demo" section above the existing safety section linking to the FQDN with a screenshot.
-- [ ] Add an explicit bullet to `.poc-safety` (or its README counterpart): *"Exception: the read-only replay mode (`ZAVA_MODE=replay`) is safe for public ingress — it serves a recorded tape, gates every write at 403, and runs no LLM. Removing the `POC_UNSAFE_FOR_PUBLIC_DEPLOY=1` marker is NOT required for the replay deploy and MUST NOT be done until the live-mode hardening items are complete."*
+- [ ] Add an explicit bullet to `.poc-safety` (or its README counterpart): *"Exception: the read-only replay mode (`MITIE_MODE=replay`) is safe for public ingress — it serves a recorded tape, gates every write at 403, and runs no LLM. Removing the `POC_UNSAFE_FOR_PUBLIC_DEPLOY=1` marker is NOT required for the replay deploy and MUST NOT be done until the live-mode hardening items are complete."*
 - [ ] Commit: `docs(deploy): README live-demo section + .poc-safety clarification`.
 
 ### Task 4.2: Operator runbook

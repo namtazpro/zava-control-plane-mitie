@@ -11,11 +11,11 @@ _EXPECTED_KEYS = {"subsidiaries", "talent_flows", "client_overlap"}
 
 def _seed_five_subsidiaries(g) -> None:
     for sid, name, country, hc in (
-        ("ORG-zava-creative", "Zava Creative", "UK", 22),
-        ("ORG-zava-media", "Zava Media", "US", 18),
-        ("ORG-zava-production", "Zava Production", "DE", 25),
-        ("ORG-zava-data", "Zava Data", "UK", 14),
-        ("ORG-zava-group", "Zava Group", "UK", 20),
+        ("ORG-mitie-creative", "Mitie Creative", "UK", 22),
+        ("ORG-mitie-media", "Mitie Media", "US", 18),
+        ("ORG-mitie-production", "Mitie Production", "DE", 25),
+        ("ORG-mitie-data", "Mitie Data", "UK", 14),
+        ("ORG-mitie-group", "Mitie Group", "UK", 20),
     ):
         g.upsert(EntityWrite(
             kind="Subsidiary", id=sid,
@@ -60,21 +60,21 @@ def test_holding_view_headcount_uses_static_when_no_employed_by(graph, client):
     r = client.get("/api/network/holding-view")
     body = r.json()
     by_id = {s["id"]: s for s in body["subsidiaries"]}
-    assert by_id["ORG-zava-creative"]["headcount"] == 22
-    assert by_id["ORG-zava-data"]["headcount"] == 14
+    assert by_id["ORG-mitie-creative"]["headcount"] == 22
+    assert by_id["ORG-mitie-data"]["headcount"] == 14
 
 
 def test_holding_view_skips_subsidiary_with_blank_id(graph, client):
     # Even garbage data on the wire mustn't 500 the panel. The route
     # filters out non-string / empty ids defensively.
     graph.upsert(EntityWrite(
-        kind="Subsidiary", id="ORG-zava-real",
+        kind="Subsidiary", id="ORG-mitie-real",
         attrs={"name": "Real Sub", "country": "UK", "headcount": 5},
     ))
     r = client.get("/api/network/holding-view")
     assert r.status_code == 200
     ids = [s["id"] for s in r.json()["subsidiaries"]]
-    assert "ORG-zava-real" in ids
+    assert "ORG-mitie-real" in ids
     assert "" not in ids
 
 

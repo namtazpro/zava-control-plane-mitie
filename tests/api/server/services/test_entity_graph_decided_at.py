@@ -89,7 +89,7 @@ def test_record_decision_empty_typed_keys_skipped(graph: EntityGraph):
         reason="ok",
         decided_at=datetime(2026, 5, 13, 9, 0, 0),
         source_event="workflow.signoff.approved",
-        attributes={"vendor_id": "", "amount_gbp": None, "client_brand": "Zava"},
+        attributes={"vendor_id": "", "amount_gbp": None, "client_brand": "Mitie"},
         decided_on=(),
     )
     rows = graph.query(
@@ -98,4 +98,4 @@ def test_record_decision_empty_typed_keys_skipped(graph: EntityGraph):
     )
     assert rows[0]["v"] is None
     assert rows[0]["amt"] is None
-    assert rows[0]["b"] == "Zava"
+    assert rows[0]["b"] == "Mitie"

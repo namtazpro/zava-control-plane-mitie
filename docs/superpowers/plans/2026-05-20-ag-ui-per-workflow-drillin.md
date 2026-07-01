@@ -50,7 +50,7 @@ We need to know exactly which `FleetEvent.type` values fire during one hiring ru
 
 Run:
 ```bash
-cd /Users/arturzielinski/dev/github-repos/zava-control-plane
+cd /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie
 source .venv/bin/activate
 grep -rn 'bus.emit\|bus.publish\|FleetEvent(' api/server/services/ api/server/routes/ \
   | grep -v test | grep -v "#" | awk -F: '{print $1}' | sort -u

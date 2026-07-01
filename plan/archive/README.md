@@ -11,7 +11,7 @@ Shipped / completed plans kept for audit and historical context. **Do not read a
 | [feature-agent-governance-toolkit-1.md](feature-agent-governance-toolkit-1.md) | Completed (8/8 phases) | AGT v3.4 — 10/10 OWASP Agentic AI Top 10 coverage, in-process governance kernel, audit chain verification, evidence panel. |
 | [feature-authority-and-personae-1.md](feature-authority-and-personae-1.md) | Completed | Authority matrix + persona registry — 32 personae across 14+5 domains. |
 | [feature-fleet-domain-substrate-1.md](feature-fleet-domain-substrate-1.md) | Completed | Brought all six fleet-* domains to first-class FM substrate parity. |
-| [refactor-rebrand-zava-1.md](refactor-rebrand-zava-1.md) | Completed | Legacy-brand → Zava rebrand (2026-05-08). |
+| [refactor-rebrand-mitie-1.md](refactor-rebrand-mitie-1.md) | Completed | Legacy-brand → Mitie rebrand (2026-05-08). |
 | [feature-humanize-cosmic-lens-1.md](feature-humanize-cosmic-lens-1.md) | Shipped | Cosmic-lens humanization — every interactive surface reads as plain English via `web/shared/humanize.ts`. Shipped 2026-05-11 as Track F (`f1`–`f8`) of `refactor-repo-coherence-remediation-1.md`. |
 
 ## Why these were archived

@@ -12,14 +12,14 @@ const item: PolicyItem = {
   type: "policy", id: "policy:P-1:abc", timestamp: 100,
   policyId: "autonomy.threshold.vendor-kyc", severity: null,
   description: "Autonomy threshold for vendor-kyc",
-  currentValue: 0.85, actor: "alice@zava",
+  currentValue: 0.85, actor: "alice@mitie",
 };
 
 describe("PolicyCard", () => {
   it("renders the description, actor and current value", () => {
     render(<MemoryRouter><PolicyCard item={item} /></MemoryRouter>);
     expect(screen.getByText(/Autonomy threshold for vendor-kyc/)).toBeTruthy();
-    expect(screen.getByText(/alice@zava/)).toBeTruthy();
+    expect(screen.getByText(/alice@mitie/)).toBeTruthy();
     expect(screen.getByText(/0\.85/)).toBeTruthy();
   });
   it("Acknowledge button hides the card locally", () => {

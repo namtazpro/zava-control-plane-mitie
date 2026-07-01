@@ -63,8 +63,8 @@ def match_course(
     propose a substitute course.
     """
     span = trace.get_current_span()
-    span.set_attribute("zava.learning_catalogue.topic", str(topic))
-    span.set_attribute("zava.learning_catalogue.requested_title", str(requested_title))
+    span.set_attribute("mitie.learning_catalogue.topic", str(topic))
+    span.set_attribute("mitie.learning_catalogue.requested_title", str(requested_title))
     return _synth_match_course(topic, requested_title, target_start_date)
 
 
@@ -115,8 +115,8 @@ def reserve_seat(course_id: str, employee_id: str, course_start_date: str) -> di
     course_start_date)` triple -> byte-identical booking_id.
     """
     span = trace.get_current_span()
-    span.set_attribute("zava.learning_catalogue.course_id", str(course_id))
-    span.set_attribute("zava.learning_catalogue.employee_id", str(employee_id))
+    span.set_attribute("mitie.learning_catalogue.course_id", str(course_id))
+    span.set_attribute("mitie.learning_catalogue.employee_id", str(employee_id))
     return _synth_reserve_seat(course_id, employee_id, course_start_date)
 
 

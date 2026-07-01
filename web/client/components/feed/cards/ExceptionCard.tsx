@@ -72,7 +72,7 @@ export default function ExceptionCard({
       const r = await apiFetch(`/api/exceptions/${e.id}/resolve`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ resolution: id, resolvedBy: "reviewer@zava" }),
+        body: JSON.stringify({ resolution: id, resolvedBy: "reviewer@mitie" }),
         signal: ctrl.signal,
       });
       if (!r.ok) {

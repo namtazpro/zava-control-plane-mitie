@@ -76,8 +76,8 @@ def test_take_snapshot_writes_expected_json_files(tmp_path: Path, isolated_app_s
         current_phase="Audit",
         created_at=1_716_399_200.0,
         sla_due_at=1_716_485_600.0,
-        jurisdiction="London-Zava",
-        agency="Zava",
+        jurisdiction="London-Mitie",
+        agency="Mitie",
         payload={"amount": 1200, "persona": "controller"},
     )
     app_state.store.upsert_workflow(workflow)

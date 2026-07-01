@@ -2,7 +2,7 @@
 in-process-aware /api/authority/health route.
 
 Background: a production deploy of the substrate (see
-zava-control-plane.yellowstone-… troubleshooting May 2026) mounted
+zava-control-plane-mitie.yellowstone-… troubleshooting May 2026) mounted
 ``StaticFiles(directory=..., html=True)`` at ``/`` to serve the
 React bundle. That mount served ``index.html`` for any unmatched
 path, including ``/healthz`` and unknown ``/api/*`` paths, masking

@@ -109,14 +109,14 @@ writes the result to `data/portal/entity_graph.kuzu`; a snapshot bundles
 that directory into a portable tarball for fast cold-start restore.
 
 ```bash
-# One-off: build the canonical Zava demo state and snapshot it
+# One-off: build the canonical Mitie demo state and snapshot it
 # (deletes any existing data/portal/entity_graph.kuzu first).
 make data-pack-save
-# → writes data/snapshots/zava-baseline.tgz (≈ 1500 nodes, 5000+ edges)
+# → writes data/snapshots/mitie-baseline.tgz (≈ 1500 nodes, 5000+ edges)
 
 # Boot the stack from that snapshot. If the snapshot doesn't exist yet,
 # `boot-demo.sh` materialises + saves it on the fly before restoring.
-BOOT_DEMO_SNAPSHOT=zava-baseline make up
+BOOT_DEMO_SNAPSHOT=mitie-baseline make up
 
 # Inspect available snapshots
 make snapshot-list

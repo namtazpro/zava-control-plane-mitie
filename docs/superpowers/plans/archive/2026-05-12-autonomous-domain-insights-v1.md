@@ -32,7 +32,7 @@
 - [ ] **Step 1: Verify main is clean**
 
 ```bash
-cd /Users/arturzielinski/dev/github-repos/zava-control-plane-poc1
+cd /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie-poc1
 git status
 git log --oneline -3
 ```
@@ -2820,7 +2820,7 @@ Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
 - [ ] **Step 1: Wipe the live graph + boot demo profile**
 
 ```bash
-cd /Users/arturzielinski/dev/github-repos/zava-control-plane-poc1/.worktrees/autonomous-insights-v1
+cd /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie-poc1/.worktrees/autonomous-insights-v1
 rm -rf data/portal/entity_graph.kuzu
 INSIGHT_REFRESH_SECONDS=15 INSIGHT_LOOP_ENABLED=1 make up
 ```

@@ -1,4 +1,4 @@
-export const REPLAY_BLOCKED_EVENT = "zava:replay-blocked" as const;
+export const REPLAY_BLOCKED_EVENT = "mitie:replay-blocked" as const;
 
 export interface ReplayBlockedDetail {
   message: string;

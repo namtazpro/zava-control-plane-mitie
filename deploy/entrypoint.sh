@@ -14,9 +14,9 @@ PORT="${PORT:-80}"
 # event is replayed from the baked tape. Skip the Functions host
 # entirely so the container is leaner and there's no AzureWebJobsStorage
 # dependency at runtime.
-if [[ "${ZAVA_MODE:-live}" == "replay" ]]; then
-  echo "[entrypoint] ZAVA_MODE=replay → skipping Functions host"
-  echo "[entrypoint] ZAVA_TAPE_PATH=${ZAVA_TAPE_PATH:-/app/tape/tape.tar.gz}"
+if [[ "${MITIE_MODE:-live}" == "replay" ]]; then
+  echo "[entrypoint] MITIE_MODE=replay → skipping Functions host"
+  echo "[entrypoint] MITIE_TAPE_PATH=${MITIE_TAPE_PATH:-/app/tape/tape.tar.gz}"
   echo "[entrypoint] starting uvicorn on :${PORT}"
   exec uvicorn api.server.main:app --host 0.0.0.0 --port "${PORT}" --workers 1
 fi
@@ -29,7 +29,7 @@ echo "[entrypoint] starting Azure Functions host on :${FUNC_PORT}"
 # crash with "Could not set lock on file". Give the func worker its own
 # isolated PORTAL_DATA_DIR; activities that need shared state call back
 # into FastAPI via FASTAPI_WEBHOOK_URL (http://localhost:80).
-FUNC_PORTAL_DATA_DIR="${FUNC_PORTAL_DATA_DIR:-/tmp/zava-func-portal}"
+FUNC_PORTAL_DATA_DIR="${FUNC_PORTAL_DATA_DIR:-/tmp/mitie-func-portal}"
 mkdir -p "${FUNC_PORTAL_DATA_DIR}"
 (
   # function_app.py + host.json live at /app (the func project root).

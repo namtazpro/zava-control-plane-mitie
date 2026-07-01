@@ -64,7 +64,7 @@ async def lifespan(app: FastAPI):
 
         path = tape_path()
         if not path:
-            raise RuntimeError("ZAVA_MODE=replay requires ZAVA_TAPE_PATH")
+            raise RuntimeError("MITIE_MODE=replay requires MITIE_TAPE_PATH")
 
         loader = TapeLoader(path).load()
         player = Player(loader)
@@ -282,30 +282,30 @@ async def lifespan(app: FastAPI):
     # uvicorn --reload cycle ends with a single subscription.
     _whats_new_off = _whats_new_attach(app_state.bus)
 
-    # Optional in-process Recorder. Set ZAVA_RECORD_TO=/path/to/tape.tar.gz
+    # Optional in-process Recorder. Set MITIE_RECORD_TO=/path/to/tape.tar.gz
     # to capture every bus event + mutation that fires during this lifespan
     # into a tape archive. Stopped + packed on teardown. Used by
     # scripts/record_tape.sh to produce replay tapes against the same
     # substrate that boot-demo.sh runs against.
     #
-    # ZAVA_RECORD_WARMUP_S (default 20) — sleep before taking the t=0
+    # MITIE_RECORD_WARMUP_S (default 20) — sleep before taking the t=0
     # snapshot so the simulator's ramp_loop + portal seed have time to
     # spawn workflows. Without this the snapshot is bare and the replay
     # UI starts empty until mutations slowly populate it over the loop.
     _recorder_holder: list = [None]
-    _record_to = os.environ.get("ZAVA_RECORD_TO")
+    _record_to = os.environ.get("MITIE_RECORD_TO")
     if _record_to:
         from pathlib import Path as _Path
         from api.server.services.replay.recorder import Recorder
 
         async def _record_with_warmup() -> None:
-            warmup_s = float(os.environ.get("ZAVA_RECORD_WARMUP_S", "20"))
+            warmup_s = float(os.environ.get("MITIE_RECORD_WARMUP_S", "20"))
             print(f"[server] recording → {_record_to} (warmup {warmup_s}s, then snapshot + capture)")
             try:
                 await asyncio.sleep(warmup_s)
                 rec = Recorder(
                     out_path=_Path(_record_to),
-                    app_sha=os.environ.get("ZAVA_APP_SHA"),
+                    app_sha=os.environ.get("MITIE_APP_SHA"),
                 )
                 await rec.start()
                 _recorder_holder[0] = rec
@@ -409,7 +409,7 @@ async def lifespan(app: FastAPI):
         await lifespan_shutdown(app)
 
 
-app = FastAPI(title="Zava Control Plane (Python POC1)", lifespan=lifespan)
+app = FastAPI(title="Mitie Control Plane (Python POC1)", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=_cors_allowed_origins(),
@@ -539,15 +539,15 @@ for r in (stream_router, workflows_router, exceptions_router, policy_router,
           workflow_agui_router):
     app.include_router(r)
 
-# --- Production multi-SPA mount (full Zava container) -----------------
-# When ZAVA_STATIC_BUNDLE_DIR is set (production deploy via deploy/Dockerfile)
+# --- Production multi-SPA mount (full Mitie container) -----------------
+# When MITIE_STATIC_BUNDLE_DIR is set (production deploy via deploy/Dockerfile)
 # this mounts /portal, /blueprint and / from the baked SPA bundles, and
 # installs an /api/{rest:path} 404 catch-all so the root SPA can never
 # silently swallow misrouted API requests. No-op in dev (env var unset).
 from api.server.static_production import mount_production_static
 _production_mounted = mount_production_static(app)
 if _production_mounted:
-    print("[server] mounted production SPA bundles from ZAVA_STATIC_BUNDLE_DIR")
+    print("[server] mounted production SPA bundles from MITIE_STATIC_BUNDLE_DIR")
 
 # Mount the built blueprint Vite bundle if present (single-bundle deploy).
 # Skipped when the production multi-SPA mount above is active, because that

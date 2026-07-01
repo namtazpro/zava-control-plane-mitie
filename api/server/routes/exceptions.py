@@ -23,7 +23,7 @@ class BulkResolveBody(BaseModel):
 
 class ResolveBody(BaseModel):
     resolution: Resolution
-    resolved_by: str = "reviewer@zava"
+    resolved_by: str = "reviewer@mitie"
 
 
 @router.get("")

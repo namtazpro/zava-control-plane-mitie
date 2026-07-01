@@ -66,11 +66,11 @@ const envelopes = new Map<string, Envelope>();
 [
   seedEnvelope("env_001", "MSA renewal — Brand Northwind", "ctr_renew_001", "contract-renewal", "sent", [
     { recipient_id: "r1", name: "Jin Park", email: "jin.park@northwind.example", routing_order: 1, status: "pending" },
-    { recipient_id: "r2", name: "Aisha Rao", email: "aisha.rao@zava.example", routing_order: 2, status: "pending" },
+    { recipient_id: "r2", name: "Aisha Rao", email: "aisha.rao@mitie.example", routing_order: 2, status: "pending" },
   ]),
   seedEnvelope("env_002", "DPIA addendum — Contoso", "ctr_review_002", "contract-review", "in_progress", [
     { recipient_id: "r1", name: "Marcus Hall", email: "marcus.hall@contoso.example", routing_order: 1, status: "signed", signed_at: now() },
-    { recipient_id: "r2", name: "Priya Shah", email: "priya.shah@zava.example", routing_order: 2, status: "pending" },
+    { recipient_id: "r2", name: "Priya Shah", email: "priya.shah@mitie.example", routing_order: 2, status: "pending" },
   ]),
   seedEnvelope("env_003", "Vendor KYC attestation — Lumen Studios", "kyc_003", "vendor-kyc", "completed", [
     { recipient_id: "r1", name: "Sam Beale", email: "sam@lumen.example", routing_order: 1, status: "signed", signed_at: now() },
@@ -80,7 +80,7 @@ const envelopes = new Map<string, Envelope>();
   ]),
   seedEnvelope("env_005", "Vendor KYC — Polaris Talent", "kyc_005", "vendor-kyc", "sent", [
     { recipient_id: "r1", name: "Owen Webb", email: "owen@polaris-talent.example", routing_order: 1, status: "pending" },
-    { recipient_id: "r2", name: "Aisha Rao", email: "aisha.rao@zava.example", routing_order: 2, status: "pending" },
+    { recipient_id: "r2", name: "Aisha Rao", email: "aisha.rao@mitie.example", routing_order: 2, status: "pending" },
   ]),
   seedEnvelope("env_006", "Master services review — Fabrikam", "ctr_review_006", "contract-review", "in_progress", [
     { recipient_id: "r1", name: "Lena Ortiz", email: "lena@fabrikam.example", routing_order: 1, status: "signed", signed_at: now() },

@@ -45,7 +45,7 @@ def test_creative_campaign_projection_emits_customer_agency_and_campaign_asset()
 def test_creative_campaign_emits_first_class_campaign():
     wf = make_workflow(
         "CMP-0001", "creative-campaign",
-        {"client_brand": "Aurora", "agency": "Zava-Creative", "category": "fmcg",
+        {"client_brand": "Aurora", "agency": "Mitie-Creative", "category": "fmcg",
          "channels": ["tv", "social"], "jurisdictions": ["UK", "US"]},
         nest_under="brief",
     )

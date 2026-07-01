@@ -24,8 +24,8 @@ def graph(tmp_path: Path) -> EntityGraph:
         attrs={"code": "6010", "name": "External production", "type": "expense"},
     ))
     g.upsert(EntityWrite(
-        kind="CostCentre", id="CC-zava-creative",
-        attrs={"name": "Zava Creative", "subsidiary_id": "ORG-zava-creative"},
+        kind="CostCentre", id="CC-mitie-creative",
+        attrs={"name": "Mitie Creative", "subsidiary_id": "ORG-mitie-creative"},
     ))
     return g
 
@@ -47,7 +47,7 @@ def test_booked_against_account(graph: EntityGraph):
 
 
 def test_costed_to_costcentre(graph: EntityGraph):
-    graph.link("MONEY-INV-1", "COSTED_TO", "CC-zava-creative")
+    graph.link("MONEY-INV-1", "COSTED_TO", "CC-mitie-creative")
     # Plan §2.2 had `(c:CostCentre) RETURN count(*) AS c` — Kuzu 0.6.1 rejects
     # the alias collision ("Cannot evaluate expression with type
     # AGGREGATE_FUNCTION"). Renamed the node alias to `cc`; semantics unchanged.

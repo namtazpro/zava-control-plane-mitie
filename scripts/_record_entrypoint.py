@@ -67,7 +67,7 @@ async def main(argv: list[str]) -> int:
     from api.server.services.replay.recorder import Recorder
     from api.server.state import app_state
 
-    recorder = Recorder(out_path=args.out, app_sha=os.environ.get("ZAVA_APP_SHA"))
+    recorder = Recorder(out_path=args.out, app_sha=os.environ.get("MITIE_APP_SHA"))
     stop_event = asyncio.Event()
     loop = asyncio.get_running_loop()
 

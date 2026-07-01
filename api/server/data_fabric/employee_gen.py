@@ -20,11 +20,11 @@ from api.shared.functions import FUNCTIONS, PersonaTree
 
 # 5 named subsidiaries — distribution target is ~even across these.
 SUBSIDIARIES: tuple[str, ...] = (
-    "ORG-zava-creative",
-    "ORG-zava-media",
-    "ORG-zava-production",
-    "ORG-zava-data",
-    "ORG-zava-group",
+    "ORG-mitie-creative",
+    "ORG-mitie-media",
+    "ORG-mitie-production",
+    "ORG-mitie-data",
+    "ORG-mitie-group",
 )
 
 # Region distribution. Hard-coded here (b8's locales registry may not
@@ -52,7 +52,7 @@ _DEPARTMENT_LABEL: dict[str, str] = {
     "legacy": "Shared Services",
 }
 
-_EMAIL_DOMAIN = "zava.example"
+_EMAIL_DOMAIN = "mitie.example"
 _EMPLOYED_FROM_START = date(2020, 1, 1)
 
 

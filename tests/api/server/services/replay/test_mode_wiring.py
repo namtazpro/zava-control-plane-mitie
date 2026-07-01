@@ -127,9 +127,9 @@ def test_is_replay_reads_env_case_insensitively(monkeypatch: pytest.MonkeyPatch,
     from api.server.services.replay.mode import is_replay
 
     if mode_value is None:
-        monkeypatch.delenv("ZAVA_MODE", raising=False)
+        monkeypatch.delenv("MITIE_MODE", raising=False)
     else:
-        monkeypatch.setenv("ZAVA_MODE", mode_value)
+        monkeypatch.setenv("MITIE_MODE", mode_value)
 
     assert is_replay() is expected
 
@@ -137,7 +137,7 @@ def test_is_replay_reads_env_case_insensitively(monkeypatch: pytest.MonkeyPatch,
 async def test_app_state_skips_cadence_tasks_in_replay(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ENTITY_PLANE_ENABLED", "0")
     monkeypatch.setenv("DREAM_PASS_DEMO_CADENCE_SECONDS", "1")
-    monkeypatch.setenv("ZAVA_MODE", "replay")
+    monkeypatch.setenv("MITIE_MODE", "replay")
 
     app_state, calls = _prepare_cadence_test_state(monkeypatch)
     try:
@@ -151,7 +151,7 @@ async def test_app_state_skips_cadence_tasks_in_replay(monkeypatch: pytest.Monke
 async def test_app_state_starts_cadence_tasks_when_live(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("ENTITY_PLANE_ENABLED", "0")
     monkeypatch.setenv("DREAM_PASS_DEMO_CADENCE_SECONDS", "1")
-    monkeypatch.delenv("ZAVA_MODE", raising=False)
+    monkeypatch.delenv("MITIE_MODE", raising=False)
 
     app_state, calls = _prepare_cadence_test_state(monkeypatch)
     try:
@@ -175,8 +175,8 @@ async def test_lifespan_replay_starts_player_without_simulator(
         nonlocal ramp_calls
         ramp_calls += 1
 
-    monkeypatch.setenv("ZAVA_MODE", "replay")
-    monkeypatch.setenv("ZAVA_TAPE_PATH", str(tape_path))
+    monkeypatch.setenv("MITIE_MODE", "replay")
+    monkeypatch.setenv("MITIE_TAPE_PATH", str(tape_path))
     monkeypatch.setattr(main_module.simulator_orchestrator, "ramp_loop", fake_ramp_loop)
     set_active_player(None)
 
@@ -218,8 +218,8 @@ async def test_lifespan_replay_closes_loader_when_player_start_fails(
         aclosed = True
         await original_aclose()
 
-    monkeypatch.setenv("ZAVA_MODE", "replay")
-    monkeypatch.setenv("ZAVA_TAPE_PATH", str(tape_path))
+    monkeypatch.setenv("MITIE_MODE", "replay")
+    monkeypatch.setenv("MITIE_TAPE_PATH", str(tape_path))
     monkeypatch.setattr(player_module.Player, "start", fake_start)
     monkeypatch.setattr(tape_loader_module.TapeLoader, "close", tracking_close)
     monkeypatch.setattr(main_module.app_state, "aclose", tracking_aclose)
@@ -290,8 +290,8 @@ async def test_lifespan_live_mode_does_not_set_player(
         def aclose(self) -> None:
             return None
 
-    monkeypatch.delenv("ZAVA_MODE", raising=False)
-    monkeypatch.delenv("ZAVA_TAPE_PATH", raising=False)
+    monkeypatch.delenv("MITIE_MODE", raising=False)
+    monkeypatch.delenv("MITIE_TAPE_PATH", raising=False)
     monkeypatch.setenv("DREAM_PASS_DEMO_CADENCE_SECONDS", "0")
     monkeypatch.setattr(main_module.app_state.fm, "start", fake_fm_start)
     monkeypatch.setattr(main_module.app_state.fm, "stop", fake_fm_stop)

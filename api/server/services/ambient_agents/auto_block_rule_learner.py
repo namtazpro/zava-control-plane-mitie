@@ -241,7 +241,7 @@ def history_snapshot() -> dict[str, list[str]]:
 
 # ---------------------------------------------------------------------------
 # Snapshot protocol (pitch-j7) — module-level dump/restore so the
-# zava-snapshot bundle can preserve learned state across restarts.
+# mitie-snapshot bundle can preserve learned state across restarts.
 # ---------------------------------------------------------------------------
 
 

@@ -93,7 +93,7 @@ def test_bootstrap_completes_before_reflector_subscribes(tmp_path: Path, monkeyp
             current_phase="Intake",
             created_at=now,
             sla_due_at=now + 3600,
-            jurisdiction="London-Zava",
+            jurisdiction="London-Mitie",
             agency="TestAgency",
         )
         state.store.upsert_workflow(wf)

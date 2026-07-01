@@ -34,7 +34,7 @@ from api.functions.graphs.executors.agents.runtime import LLMRuntimeResult
 _DEFAULT_API_VERSION = "2024-10-21"
 
 # Retry budget for transient 429 (rate-limit) / 500-class errors. The AOAI
-# deployment in zava-verify runs with a low per-minute quota (40 RPM / 40K
+# deployment in mitie-verify runs with a low per-minute quota (40 RPM / 40K
 # TPM) and the simulator can burst above that. Without retry the orchestrator
 # bails on the first 429 and the workflow is stuck in Intake forever.
 _RETRY_MAX_ATTEMPTS = 6

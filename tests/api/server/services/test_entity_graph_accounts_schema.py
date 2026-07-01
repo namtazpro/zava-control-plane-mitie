@@ -29,14 +29,14 @@ def test_account_node_writeable(graph: EntityGraph):
 
 def test_costcentre_node_writeable(graph: EntityGraph):
     graph.upsert(EntityWrite(
-        kind="CostCentre", id="CC-zava-creative",
+        kind="CostCentre", id="CC-mitie-creative",
         attrs={
-            "name": "Zava Creative",
-            "subsidiary_id": "ORG-zava-creative",
+            "name": "Mitie Creative",
+            "subsidiary_id": "ORG-mitie-creative",
             "owner_role": "regional_account_lead",
         },
     ))
     rows = graph.query(
-        "MATCH (c:CostCentre {id: 'CC-zava-creative'}) RETURN c.name AS n"
+        "MATCH (c:CostCentre {id: 'CC-mitie-creative'}) RETURN c.name AS n"
     )
-    assert rows[0]["n"] == "Zava Creative"
+    assert rows[0]["n"] == "Mitie Creative"

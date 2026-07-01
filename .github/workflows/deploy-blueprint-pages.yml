@@ -6,7 +6,7 @@
 # statically-hosted bundle.
 #
 # Project Pages serve at https://<owner>.github.io/<repo>/, so we build with
-# BASE_PATH=/zava-control-plane/ to make Vite emit asset URLs at that prefix.
+# BASE_PATH=/zava-control-plane-mitie/ to make Vite emit asset URLs at that prefix.
 # If you later attach a custom domain (CNAME) at the root, drop the BASE_PATH
 # env var so vite.config.ts falls back to "/".
 #

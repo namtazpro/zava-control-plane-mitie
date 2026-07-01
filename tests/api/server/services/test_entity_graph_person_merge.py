@@ -21,7 +21,7 @@ def test_seed_then_projection_does_not_blank_name(graph: EntityGraph):
     # Phase 1: full named seed from DataPack
     graph.upsert(EntityWrite(
         kind="Person", id="PERSON-EMP-0042",
-        attrs={"name": "Aisha Khan", "email": "aisha@zava", "role": "ap_clerk"},
+        attrs={"name": "Aisha Khan", "email": "aisha@mitie", "role": "ap_clerk"},
     ))
     # Phase 2: a workflow projection later references the same id with no attrs
     graph.upsert(EntityWrite(
@@ -46,7 +46,7 @@ def test_seed_then_projection_does_not_blank_name_with_explicit_empty(graph: Ent
     """
     graph.upsert(EntityWrite(
         kind="Person", id="PERSON-EMP-0099",
-        attrs={"name": "Jin Park", "email": "jin@zava", "role": "engineer"},
+        attrs={"name": "Jin Park", "email": "jin@mitie", "role": "engineer"},
     ))
     graph.upsert(EntityWrite(
         kind="Person", id="PERSON-EMP-0099",
@@ -58,4 +58,4 @@ def test_seed_then_projection_does_not_blank_name_with_explicit_empty(graph: Ent
     )
     assert rows[0]["p.name"] == "Jin Park"
     assert rows[0]["p.role"] == "engineer"
-    assert rows[0]["p.email"] == "jin@zava"
+    assert rows[0]["p.email"] == "jin@mitie"

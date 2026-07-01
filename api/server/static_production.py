@@ -1,7 +1,7 @@
 """Mount the three built SPA bundles for the production (containerised)
-deploy of the Zava control plane.
+deploy of the Mitie control plane.
 
-Dev mode is unaffected — this module is a no-op unless ``ZAVA_STATIC_BUNDLE_DIR``
+Dev mode is unaffected — this module is a no-op unless ``MITIE_STATIC_BUNDLE_DIR``
 points at an existing directory containing ``client/``, ``portal/`` and
 ``blueprint/`` subfolders. In local dev, Vite serves each SPA on its own
 port (5273/5274/5275) and proxies ``/api`` back to FastAPI on :3101.
@@ -29,7 +29,7 @@ So this module explicitly:
 
 The same pattern is already used by ``static_blueprint.py`` for the
 single-bundle "blueprint microsite" deploy. This module is its multi-SPA
-sibling for the full Zava control plane container.
+sibling for the full Mitie control plane container.
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ from fastapi.staticfiles import StaticFiles
 
 
 def _bundle_root() -> Path | None:
-    env = os.environ.get("ZAVA_STATIC_BUNDLE_DIR")
+    env = os.environ.get("MITIE_STATIC_BUNDLE_DIR")
     if not env:
         return None
     p = Path(env)
@@ -54,7 +54,7 @@ def mount_production_static(app: FastAPI) -> bool:
     """Mount the 3 SPA bundles for production deploys.
 
     Returns True when at least the operator client bundle is found and
-    mounted, False when ``ZAVA_STATIC_BUNDLE_DIR`` is unset / empty
+    mounted, False when ``MITIE_STATIC_BUNDLE_DIR`` is unset / empty
     (typical dev case).
     """
     root = _bundle_root()
@@ -74,14 +74,14 @@ def mount_production_static(app: FastAPI) -> bool:
         app.mount(
             "/portal",
             StaticFiles(directory=str(portal_dir), html=True),
-            name="zava-portal-bundle",
+            name="mitie-portal-bundle",
         )
 
     if (blueprint_dir / "index.html").is_file():
         app.mount(
             "/blueprint",
             StaticFiles(directory=str(blueprint_dir), html=True),
-            name="zava-blueprint-bundle",
+            name="mitie-blueprint-bundle",
         )
 
     # ── 2. API catch-all — MUST be registered before the root SPA mount
@@ -120,7 +120,7 @@ def mount_production_static(app: FastAPI) -> bool:
         app.mount(
             "/assets",
             StaticFiles(directory=str(assets_dir)),
-            name="zava-client-assets",
+            name="mitie-client-assets",
         )
 
     client_index = client_dir / "index.html"

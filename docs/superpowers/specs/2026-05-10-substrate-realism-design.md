@@ -2,7 +2,7 @@
 
 **Date:** 2026-05-10
 **Scope:** `api/shared/domains.py`, `api/server/services/simulator_orchestrator.py`, `api/server/services/persona_responder.py`, `api/server/services/ambient_dispatcher.py`, `api/server/services/entity_graph.py`, `api/server/routes/internal_durable_event.py`, `api/server/routes/blueprint.py`, `web/blueprint/src/components/cosmicLens/lib/useLiveCosmic.ts`, `README.md`.
-**Goal:** Make the Zava control-plane substrate feel like a real business — domains spawn at realistic cadences, the cosmic lens consumes the events the producers actually emit, HITL gates produce real decision moments, ambient pulses keep the scene alive between workflow spawns, and total event throughput stays bounded.
+**Goal:** Make the Mitie control-plane substrate feel like a real business — domains spawn at realistic cadences, the cosmic lens consumes the events the producers actually emit, HITL gates produce real decision moments, ambient pulses keep the scene alive between workflow spawns, and total event throughput stays bounded.
 
 ## Problem
 

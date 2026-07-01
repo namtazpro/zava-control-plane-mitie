@@ -18,7 +18,7 @@ from api.functions.webhook import emit
 
 ExecuteFn = Callable[[dict], Awaitable[dict]]
 
-_tracer = trace.get_tracer("zava.graphs.executor")
+_tracer = trace.get_tracer("mitie.graphs.executor")
 
 
 class TrackedExecutor(Executor):
@@ -41,13 +41,13 @@ class TrackedExecutor(Executor):
             "name": self._name, "type": self._executor_type, "stage": "start"
         })
         with _tracer.start_as_current_span(f"executor.{self._name}") as span:
-            span.set_attribute("zava.workflow.id", str(wid))
+            span.set_attribute("mitie.workflow.id", str(wid))
             if iid is not None:
-                span.set_attribute("zava.workflow.instance_id", str(iid))
+                span.set_attribute("mitie.workflow.instance_id", str(iid))
             if phase is not None:
-                span.set_attribute("zava.workflow.phase", str(phase))
-            span.set_attribute("zava.executor.type", self._executor_type)
-            span.set_attribute("zava.executor.name", self._name)
+                span.set_attribute("mitie.workflow.phase", str(phase))
+            span.set_attribute("mitie.executor.type", self._executor_type)
+            span.set_attribute("mitie.executor.name", self._name)
             if self._executor_type == "agent":
                 # Each executor name corresponds to a skill, which is its
                 # own agent in the AGT design. Tag the span with the

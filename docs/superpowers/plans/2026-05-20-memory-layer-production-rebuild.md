@@ -143,8 +143,8 @@ def test_factory_uses_mem0_when_provided():
 
 Run:
 ```
-PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane \
-  /Users/arturzielinski/dev/github-repos/zava-control-plane/.venv/bin/pytest \
+PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane-mitie \
+  /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/.venv/bin/pytest \
   tests/api/services/dream_pass/test_wiring_mem0.py -v
 ```
 Expected: PASS (existing wiring already accepts `lesson_store=` per Task 4 of the 2026-05-20 plan). The test is the regression net.
@@ -183,8 +183,8 @@ Keep the `from api.server.services.lessons.store import InMemoryLessonStore` imp
 
 Run:
 ```
-PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane \
-  /Users/arturzielinski/dev/github-repos/zava-control-plane/.venv/bin/pytest \
+PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane-mitie \
+  /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/.venv/bin/pytest \
   tests/api/services/dream_pass/ tests/api/server/test_state_dream_orchestrator.py -v
 ```
 Expected: all green. Tests pass `lesson_store=InMemoryLessonStore()` explicitly per the Task 4 fix; they don't touch the new default path.
@@ -255,8 +255,8 @@ def test_active_lessons_route_uses_lesson_store_search_not_private_by_id(monkeyp
 
 Run:
 ```
-PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane \
-  /Users/arturzielinski/dev/github-repos/zava-control-plane/.venv/bin/pytest \
+PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane-mitie \
+  /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/.venv/bin/pytest \
   tests/api/routes/test_memory.py::test_active_lessons_route_uses_lesson_store_search_not_private_by_id -v
 ```
 Expected: FAIL. The current implementation reaches into `_by_id` directly.
@@ -305,8 +305,8 @@ Remove the old `_by_id` access entirely.
 
 Run:
 ```
-PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane \
-  /Users/arturzielinski/dev/github-repos/zava-control-plane/.venv/bin/pytest \
+PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane-mitie \
+  /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/.venv/bin/pytest \
   tests/api/routes/test_memory.py -v
 ```
 Expected: 7 pass (6 existing + 1 new).
@@ -416,8 +416,8 @@ def test_recall_lessons_rejects_empty_query():
 
 Run:
 ```
-PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane \
-  /Users/arturzielinski/dev/github-repos/zava-control-plane/.venv/bin/pytest \
+PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane-mitie \
+  /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/.venv/bin/pytest \
   tests/api/routes/test_memory.py::test_recall_lessons_returns_topk_for_query -v
 ```
 Expected: 404 (route not registered).
@@ -465,8 +465,8 @@ Add the `Field` import: `from pydantic import BaseModel, Field`.
 - [ ] **Step 4: Verify tests pass**
 
 ```
-PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane \
-  /Users/arturzielinski/dev/github-repos/zava-control-plane/.venv/bin/pytest \
+PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane-mitie \
+  /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/.venv/bin/pytest \
   tests/api/routes/test_memory.py -v
 ```
 Expected: 9 pass.
@@ -523,8 +523,8 @@ async def test_recall_top_k_lessons_uses_recall_endpoint_not_active():
 
 Run:
 ```
-PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane \
-  /Users/arturzielinski/dev/github-repos/zava-control-plane/.venv/bin/pytest \
+PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane-mitie \
+  /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/.venv/bin/pytest \
   tests/api/functions/graphs/executors/agents/test_wrapper_lesson_consumption.py::test_recall_top_k_lessons_uses_recall_endpoint_not_active -v
 ```
 Expected: `ImportError: cannot import name '_fetch_top_k_lessons'`.
@@ -602,8 +602,8 @@ The prepend helper stays — top-3 lessons are still prepended to the system mes
 - [ ] **Step 4: Run tests**
 
 ```
-PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane \
-  /Users/arturzielinski/dev/github-repos/zava-control-plane/.venv/bin/pytest \
+PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane-mitie \
+  /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/.venv/bin/pytest \
   tests/api/functions/graphs/executors/agents/test_wrapper_lesson_consumption.py -v
 ```
 Expected: existing tests + the new one all pass.
@@ -631,8 +631,8 @@ Expected: only the function definitions in `_wrapper.py`. Delete them.
 - [ ] **Step 2: Run full _wrapper test suite**
 
 ```
-PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane \
-  /Users/arturzielinski/dev/github-repos/zava-control-plane/.venv/bin/pytest \
+PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane-mitie \
+  /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/.venv/bin/pytest \
   tests/api/functions/graphs/executors/agents/ -v
 ```
 Expected: all green.
@@ -722,8 +722,8 @@ def test_demoted_with_recent_use_does_not_re_promote():
 
 Run:
 ```
-PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane \
-  /Users/arturzielinski/dev/github-repos/zava-control-plane/.venv/bin/pytest \
+PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane-mitie \
+  /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/.venv/bin/pytest \
   tests/api/server/services/lessons/test_lesson_lifecycle.py -v
 ```
 Expected: `ModuleNotFoundError`.
@@ -881,8 +881,8 @@ def test_hitl_override_count_intersects_used_workflows_with_open_exceptions():
 - [ ] **Step 2: Run test to verify it fails**
 
 ```
-PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane \
-  /Users/arturzielinski/dev/github-repos/zava-control-plane/.venv/bin/pytest \
+PYTHONPATH=/Users/arturzielinski/dev/github-repos/zava-control-plane-mitie \
+  /Users/arturzielinski/dev/github-repos/zava-control-plane-mitie/.venv/bin/pytest \
   tests/api/server/services/lessons/test_lesson_metrics.py -v
 ```
 Expected: ModuleNotFoundError.

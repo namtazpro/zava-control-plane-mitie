@@ -19,7 +19,7 @@ def client():
 
 def test_meta_returns_live_when_not_in_replay_mode(monkeypatch, client):
     """In live mode, /api/replay/meta returns {mode: "live"}."""
-    monkeypatch.delenv("ZAVA_MODE", raising=False)
+    monkeypatch.delenv("MITIE_MODE", raising=False)
     r = client.get("/api/replay/meta")
     assert r.status_code == 200
     assert r.json() == {"mode": "live"}
@@ -27,7 +27,7 @@ def test_meta_returns_live_when_not_in_replay_mode(monkeypatch, client):
 
 def test_meta_returns_replay_shape_when_player_active(monkeypatch, client):
     """In replay mode with active player, meta includes tape_id, recorded_at, duration_s, current_t."""
-    monkeypatch.setenv("ZAVA_MODE", "replay")
+    monkeypatch.setenv("MITIE_MODE", "replay")
 
     # Build a fake Player with a meta + current_t. Avoids spinning up the
     # full player asyncio loop just to read its meta.
@@ -60,7 +60,7 @@ def test_meta_returns_replay_shape_when_player_active(monkeypatch, client):
 
 def test_meta_returns_replay_without_player_fields_when_player_missing(monkeypatch, client):
     """In replay mode but no active player, returns {mode: "replay"} only."""
-    monkeypatch.setenv("ZAVA_MODE", "replay")
+    monkeypatch.setenv("MITIE_MODE", "replay")
     # Make sure no active player
     player_module.set_active_player(None)
     r = client.get("/api/replay/meta")

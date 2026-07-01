@@ -1215,8 +1215,8 @@ def _build_strategic_workflow(
         current_phase=initial_phase,
         created_at=now,
         sla_due_at=now + 86400,
-        jurisdiction="London-Zava",
-        agency="Zava",
+        jurisdiction="London-Mitie",
+        agency="Mitie",
         payload={payload_key: dict(payload_data), "scenario": payload_data.get("scenario")},
     )
 
@@ -1318,7 +1318,7 @@ async def spawn_fy_close_workflow(scenario: str | None = None) -> str:
     wid = f"FYC-{_fyc_seq:04d}"
     data = {
         "fiscal_year": "FY2026",
-        "entity": "Zava-Group",
+        "entity": "Mitie-Group",
         "scenario": scenario,
     }
     w = _build_strategic_workflow(wid, "fy-close", "close", data)
@@ -1779,7 +1779,7 @@ async def spawn_intercompany_talent_transfer_workflow(scenario: str | None = Non
         workflow_type="intercompany-talent-transfer", prefix="ITT", seq=_itt_seq,
         payload_key="transfer",
         payload_data={"employee_id": f"EMP-{2000 + _itt_seq:04d}",
-                      "from_subsidiary": "Zava-UK", "to_subsidiary": "Zava-DE"},
+                      "from_subsidiary": "Mitie-UK", "to_subsidiary": "Mitie-DE"},
         orchestrator_name="IntercompanyTalentTransferOrchestrator", scenario=scenario,
     )
 # === END pitch-c3: agency-specific domain spawners ===

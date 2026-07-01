@@ -49,7 +49,7 @@ def test_stats_hot_lists_entities_with_source_workflows(graph, client):
 
 def test_stats_recent_links_includes_seeded_rel(graph, client):
     graph.upsert(EntityWrite(kind="Person", id="EMP-1", attrs={"name": "Alice"}))
-    graph.upsert(EntityWrite(kind="Organisation", id="ORG-1", attrs={"name": "Zava"}))
+    graph.upsert(EntityWrite(kind="Organisation", id="ORG-1", attrs={"name": "Mitie"}))
     graph.link("EMP-1", "EMPLOYED_BY", "ORG-1")
 
     r = client.get("/api/entities/_stats")

@@ -1,5 +1,5 @@
 ---
-goal: Convert the Zava substrate from per-phase MAF graphs to per-segment agentic loops with per-skill identity, provider-neutral LLM runtime, and segment-output Pydantic validators
+goal: Convert the Mitie substrate from per-phase MAF graphs to per-segment agentic loops with per-skill identity, provider-neutral LLM runtime, and segment-output Pydantic validators
 version: 1.0
 date_created: 2026-05-19
 last_updated: 2026-05-19
@@ -19,7 +19,7 @@ This plan does four things:
 1. Wire AGT enforcement into the GHCP SDK's pre-tool hook so the per-skill capability allow-list is actually enforced at MCP call time.
 2. Define an `LLMRuntime` protocol so the substrate is not pinned to GHCP forever.
 3. Convert the Hiring workflow from per-phase graphs to per-segment agentic loops, with Durable owning segment boundaries / HITL / retries and Pydantic owning segment-output validation. Roll out one segment first, prove it, then the rest.
-4. Update the `compose-domain` skill (and a small note in the cross-repo `zava-design-skills/compose-org`) so newly composed domains use the segment shape, not the per-phase MAF graph shape. Rewrite the published blueprint article to describe the segment + agentic-loop model honestly.
+4. Update the `compose-domain` skill (and a small note in the cross-repo `mitie-design-skills/compose-org`) so newly composed domains use the segment shape, not the per-phase MAF graph shape. Rewrite the published blueprint article to describe the segment + agentic-loop model honestly.
 
 MAF stays in the dependency tree but stops being on the main path. It remains an optional pattern documented for the cases where in-process graph chaining (parallel fan-out + merge, agent → validator → agent inside one activity) is genuinely useful.
 
@@ -126,12 +126,12 @@ MAF stays in the dependency tree but stops being on the main path. It remains an
 
 ### Implementation Phase 6 — Cross-repo coordination note
 
-- GOAL-006: Note the change in `zava-design-skills` so a future composer working in that repo doesn't generate against the obsolete shape.
+- GOAL-006: Note the change in `mitie-design-skills` so a future composer working in that repo doesn't generate against the obsolete shape.
 
 | Task | Description | Completed | Date |
 |------|-------------|-----------|------|
-| TASK-030 | In `zava-design-skills/skills/compose-org/README.md`, in the section that mentions "Generate orchestrator/graphs/skills for new domains," append a one-paragraph note: "The target substrate's compose-domain skill now emits segment activities by default rather than per-phase MAF graphs. compose-org does not generate these files itself; it forks the substrate, after which compose-domain (executed inside the fork) produces the segment scaffold. See zava-control-plane/plan/refactor-substrate-agentic-segments-1.md for the canonical pattern." | | |
-| TASK-031 | Confirm there is no other file in `zava-design-skills` that hard-codes the MAF-graph shape. Run `grep -rln 'WorkflowBuilder\|TrackedExecutor\|MAF\|agent_framework' ~/dev/github-repos/zava-design-skills`. Address any hits with a similar pointer note or — if the file is a template that actually emits code — change the template. | | |
+| TASK-030 | In `mitie-design-skills/skills/compose-org/README.md`, in the section that mentions "Generate orchestrator/graphs/skills for new domains," append a one-paragraph note: "The target substrate's compose-domain skill now emits segment activities by default rather than per-phase MAF graphs. compose-org does not generate these files itself; it forks the substrate, after which compose-domain (executed inside the fork) produces the segment scaffold. See zava-control-plane-mitie/plan/refactor-substrate-agentic-segments-1.md for the canonical pattern." | | |
+| TASK-031 | Confirm there is no other file in `mitie-design-skills` that hard-codes the MAF-graph shape. Run `grep -rln 'WorkflowBuilder\|TrackedExecutor\|MAF\|agent_framework' ~/dev/github-repos/mitie-design-skills`. Address any hits with a similar pointer note or — if the file is a template that actually emits code — change the template. | | |
 
 ### Implementation Phase 7 — Article rewrite
 
@@ -143,7 +143,7 @@ MAF stays in the dependency tree but stops being on the main path. It remains an
 | TASK-033 | Rewrite `web/blueprint/src/sections/Argument.tsx` caption 4 ("The foundation"). Clarify what "each agent runs under its own identity" actually means in this repo: per-skill `agent_id`, per-skill Ed25519 signing key, AGT capability allow-list enforced at MCP-call time via the pre-tool hook. Explicitly say there is no Entra Agent ID and no per-skill Entra principal in this substrate today. | | |
 | TASK-034 | Audit every section file under `web/blueprint/src/sections/` for any phrase implying Entra, Agent 365, managed identity, per-workflow single session, or thousands-of-agents lifecycle. List violations in `tmp/article-audit.md`. Fix each one in place. The auditing script is a single `grep -E 'entra\|agent 365\|managed identity\|principal\|thousands of agents\|torn down'` over the section files. | | |
 | TASK-035 | Add a new short paragraph to `web/blueprint/src/sections/Composition.tsx` explaining that a workflow's `n` phases collapse into `m ≤ n` segments at HITL boundaries, that the model decides skill order inside a segment, and that the orchestrator decides everything else. Cite the hiring example: 10 phases → 6 segments → 5 HITL waits. | | |
-| TASK-036 | Build and deploy: `cd web/blueprint && npm run build`, then `git commit && git push origin main`. GitHub Pages workflow `deploy-blueprint-pages.yml` redeploys. Verify the live bundle hash changes and the new captions are visible at https://arturcrmbot.github.io/zava-control-plane/. | | |
+| TASK-036 | Build and deploy: `cd web/blueprint && npm run build`, then `git commit && git push origin main`. GitHub Pages workflow `deploy-blueprint-pages.yml` redeploys. Verify the live bundle hash changes and the new captions are visible at https://arturcrmbot.github.io/zava-control-plane-mitie/. | | |
 
 ## 3. Alternatives
 
@@ -192,10 +192,10 @@ MAF stays in the dependency tree but stops being on the main path. It remains an
 - **FILE-028**: `web/blueprint/src/sections/Composition.tsx` — new paragraph on segments and HITL boundaries.
 - **FILE-029**: Other section files under `web/blueprint/src/sections/` — minor edits per Phase 7 audit.
 
-### Modified in `zava-design-skills` (cross-repo)
+### Modified in `mitie-design-skills` (cross-repo)
 
-- **FILE-030**: `~/dev/github-repos/zava-design-skills/skills/compose-org/README.md` — append the segment-default pointer paragraph (TASK-030).
-- **FILE-031**: Any further `zava-design-skills` file that hard-codes the MAF-graph shape, if Phase 6 grep finds one.
+- **FILE-030**: `~/dev/github-repos/mitie-design-skills/skills/compose-org/README.md` — append the segment-default pointer paragraph (TASK-030).
+- **FILE-031**: Any further `mitie-design-skills` file that hard-codes the MAF-graph shape, if Phase 6 grep finds one.
 
 ## 6. Testing
 
@@ -231,6 +231,6 @@ MAF stays in the dependency tree but stops being on the main path. It remains an
 - [api/functions/graphs/executors/agents/_wrapper.py](../api/functions/graphs/executors/agents/_wrapper.py) — current GHCP session wrapper; the integration point for `LLMRuntime` and `AGTPermissionHandler`.
 - [api/functions/workflows/hiring.py](../api/functions/workflows/hiring.py) — current per-phase orchestrator; the file edited in Phase 3 + 4.
 - [docs/superpowers/skills/compose-domain/SKILL.md](../docs/superpowers/skills/compose-domain/SKILL.md) — the design-time skill rewritten in Phase 5.
-- `~/dev/github-repos/zava-design-skills/skills/compose-org/README.md` — cross-repo file edited in Phase 6.
+- `~/dev/github-repos/mitie-design-skills/skills/compose-org/README.md` — cross-repo file edited in Phase 6.
 - Commit `725ad18a` — the per-skill `agent_id` fix this plan builds on.
 - Article peer-review discussion in conversation `01c6b5dc-7dd7-4a4d-8946-8fc793dfb92f` — the rationale tree behind the segment + AGT + LLMRuntime decisions.

@@ -123,7 +123,7 @@ export function summariseWorkflow(w: Workflow): WorkflowSummary {
   if (w.currentPhase) sublineParts.push(w.currentPhase);
   const awaiting = humanizeAwaiting(meta.awaiting_reason as string | undefined);
   if (awaiting) sublineParts.push(`awaiting ${awaiting}`);
-  if (w.agency && w.agency !== "Zava") sublineParts.push(w.agency);
+  if (w.agency && w.agency !== "Mitie") sublineParts.push(w.agency);
 
   return {
     headline,

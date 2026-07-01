@@ -1,9 +1,9 @@
-"""DataPack — typed, deterministic seeder for the Zava entity graph.
+"""DataPack — typed, deterministic seeder for the Mitie entity graph.
 
 Single Python entrypoint that orchestrates every Plane-1 generator in
 ``api.server.data_fabric.*`` and writes the result to a fresh Kuzu DB at
 the requested path. The output is intended to be snapshotted via
-``scripts/zava-snapshot.py`` so a cold-start demo can rehydrate in seconds
+``scripts/mitie-snapshot.py`` so a cold-start demo can rehydrate in seconds
 instead of waiting for the live simulator to ramp.
 
 Plan: plan/feature-enterprise-pitch-readiness-1.md (tasks ``pitch-b9`` /
@@ -12,7 +12,7 @@ Plan: plan/feature-enterprise-pitch-readiness-1.md (tasks ``pitch-b9`` /
 against the e1 first-class :class:`Brand` table; subsidiaries (e3) now
 land as both ``Organisation(kind='subsidiary'|'holding')`` AND
 first-class :class:`Subsidiary` nodes, with PART_OF edges from each
-non-holding subsidiary to ``ORG-zava-group``.
+non-holding subsidiary to ``ORG-mitie-group``.
 """
 
 from __future__ import annotations
@@ -42,7 +42,7 @@ from api.server.services.entity_graph import (
 )
 from api.server.services.entity_projections import PROJECTIONS
 
-__all__ = ["DataPack", "build_zava_pack"]
+__all__ = ["DataPack", "build_mitie_pack"]
 
 log = logging.getLogger(__name__)
 
@@ -64,17 +64,17 @@ _REGION_PLACES: dict[str, tuple[str, str, str]] = {
 
 
 # Per-subsidiary metadata for the e3 first-class Subsidiary nodes.
-# Each entry: (id, display_name, country, headcount). The "ORG-zava-group"
+# Each entry: (id, display_name, country, headcount). The "ORG-mitie-group"
 # id stays as a plain Organisation (kind="holding"); the other 4 are
-# materialised as Subsidiary nodes and PART_OF →ORG-zava-group.
+# materialised as Subsidiary nodes and PART_OF →ORG-mitie-group.
 _SUBSIDIARY_META: tuple[tuple[str, str, str, int], ...] = (
-    ("ORG-zava-creative",   "Zava Creative",   "UK", 20),
-    ("ORG-zava-media",      "Zava Media",      "US", 20),
-    ("ORG-zava-production", "Zava Production", "DE", 20),
-    ("ORG-zava-data",       "Zava Data",       "UK", 20),
-    ("ORG-zava-group",      "Zava Group",      "UK", 20),
+    ("ORG-mitie-creative",   "Mitie Creative",   "UK", 20),
+    ("ORG-mitie-media",      "Mitie Media",      "US", 20),
+    ("ORG-mitie-production", "Mitie Production", "DE", 20),
+    ("ORG-mitie-data",       "Mitie Data",       "UK", 20),
+    ("ORG-mitie-group",      "Mitie Group",      "UK", 20),
 )
-_HOLDING_ID = "ORG-zava-group"
+_HOLDING_ID = "ORG-mitie-group"
 
 
 _GL_ACCOUNTS: tuple[tuple[str, str, str, str], ...] = (
@@ -265,7 +265,7 @@ class DataPack:
           2. as a first-class :class:`Subsidiary` node (pitch-e1 schema)
              carrying ``country`` + ``headcount``, with a
              ``Subsidiary -[:PART_OF]→ Organisation`` edge to the
-             ``ORG-zava-group`` holding id (4 PART_OF edges total — the
+             ``ORG-mitie-group`` holding id (4 PART_OF edges total — the
              group node is its own holding so it doesn't link to itself).
         """
         for sub_id, name, country, headcount in _SUBSIDIARY_META:
@@ -328,7 +328,7 @@ class DataPack:
 
 
     def _write_cost_centres(self, graph: EntityGraph) -> int:
-        # Skip the holding (ORG-zava-group) — holdings don't take cost.
+        # Skip the holding (ORG-mitie-group) — holdings don't take cost.
         n = 0
         for sub_id, name, country, _ in _SUBSIDIARY_META:
             if sub_id == _HOLDING_ID:
@@ -755,9 +755,9 @@ class DataPack:
         return total
 
 
-def build_zava_pack(seed: int = 42) -> DataPack:
-    """Canonical Zava agency-holding pack. Returns a DataPack ready to materialise."""
-    return DataPack(name="zava", seed=seed, fiscal_year=2026)
+def build_mitie_pack(seed: int = 42) -> DataPack:
+    """Canonical Mitie agency-holding pack. Returns a DataPack ready to materialise."""
+    return DataPack(name="mitie", seed=seed, fiscal_year=2026)
 
 
 # ---------------------------------------------------------------------------

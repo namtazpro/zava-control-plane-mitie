@@ -3,7 +3,7 @@ goal: Replace the existing 3D Constellation page with "The Org Building" — a 2
 version: 1.0
 date_created: 2026-05-09
 last_updated: 2026-05-09
-owner: Zava Control Plane — substrate
+owner: Mitie Control Plane — substrate
 status: 'Draft'
 tags: [feature, frontend, blueprint, observatory, agentic-org, visualisation]
 ---

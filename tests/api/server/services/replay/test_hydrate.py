@@ -120,8 +120,8 @@ def test_hydrate_from_snapshot_restores_workflows_and_domain_memories(
         current_phase="Audit",
         created_at=1_716_399_200.0,
         sla_due_at=1_716_485_600.0,
-        jurisdiction="London-Zava",
-        agency="Zava",
+        jurisdiction="London-Mitie",
+        agency="Mitie",
         payload={"amount": 1200},
         metadata={"role_id": "role-123"},
     )
@@ -183,8 +183,8 @@ def test_hydrate_from_snapshot_restores_exceptions(tmp_path: Path, isolated_app_
         current_phase="Audit",
         created_at=1_716_399_200.0,
         sla_due_at=1_716_485_600.0,
-        jurisdiction="London-Zava",
-        agency="Zava",
+        jurisdiction="London-Mitie",
+        agency="Mitie",
         payload={"amount": 900},
     )
     exception = Exception_(
@@ -221,8 +221,8 @@ def test_hydrate_from_snapshot_does_not_reemit_on_active_bus(tmp_path: Path, iso
         current_phase="Audit",
         created_at=1_716_399_200.0,
         sla_due_at=1_716_485_600.0,
-        jurisdiction="London-Zava",
-        agency="Zava",
+        jurisdiction="London-Mitie",
+        agency="Mitie",
         payload={"amount": 500},
     )
     loader = _make_loader(
@@ -270,8 +270,8 @@ def test_hydrate_from_snapshot_restores_bus_after_failure(
         current_phase="Audit",
         created_at=1_716_399_200.0,
         sla_due_at=1_716_485_600.0,
-        jurisdiction="London-Zava",
-        agency="Zava",
+        jurisdiction="London-Mitie",
+        agency="Mitie",
         payload={"amount": 500},
     )
     loader = _make_loader(

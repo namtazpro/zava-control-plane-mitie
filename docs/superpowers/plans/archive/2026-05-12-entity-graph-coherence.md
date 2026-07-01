@@ -542,7 +542,7 @@ def test_seed_then_projection_does_not_blank_name(graph: EntityGraph):
     # Phase 1: full named seed from DataPack
     graph.upsert(EntityWrite(
         kind="Person", id="PERSON-EMP-0042",
-        attrs={"name": "Aisha Khan", "email": "aisha@zava", "role": "ap_clerk"},
+        attrs={"name": "Aisha Khan", "email": "aisha@mitie", "role": "ap_clerk"},
     ))
     # Phase 2: a workflow projection later references the same id with no attrs
     graph.upsert(EntityWrite(
@@ -647,10 +647,10 @@ git commit -m "fix(entity-graph): never blank populated fields with empty upsert
 ```
 # API must be stopped first — Kuzu locks the directory while open.
 rm -rf data/portal/entity_graph.kuzu data/portal/entity_graph.kuzu.bak
-uv run python -c "from api.server.data_fabric.pack import build_zava_pack; r = build_zava_pack().materialise('data/portal/entity_graph.kuzu'); print(r)"
+uv run python -c "from api.server.data_fabric.pack import build_mitie_pack; r = build_mitie_pack().materialise('data/portal/entity_graph.kuzu'); print(r)"
 ```
 
-(`scripts/boot-demo.sh` uses this same one-liner under `BOOT_DEMO_SNAPSHOT=zava-baseline`. There is no `--rebuild` flag on `scripts/zava-snapshot.py`; that script only `save | restore | list | info`.)
+(`scripts/boot-demo.sh` uses this same one-liner under `BOOT_DEMO_SNAPSHOT=mitie-baseline`. There is no `--rebuild` flag on `scripts/mitie-snapshot.py`; that script only `save | restore | list | info`.)
 
 - [ ] **Step 2: Re-run the audit dump and confirm**
 
@@ -723,17 +723,17 @@ def test_account_node_writeable(graph: EntityGraph):
 
 def test_costcentre_node_writeable(graph: EntityGraph):
     graph.upsert(EntityWrite(
-        kind="CostCentre", id="CC-zava-creative",
+        kind="CostCentre", id="CC-mitie-creative",
         attrs={
-            "name": "Zava Creative",
-            "subsidiary_id": "ORG-zava-creative",
+            "name": "Mitie Creative",
+            "subsidiary_id": "ORG-mitie-creative",
             "owner_role": "regional_account_lead",
         },
     ))
     rows = graph.query(
-        "MATCH (c:CostCentre {id: 'CC-zava-creative'}) RETURN c.name AS n"
+        "MATCH (c:CostCentre {id: 'CC-mitie-creative'}) RETURN c.name AS n"
     )
-    assert rows[0]["n"] == "Zava Creative"
+    assert rows[0]["n"] == "Mitie Creative"
 ```
 
 - [ ] **Step 2: Verify it fails**
@@ -827,8 +827,8 @@ def graph(tmp_path: Path) -> EntityGraph:
         attrs={"code": "6010", "name": "External production", "type": "expense"},
     ))
     g.upsert(EntityWrite(
-        kind="CostCentre", id="CC-zava-creative",
-        attrs={"name": "Zava Creative", "subsidiary_id": "ORG-zava-creative"},
+        kind="CostCentre", id="CC-mitie-creative",
+        attrs={"name": "Mitie Creative", "subsidiary_id": "ORG-mitie-creative"},
     ))
     return g
 
@@ -850,7 +850,7 @@ def test_booked_against_account(graph: EntityGraph):
 
 
 def test_costed_to_costcentre(graph: EntityGraph):
-    graph.link("MONEY-INV-1", "COSTED_TO", "CC-zava-creative")
+    graph.link("MONEY-INV-1", "COSTED_TO", "CC-mitie-creative")
     assert graph.query(
         "MATCH (m:Money)-[:COSTED_TO]->(c:CostCentre) RETURN count(*) AS c"
     )[0]["c"] == 1
@@ -1114,7 +1114,7 @@ def test_cost_centres_one_per_subsidiary(materialised):
     db = kuzu.Database(str(db_path), read_only=True)
     conn = kuzu.Connection(db)
     n = int(conn.execute("MATCH (c:CostCentre) RETURN count(*) AS c").get_next()[0])
-    # 5 subsidiaries in _SUBSIDIARY_META but the holding (ORG-zava-group)
+    # 5 subsidiaries in _SUBSIDIARY_META but the holding (ORG-mitie-group)
     # doesn't get a CC — holdings don't take cost. So 4.
     assert n == 4, f"expected 4 cost centres (one per non-holding subsidiary), got {n}"
 
@@ -1182,7 +1182,7 @@ def _write_accounts(self, graph: EntityGraph) -> int:
 
 
 def _write_cost_centres(self, graph: EntityGraph) -> int:
-    # Skip the holding (ORG-zava-group) — holdings don't take cost.
+    # Skip the holding (ORG-mitie-group) — holdings don't take cost.
     n = 0
     for sub_id, name, country, _ in _SUBSIDIARY_META:
         if sub_id == _HOLDING_ID:
@@ -1213,7 +1213,7 @@ In `_write_money` (after the existing `graph.upsert(...)` for each Money row), a
                 {"m": row.id, "a": account_id},
             )
             # GeneratedMoney.subsidiary_id (NOT .subsidiary). Holding
-            # money rows fall back to ORG-zava-group's CC equivalent
+            # money rows fall back to ORG-mitie-group's CC equivalent
             # only if a CC was created for it; per Task 2.4 _write_cost_centres
             # skips the holding, so holding-routed rows won't get a COSTED_TO.
             sub_id = getattr(row, "subsidiary_id", None)
@@ -1280,12 +1280,12 @@ def test_accounts_summary_groups_by_period(client_with_seed):
 
 def test_accounts_summary_filters_by_subsidiary(client_with_seed):
     r = client_with_seed.get(
-        "/api/accounts/summary?cost_centre=CC-zava-creative"
+        "/api/accounts/summary?cost_centre=CC-mitie-creative"
     )
     assert r.status_code == 200
-    # Every returned account row must trace to CC-zava-creative
+    # Every returned account row must trace to CC-mitie-creative
     for a in r.json()["accounts"]:
-        assert "CC-zava-creative" in a.get("cost_centres", [])
+        assert "CC-mitie-creative" in a.get("cost_centres", [])
 ```
 
 For the fixture `client_with_seed`, create `tests/api/server/fixtures/entity_graph_seed.py` with a helper that seeds a tiny set of accounts/money + builds a `TestClient`.
@@ -1419,7 +1419,7 @@ import { AccountsPage } from "../AccountsPage";
 const SUMMARY = {
   accounts: [
     { id: "ACC-6010", code: "6010", name: "Production cost — external",
-      type: "expense", total_gbp: 154300, row_count: 47, cost_centres: ["CC-zava-creative"] },
+      type: "expense", total_gbp: 154300, row_count: 47, cost_centres: ["CC-mitie-creative"] },
     { id: "ACC-4100", code: "4100", name: "Revenue — media commission",
       type: "revenue", total_gbp: 88200, row_count: 23, cost_centres: [] },
   ],
@@ -1566,7 +1566,7 @@ git commit -m "feat(accounts): /accounts page with revenue + expense groupings"
 
 ```
 rm -rf data/portal/entity_graph.kuzu data/portal/entity_graph.kuzu.bak
-uv run python -c "from api.server.data_fabric.pack import build_zava_pack; r = build_zava_pack().materialise('data/portal/entity_graph.kuzu'); print(r)"
+uv run python -c "from api.server.data_fabric.pack import build_mitie_pack; r = build_mitie_pack().materialise('data/portal/entity_graph.kuzu'); print(r)"
 ```
 
 - [ ] **Step 2:** Re-run the audit dump scripts; confirm `money_neighbours` now includes `PAYS`/`OWED_BY`/`BOOKED_AGAINST`/`COSTED_TO`.
@@ -1660,7 +1660,7 @@ git commit -m "feat(agency): brands materialise as first-class Brand + BRAND_OF 
 def test_creative_campaign_emits_first_class_campaign(make_workflow):
     wf = make_workflow(
         "CMP-0001", "creative-campaign",
-        {"client_brand": "Aurora", "agency": "Zava-Creative", "category": "fmcg",
+        {"client_brand": "Aurora", "agency": "Mitie-Creative", "category": "fmcg",
          "channels": ["tv", "social"], "jurisdictions": ["UK", "US"]},
         nest_under="brief",
     )
@@ -1672,7 +1672,7 @@ def test_creative_campaign_emits_first_class_campaign(make_workflow):
 
 - [ ] **Step 2: Verify it fails.**
 
-- [ ] **Step 3: Modify the projection** so it emits `EntityWrite(kind="Campaign", ...)` and `EntityWrite(kind="MediaPlan", ...)` plus `RelWrite(src=campaign_id, rel="CAMPAIGN_FOR", dst=brand_id)` and `RelWrite(src=campaign_id, rel="EXECUTED_BY", dst="ORG-zava-creative")`. Keep the existing Asset write only if you also want a deck artefact — or drop it.
+- [ ] **Step 3: Modify the projection** so it emits `EntityWrite(kind="Campaign", ...)` and `EntityWrite(kind="MediaPlan", ...)` plus `RelWrite(src=campaign_id, rel="CAMPAIGN_FOR", dst=brand_id)` and `RelWrite(src=campaign_id, rel="EXECUTED_BY", dst="ORG-mitie-creative")`. Keep the existing Asset write only if you also want a deck artefact — or drop it.
 
 - [ ] **Step 4: Verify it passes; run all projection tests.**
 
@@ -1874,7 +1874,7 @@ g.query("""
 
 ```
 rm -rf data/portal/entity_graph.kuzu data/portal/entity_graph.kuzu.bak
-uv run python -c "from api.server.data_fabric.pack import build_zava_pack; r = build_zava_pack().materialise('data/portal/entity_graph.kuzu'); print(r)"
+uv run python -c "from api.server.data_fabric.pack import build_mitie_pack; r = build_mitie_pack().materialise('data/portal/entity_graph.kuzu'); print(r)"
 ```
 
 - [ ] Confirm `Brand`/`Campaign`/`Pitch`/`MediaPlan` counts > 0 and `BRAND_OF`/`CAMPAIGN_FOR`/`COSTED_TO_BRAND` > 0.
@@ -1964,7 +1964,7 @@ ORDER BY p.decided_at DESC LIMIT 10
 
 ```
 rm -rf data/portal/entity_graph.kuzu data/portal/entity_graph.kuzu.bak
-uv run python -c "from api.server.data_fabric.pack import build_zava_pack; r = build_zava_pack().materialise('data/portal/entity_graph.kuzu'); print(r)"
+uv run python -c "from api.server.data_fabric.pack import build_mitie_pack; r = build_mitie_pack().materialise('data/portal/entity_graph.kuzu'); print(r)"
 ```
 
 - [ ] **Step 2:** Re-run audit dump — verify decision verdict histogram now contains `escalate` and `defer`; precedent edges have timestamps; `Decision.amount_gbp` column populated for ≥3000 rows; Workflow→Period edges populated.

@@ -71,7 +71,7 @@ def _build_real_hiring_runner(graph_for_scorer) -> ExperimentRunner:
     ground_truth = HiringLabelsGroundTruth(_HIRING_LABELS_CSV)
 
     def sandbox_factory() -> InterviewRecommenderSandbox:
-        tmp = Path(tempfile.gettempdir()) / "zava-dream-sandbox" / _uuid.uuid4().hex
+        tmp = Path(tempfile.gettempdir()) / "mitie-dream-sandbox" / _uuid.uuid4().hex
         return InterviewRecommenderSandbox(kuzu_root=tmp)
 
     def scorer_for(sandbox) -> RunScorer:

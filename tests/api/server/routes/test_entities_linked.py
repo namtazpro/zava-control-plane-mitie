@@ -8,7 +8,7 @@ from tests.api.server.routes._entities_fixtures import client, graph  # noqa: F4
 
 def _seed_employed(graph) -> None:
     graph.upsert(EntityWrite(kind="Person", id="EMP-1", attrs={"name": "Alice"}))
-    graph.upsert(EntityWrite(kind="Organisation", id="ORG-1", attrs={"name": "Zava"}))
+    graph.upsert(EntityWrite(kind="Organisation", id="ORG-1", attrs={"name": "Mitie"}))
     graph.link("EMP-1", "EMPLOYED_BY", "ORG-1", role="engineer")
 
 

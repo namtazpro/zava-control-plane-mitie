@@ -9,7 +9,7 @@ from tests.api.server.routes._entities_fixtures import client, graph  # noqa: F4
 def _seed_mixed(graph) -> None:
     graph.upsert(EntityWrite(kind="Person", id="EMP-A", attrs={"name": "Alice"}))
     graph.upsert(EntityWrite(kind="Person", id="EMP-B", attrs={"name": "Bob"}))
-    graph.upsert(EntityWrite(kind="Organisation", id="ORG-1", attrs={"name": "Zava"}))
+    graph.upsert(EntityWrite(kind="Organisation", id="ORG-1", attrs={"name": "Mitie"}))
 
 
 def test_list_filters_by_kind(graph, client):

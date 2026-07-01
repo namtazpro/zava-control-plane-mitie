@@ -2,9 +2,9 @@ from __future__ import annotations
 
 import os
 
-_MODE_ENV = "ZAVA_MODE"
+_MODE_ENV = "MITIE_MODE"
 _REPLAY_VALUE = "replay"
-_TAPE_PATH_ENV = "ZAVA_TAPE_PATH"
+_TAPE_PATH_ENV = "MITIE_TAPE_PATH"
 
 
 def is_replay() -> bool:

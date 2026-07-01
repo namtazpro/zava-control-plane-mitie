@@ -14,7 +14,7 @@ from api.server.services.event_bus import EventBus
 from api.shared.events import FleetEvent
 
 
-SUBSIDIARY = "ORG-zava-creative"
+SUBSIDIARY = "ORG-mitie-creative"
 HEADCOUNT = 20
 
 

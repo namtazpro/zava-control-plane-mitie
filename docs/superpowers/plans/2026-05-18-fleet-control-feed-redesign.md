@@ -433,7 +433,7 @@ const baseWorkflow: Workflow = {
   status: "in_progress",
   currentPhase: "Intake",
   createdAt: 1_000, slaDueAt: 9_999,
-  jurisdiction: "UK", agency: "Zava",
+  jurisdiction: "UK", agency: "Mitie",
   actionLedger: [], tokensSpent: 0, costUSD: 0,
 };
 
@@ -2081,7 +2081,7 @@ export default function HITLCard({
       const r = await fetch(`/api/exceptions/${exceptionId}/resolve`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ resolution: id, resolvedBy: "reviewer@zava" }),
+        body: JSON.stringify({ resolution: id, resolvedBy: "reviewer@mitie" }),
       });
       if (!r.ok) store.revert(item.id);
     } catch {
@@ -2285,7 +2285,7 @@ export default function ExceptionCard({
       const r = await fetch(`/api/exceptions/${e.id}/resolve`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ resolution: id, resolvedBy: "reviewer@zava" }),
+        body: JSON.stringify({ resolution: id, resolvedBy: "reviewer@mitie" }),
       });
       if (!r.ok) store.revert(item.id);
     } catch {
@@ -2671,14 +2671,14 @@ const item: PolicyItem = {
   type: "policy", id: "policy:P-1:abc", timestamp: 100,
   policyId: "autonomy.threshold.vendor-kyc", severity: null,
   description: "Autonomy threshold for vendor-kyc",
-  currentValue: 0.85, actor: "alice@zava",
+  currentValue: 0.85, actor: "alice@mitie",
 };
 
 describe("PolicyCard", () => {
   it("renders the description, actor and current value", () => {
     render(<MemoryRouter><PolicyCard item={item} /></MemoryRouter>);
     expect(screen.getByText(/Autonomy threshold for vendor-kyc/)).toBeTruthy();
-    expect(screen.getByText(/alice@zava/)).toBeTruthy();
+    expect(screen.getByText(/alice@mitie/)).toBeTruthy();
     expect(screen.getByText(/0\.85/)).toBeTruthy();
   });
   it("Acknowledge button hides the card locally", () => {
@@ -4107,7 +4107,7 @@ export default function DrawerDecision({
       await fetch(`/api/exceptions/${exceptionId}/resolve`, {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ resolution: id, resolvedBy: "reviewer@zava" }),
+        body: JSON.stringify({ resolution: id, resolvedBy: "reviewer@mitie" }),
       });
       await onRefresh();
     } finally {
@@ -5498,7 +5498,7 @@ export default function BulkActionBar({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          exceptionIds, resolution, resolvedBy: "operator@zava",
+          exceptionIds, resolution, resolvedBy: "operator@mitie",
         }),
       });
       onCleared();

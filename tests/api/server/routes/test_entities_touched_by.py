@@ -12,7 +12,7 @@ def test_touched_by_returns_only_matching_workflow(graph, client):
         source_workflows=("WF-AP-001",),
     ))
     graph.upsert(EntityWrite(
-        kind="Organisation", id="ORG-1", attrs={"name": "Zava"},
+        kind="Organisation", id="ORG-1", attrs={"name": "Mitie"},
         source_workflows=("WF-AP-001",),
     ))
     graph.upsert(EntityWrite(

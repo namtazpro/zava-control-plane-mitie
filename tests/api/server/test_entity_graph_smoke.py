@@ -91,7 +91,7 @@ def test_vendor_kyc_smoke_projects_entities_and_decision(tmp_path: Path, monkeyp
             current_phase="Intake",
             created_at=now,
             sla_due_at=now + 3600,
-            jurisdiction="London-Zava",
+            jurisdiction="London-Mitie",
             agency=fixture["proposing_agency"],
         )
         state.store.upsert_workflow(wf)
@@ -146,7 +146,7 @@ def test_creative_campaign_smoke_projects_entities_and_decision(tmp_path: Path, 
             current_phase="Intake",
             created_at=now,
             sla_due_at=now + 3600,
-            jurisdiction="London-Zava",
+            jurisdiction="London-Mitie",
             agency=fixture.get("agency", "unknown"),
         )
         state.store.upsert_workflow(wf)

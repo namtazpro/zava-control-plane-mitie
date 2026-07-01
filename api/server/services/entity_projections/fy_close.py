@@ -20,7 +20,7 @@ def project(workflow: Workflow) -> list[EntityWrite | DecisionWrite]:
     p = workflow.payload or {}
     c = p.get("close") or {}
     fiscal_year = str(c.get("fiscal_year") or p.get("fiscal_year") or "FY-unknown")
-    entity = str(c.get("entity") or p.get("entity") or "Zava-Group")
+    entity = str(c.get("entity") or p.get("entity") or "Mitie-Group")
 
     period_id = f"PERIOD-{fiscal_year}"
     org_id = f"ORG-entity-{slug(entity)}"

@@ -39,12 +39,12 @@ def client(app_with_middleware):
 
 
 def test_get_passes_through_in_replay_mode(monkeypatch, client):
-    monkeypatch.setenv("ZAVA_MODE", "replay")
+    monkeypatch.setenv("MITIE_MODE", "replay")
     assert client.get("/probe").status_code == 200
 
 
 def test_post_blocked_in_replay_mode(monkeypatch, client):
-    monkeypatch.setenv("ZAVA_MODE", "replay")
+    monkeypatch.setenv("MITIE_MODE", "replay")
     r = client.post("/probe")
     assert r.status_code == 403
     body = r.json()
@@ -54,16 +54,16 @@ def test_post_blocked_in_replay_mode(monkeypatch, client):
 
 @pytest.mark.parametrize("method", ["POST", "PUT", "PATCH", "DELETE"])
 def test_all_write_methods_blocked_in_replay_mode(monkeypatch, client, method):
-    monkeypatch.setenv("ZAVA_MODE", "replay")
+    monkeypatch.setenv("MITIE_MODE", "replay")
     r = client.request(method, "/probe")
     assert r.status_code == 403
 
 
 def test_post_allowed_in_live_mode(monkeypatch, client):
-    monkeypatch.delenv("ZAVA_MODE", raising=False)
+    monkeypatch.delenv("MITIE_MODE", raising=False)
     assert client.post("/probe").status_code == 200
 
 
-def test_post_allowed_when_zava_mode_is_live(monkeypatch, client):
-    monkeypatch.setenv("ZAVA_MODE", "live")
+def test_post_allowed_when_mitie_mode_is_live(monkeypatch, client):
+    monkeypatch.setenv("MITIE_MODE", "live")
     assert client.post("/probe").status_code == 200

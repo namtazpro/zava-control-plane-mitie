@@ -94,8 +94,8 @@ async def test_mutation_capture(tmp_path: Path, isolated_app_state):
         current_phase="Audit",
         created_at=1_716_399_200.0,
         sla_due_at=1_716_485_600.0,
-        jurisdiction="London-Zava",
-        agency="Zava",
+        jurisdiction="London-Mitie",
+        agency="Mitie",
         payload={"amount": 500},
     )
     app_state.store.upsert_workflow(wf)
@@ -174,8 +174,8 @@ async def test_periodic_flush_captures_mutation_without_followup_event(tmp_path:
             current_phase="Audit",
             created_at=1_716_399_200.0,
             sla_due_at=1_716_485_600.0,
-            jurisdiction="London-Zava",
-            agency="Zava",
+            jurisdiction="London-Mitie",
+            agency="Mitie",
             payload={"amount": 500},
         )
     )
@@ -279,8 +279,8 @@ async def test_periodic_flush_retry_does_not_duplicate_events(tmp_path: Path, is
             current_phase="Audit",
             created_at=1_716_399_200.0,
             sla_due_at=1_716_485_600.0,
-            jurisdiction="London-Zava",
-            agency="Zava",
+            jurisdiction="London-Mitie",
+            agency="Mitie",
             payload={"amount": 500},
         )
     )
@@ -321,8 +321,8 @@ async def test_periodic_flush_survives_drain_error(tmp_path: Path, isolated_app_
             current_phase="Audit",
             created_at=1_716_399_200.0,
             sla_due_at=1_716_485_600.0,
-            jurisdiction="London-Zava",
-            agency="Zava",
+            jurisdiction="London-Mitie",
+            agency="Mitie",
             payload={"amount": 500},
         )
     )

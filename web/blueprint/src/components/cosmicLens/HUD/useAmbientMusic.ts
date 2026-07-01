@@ -1,6 +1,6 @@
 /**
  * useAmbientMusic — manages the ambient music <audio> element and exposes
- * an enabled boolean + setter. Persists to localStorage["zava.hud.music"].
+ * an enabled boolean + setter. Persists to localStorage["mitie.hud.music"].
  *
  * Behaviour:
  *   • OFF by default. Browsers block autoplay anyway, but more importantly
@@ -13,12 +13,12 @@
  */
 import { useEffect, useRef, useState } from "react";
 
-const STORAGE_KEY = "zava.hud.music";
+const STORAGE_KEY = "mitie.hud.music";
 // `import.meta.env.BASE_URL` is the Vite-configured base path (always ends
 // with `/`). Lets the file resolve correctly under GitHub Pages project
-// hosting (`/zava-control-plane/`) as well as the unprefixed local + ACA
+// hosting (`/zava-control-plane-mitie/`) as well as the unprefixed local + ACA
 // builds.
-const AUDIO_SRC = `${import.meta.env.BASE_URL}audio/zava-ambient.mp3`;
+const AUDIO_SRC = `${import.meta.env.BASE_URL}audio/mitie-ambient.mp3`;
 const TARGET_VOLUME = 0.32;
 const FADE_MS = 600;
 

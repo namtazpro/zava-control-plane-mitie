@@ -1,4 +1,4 @@
-# Zava — pitch FAQ
+# Mitie — pitch FAQ
 
 Ten questions a sceptical buyer will ask in the first 20 minutes. Each
 answer is engineered to be ≤120 words and read aloud in under a minute.
@@ -7,7 +7,7 @@ answer is engineered to be ≤120 words and read aloud in under a minute.
 
 ## 1. "What about GDPR / data residency / SOX?"
 
-Zava is a control plane, not a data lake. Persona records and decision
+Mitie is a control plane, not a data lake. Persona records and decision
 ledgers are the only first-party PII it stores; everything else is a
 pointer back to your existing systems of record (HRIS, ERP, DAM). PII
 fields are tagged at schema level, encrypted at rest with per-tenant keys,
@@ -135,7 +135,7 @@ constructor, anywhere in the stack.
 
 ## 10. "How do we migrate from a working system to this?"
 
-You don't rip-and-replace; you wrap. Zava starts as a read-only
+You don't rip-and-replace; you wrap. Mitie starts as a read-only
 control plane: it ingests events from your existing AP, HRIS, and
 contract systems via MCP-style adapters, builds the persona graph, and
 shows you the cosmic lens. That alone gives you the org X-ray. Phase

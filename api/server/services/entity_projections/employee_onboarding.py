@@ -8,7 +8,7 @@ The laptop :class:`Asset` is omitted when the scenario opts out
 (``no-laptop``, ``byod``); otherwise a standard laptop asset is emitted.
 
 Org link: every employee is linked Person→[EMPLOYED_BY]→Organisation
-(``ORG-zava``) so the graph carries the canonical employer relationship
+(``ORG-mitie``) so the graph carries the canonical employer relationship
 the EMPLOYED_BY rel table was added for.
 """
 from __future__ import annotations
@@ -25,10 +25,10 @@ from api.shared.types import Workflow
 
 WORKFLOW_TYPE = "employee-onboarding"
 
-# Canonical "Zava itself" Organisation node. Every employee EMPLOYED_BY
+# Canonical "Mitie itself" Organisation node. Every employee EMPLOYED_BY
 # this org. Idempotently upserted on every onboarding so the node exists
 # even from a clean DB.
-ZAVA_ORG_ID = "ORG-zava"
+MITIE_ORG_ID = "ORG-mitie"
 
 
 def _to_date(value: str) -> date | None:
@@ -76,8 +76,8 @@ def project(workflow: Workflow) -> list[EntityWrite | RelWrite | DecisionWrite]:
         # is safe because EntityWrite is MERGE-on-id.
         EntityWrite(
             kind="Organisation",
-            id=ZAVA_ORG_ID,
-            attrs={"name": "Zava", "kind": "employer"},
+            id=MITIE_ORG_ID,
+            attrs={"name": "Mitie", "kind": "employer"},
             source_workflows=sw,
         ),
         EntityWrite(
@@ -89,7 +89,7 @@ def project(workflow: Workflow) -> list[EntityWrite | RelWrite | DecisionWrite]:
         # Person→EMPLOYED_BY→Org. Pass `since` as a date so the rel
         # property matches the DATE-typed column.
         RelWrite(
-            src_id=person_id, rel="EMPLOYED_BY", dst_id=ZAVA_ORG_ID,
+            src_id=person_id, rel="EMPLOYED_BY", dst_id=MITIE_ORG_ID,
             attrs={"since": start_date} if start_date is not None else {},
         ),
     ]

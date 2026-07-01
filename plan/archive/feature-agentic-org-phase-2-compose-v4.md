@@ -3,7 +3,7 @@ goal: Restructure `compose-domain` from v3 (parallel sub-skill dispatch over one
 version: 1.0
 date_created: 2026-05-08
 last_updated: 2026-05-08
-owner: Zava Control Plane — substrate
+owner: Mitie Control Plane — substrate
 status: 'Shipped'
 tags: [feature, design-time, agentic-org, compose-domain, skill]
 ---
@@ -55,7 +55,7 @@ with no manual fixups.
 - **REQ-006**: Sandbox layout is unchanged from v3: every wholesale build lands under `tools/scratch/compose-domain/<RUN_ID>/` with the mirrored real-tree layout. `RUN_ID = <YYYYMMDD-HHMMSS>-<domain.name>`. Re-running the meta-skill against an already-graduated domain in `--re-projection-only` mode writes only the projection + decision + function + ambient artefacts and skips the orchestrator/graphs/personae/MCP layers.
 - **REQ-007**: Backfill all twelve synthetic-journey briefs (`fleet-ap-invoice`, `fleet-contract-renewal`, `fleet-contract-review`, `fleet-employee-onboarding`, `fleet-it-access-request`, `fleet-perf-review`, `fleet-privacy-dpia`, `fleet-purchase-order`, `fleet-travel-preapproval`, `fleet-treasury-fx`, `fleet-vendor-kyc`, `creative-campaign`) so re-running compose-domain v4 in re-projection-only mode regenerates every projection + decision + function + ambient artefact without touching the orchestrators in `api/functions/workflows/`.
 - **REQ-008**: Smoke test — author a thirteenth brief `fleet-purchase-card` end-to-end through v4 (no shortcuts, no manual fixups) and verify the resulting sandbox graduates cleanly, the projection function appears as `def project(workflow)` in `api/server/services/entity_projections/purchase_card.py` (underscored module name), the four Cypher files appear in `api/server/services/precedent_queries/`, and `FUNCTIONS["finance"].owns_domains` lists `purchase-card`.
-- **SEC-001**: Enrichment sub-skills run in the design-time sandbox only; no production code path imports them. The runtime guards from v3 stay (`forbidden-runtime: true` frontmatter; sandbox-only writes outside `docs/superpowers/specs/`). Brief files are checked into git per-fork (Zava is canonical here per locked decision #6).
+- **SEC-001**: Enrichment sub-skills run in the design-time sandbox only; no production code path imports them. The runtime guards from v3 stay (`forbidden-runtime: true` frontmatter; sandbox-only writes outside `docs/superpowers/specs/`). Brief files are checked into git per-fork (Mitie is canonical here per locked decision #6).
 - **SEC-002**: Persona `decision_code` and projection codegen continue to use the `_DECISION_BUILTINS` whitelist from `api/server/services/persona_responder.py`. Generated projection functions may import only from `api.server.services.entity_graph` and `api.shared.types`; the codegen's import allow-list is enforced by the `author-entity-projection` validator.
 - **CON-001**: Do **not** modify any orchestrator under `api/functions/workflows/fleet_*.py` or `api/functions/workflows/creative_campaign.py` during backfill. The contract those files emit (workflow_type stamping + persona/external_event/context on suspended payloads) is the input to Phase 2 and stays byte-equal pre/post.
 - **CON-002**: Do **not** author `entities:`, `decisions:`, `function:`, or `ambient:` blocks for `expense-claim` or `hiring`. They are deprioritised per blueprint §11 and locked decision #8; their `function` field is set to the placeholder `"legacy"` by Phase 3, not by this plan.
