@@ -484,6 +484,157 @@ _NODE_TABLES: tuple[tuple[str, str], ...] = (
         )
         """,
     ),
+    # ----- Mitie FM overlay: vertical-native entity kinds ---------------
+    # From the facilities-management primer. These sit alongside the
+    # agency-substrate tables (Brand/Campaign/Pitch/MediaPlan) which are
+    # semantically re-cast as Contract/Mobilisation/Bid/WorkPackage in
+    # the UI copy but retain their storage names to keep pack.py,
+    # entity_projections and money_gen stable.
+    (
+        "Site",
+        """
+        CREATE NODE TABLE IF NOT EXISTS Site (
+            id STRING,
+            name STRING,
+            contract_id STRING,
+            address STRING,
+            country STRING,
+            sector STRING,
+            criticality STRING,
+            gross_internal_area_sqm DOUBLE,
+            source_workflows STRING[],
+            attributes STRING,
+            PRIMARY KEY (id)
+        )
+        """,
+    ),
+    (
+        "WorkOrder",
+        """
+        CREATE NODE TABLE IF NOT EXISTS WorkOrder (
+            id STRING,
+            site_id STRING,
+            asset_id STRING,
+            kind STRING,
+            priority STRING,
+            status STRING,
+            sla_hours INT64,
+            opened_at TIMESTAMP,
+            closed_at TIMESTAMP,
+            source_workflows STRING[],
+            attributes STRING,
+            PRIMARY KEY (id)
+        )
+        """,
+    ),
+    (
+        "PPM",
+        """
+        CREATE NODE TABLE IF NOT EXISTS PPM (
+            id STRING,
+            asset_id STRING,
+            site_id STRING,
+            task_code STRING,
+            frequency STRING,
+            due_at TIMESTAMP,
+            completed_at TIMESTAMP,
+            status STRING,
+            source_workflows STRING[],
+            attributes STRING,
+            PRIMARY KEY (id)
+        )
+        """,
+    ),
+    (
+        "HelpdeskTicket",
+        """
+        CREATE NODE TABLE IF NOT EXISTS HelpdeskTicket (
+            id STRING,
+            site_id STRING,
+            channel STRING,
+            category STRING,
+            status STRING,
+            opened_at TIMESTAMP,
+            resolved_at TIMESTAMP,
+            work_order_id STRING,
+            source_workflows STRING[],
+            attributes STRING,
+            PRIMARY KEY (id)
+        )
+        """,
+    ),
+    (
+        "PermitToWork",
+        """
+        CREATE NODE TABLE IF NOT EXISTS PermitToWork (
+            id STRING,
+            site_id STRING,
+            work_order_id STRING,
+            permit_type STRING,
+            issued_by STRING,
+            valid_from TIMESTAMP,
+            valid_to TIMESTAMP,
+            status STRING,
+            source_workflows STRING[],
+            attributes STRING,
+            PRIMARY KEY (id)
+        )
+        """,
+    ),
+    (
+        "Certification",
+        """
+        CREATE NODE TABLE IF NOT EXISTS Certification (
+            id STRING,
+            subject_kind STRING,
+            subject_id STRING,
+            regulator STRING,
+            certificate_no STRING,
+            issued_at TIMESTAMP,
+            expires_at TIMESTAMP,
+            status STRING,
+            source_workflows STRING[],
+            attributes STRING,
+            PRIMARY KEY (id)
+        )
+        """,
+    ),
+    (
+        "RiddorIncident",
+        """
+        CREATE NODE TABLE IF NOT EXISTS RiddorIncident (
+            id STRING,
+            site_id STRING,
+            severity STRING,
+            reportable_under STRING,
+            occurred_at TIMESTAMP,
+            reported_at TIMESTAMP,
+            root_cause STRING,
+            status STRING,
+            source_workflows STRING[],
+            attributes STRING,
+            PRIMARY KEY (id)
+        )
+        """,
+    ),
+    (
+        "SecurityIncident",
+        """
+        CREATE NODE TABLE IF NOT EXISTS SecurityIncident (
+            id STRING,
+            site_id STRING,
+            category STRING,
+            severity STRING,
+            occurred_at TIMESTAMP,
+            reported_at TIMESTAMP,
+            resolved_at TIMESTAMP,
+            status STRING,
+            source_workflows STRING[],
+            attributes STRING,
+            PRIMARY KEY (id)
+        )
+        """,
+    ),
 )
 
 _REL_TABLES: tuple[tuple[str, str], ...] = (
@@ -538,6 +689,20 @@ _REL_TABLES: tuple[tuple[str, str], ...] = (
     ("LESSON_SUPERSEDES", "CREATE REL TABLE IF NOT EXISTS LESSON_SUPERSEDES (FROM Lesson TO Lesson, recorded_at TIMESTAMP)"),
     ("EXPERIMENT_FOR_LESSON", "CREATE REL TABLE IF NOT EXISTS EXPERIMENT_FOR_LESSON (FROM Experiment TO Lesson, recorded_at TIMESTAMP)"),
     ("EXPERIMENT_USED_PERSONA", "CREATE REL TABLE IF NOT EXISTS EXPERIMENT_USED_PERSONA (FROM Experiment TO Person, arm STRING, recorded_at TIMESTAMP)"),
+    # ----- Mitie FM overlay: vertical-native relationships --------------
+    ("SITE_UNDER_CONTRACT", "CREATE REL TABLE IF NOT EXISTS SITE_UNDER_CONTRACT (FROM Site TO Brand, decided_at TIMESTAMP)"),
+    ("WORK_ORDER_AT", "CREATE REL TABLE IF NOT EXISTS WORK_ORDER_AT (FROM WorkOrder TO Site, decided_at TIMESTAMP)"),
+    ("WORK_ORDER_ON_ASSET", "CREATE REL TABLE IF NOT EXISTS WORK_ORDER_ON_ASSET (FROM WorkOrder TO Asset, decided_at TIMESTAMP)"),
+    ("PPM_AT", "CREATE REL TABLE IF NOT EXISTS PPM_AT (FROM PPM TO Site, decided_at TIMESTAMP)"),
+    ("PPM_ON_ASSET", "CREATE REL TABLE IF NOT EXISTS PPM_ON_ASSET (FROM PPM TO Asset, decided_at TIMESTAMP)"),
+    ("HELPDESK_AT", "CREATE REL TABLE IF NOT EXISTS HELPDESK_AT (FROM HelpdeskTicket TO Site, decided_at TIMESTAMP)"),
+    ("HELPDESK_TRIGGERED_WORK_ORDER", "CREATE REL TABLE IF NOT EXISTS HELPDESK_TRIGGERED_WORK_ORDER (FROM HelpdeskTicket TO WorkOrder, decided_at TIMESTAMP)"),
+    ("PERMIT_FOR_WORK_ORDER", "CREATE REL TABLE IF NOT EXISTS PERMIT_FOR_WORK_ORDER (FROM PermitToWork TO WorkOrder, decided_at TIMESTAMP)"),
+    ("PERMIT_AT", "CREATE REL TABLE IF NOT EXISTS PERMIT_AT (FROM PermitToWork TO Site, decided_at TIMESTAMP)"),
+    ("CERTIFIES_ASSET", "CREATE REL TABLE IF NOT EXISTS CERTIFIES_ASSET (FROM Certification TO Asset, decided_at TIMESTAMP)"),
+    ("CERTIFIES_PERSON", "CREATE REL TABLE IF NOT EXISTS CERTIFIES_PERSON (FROM Certification TO Person, decided_at TIMESTAMP)"),
+    ("RIDDOR_AT", "CREATE REL TABLE IF NOT EXISTS RIDDOR_AT (FROM RiddorIncident TO Site, decided_at TIMESTAMP)"),
+    ("SECURITY_AT", "CREATE REL TABLE IF NOT EXISTS SECURITY_AT (FROM SecurityIncident TO Site, decided_at TIMESTAMP)"),
 )
 
 # Decision target kind → rel-table name. Keys must match :data:`_VALID_KINDS`
