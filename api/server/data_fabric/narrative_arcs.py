@@ -144,3 +144,90 @@ def by_role(role: str) -> tuple[PersonaArc, ...]:
 def by_function(function: str) -> tuple[PersonaArc, ...]:
     """Return all arcs whose corporate function matches ``function``."""
     return tuple(a for a in ARCS if a.function == function)
+
+
+# ── Strategic themes — Mitie org-brief overlay ────────────────────
+# Cosmic-lens narrative arcs at the *portfolio* level, one row per
+# `brief.strategic_themes[]`. These sit alongside :data:ARCS (which
+# are named-individual arcs) so demo hosts can zoom out to the CEO's
+# multi-year story after zooming in on a persona.
+
+
+@dataclass(frozen=True)
+class StrategicTheme:
+    """One multi-year portfolio-level narrative from the org-brief."""
+
+    id: str
+    headline: str
+    summary: str
+    function_focus: tuple[str, ...]
+    timeline_hint: str
+
+
+STRATEGIC_THEMES: tuple[StrategicTheme, ...] = (
+    StrategicTheme(
+        id="facilities-transformation-plan",
+        headline="Facilities-transformation plan lands the tech dividend",
+        summary=(
+            "Three-year FY26–FY28 programme to rebase the operating model on "
+            "the group's own AI/tech stack: IFM-first bidding, unified "
+            "helpdesk-to-work-order flow, and productised sustainability."
+        ),
+        function_focus=("strategy", "tech", "commercial", "service-delivery"),
+        timeline_hint="FY26–FY28",
+    ),
+    StrategicTheme(
+        id="plan-zero-sustainability",
+        headline="Plan Zero underwrites the enterprise sales pitch",
+        summary=(
+            "Net-zero-by-2025-for-own-emissions and net-zero-by-2035-for-value-"
+            "chain, backed by SBTi and Salesforce Net Zero Cloud. Frontline "
+            "for public-sector and blue-chip bids where SECR/CSRD credentials "
+            "gate the shortlist."
+        ),
+        function_focus=("sustainability", "commercial", "service-delivery"),
+        timeline_hint="FY24 baseline → FY35 value-chain",
+    ),
+    StrategicTheme(
+        id="proprietary-ai-tech-stack",
+        headline="Proprietary AI stack ('the AI family') as competitive moat",
+        summary=(
+            "Home-grown assistants (Aria for helpdesk, Ella for engineering, "
+            "Percy for planning) layered on Azure OpenAI + Fabric. Sold as a "
+            "differentiator that lifts NPS and depresses agent cost per "
+            "contract."
+        ),
+        function_focus=("tech", "service-delivery", "commercial"),
+        timeline_hint="FY24 pilots → FY26 scaled",
+    ),
+    StrategicTheme(
+        id="marlowe-and-inorganic-growth",
+        headline="Marlowe FRA integration and bolt-on M&A cadence",
+        summary=(
+            "Absorb Marlowe's fire-risk-assessment book, replicate on next "
+            "compliance-tech targets. Buy-and-build to broaden compliance-as-"
+            "a-service revenue and defend margin against pure-IFM peers."
+        ),
+        function_focus=("commercial", "finance", "strategy", "sheq"),
+        timeline_hint="FY25 close → FY27 synergies",
+    ),
+    StrategicTheme(
+        id="public-sector-contract-cadence",
+        headline="Public-sector re-tender cadence drives the P&L",
+        summary=(
+            "Home Office IRC, MoJ custody, GPA workplace services, Sellafield "
+            "and AWE all recompete inside the plan window. Bid win-rate + "
+            "mobilisation performance is the single biggest FY26–FY28 lever."
+        ),
+        function_focus=("commercial", "bid-and-mobilise", "service-delivery"),
+        timeline_hint="FY26–FY28 recompetes",
+    ),
+)
+
+
+def strategic_theme(theme_id: str) -> StrategicTheme | None:
+    """Return the :class:StrategicTheme with the given id, or `None`."""
+    for theme in STRATEGIC_THEMES:
+        if theme.id == theme_id:
+            return theme
+    return None

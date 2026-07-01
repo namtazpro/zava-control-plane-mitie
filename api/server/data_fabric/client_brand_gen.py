@@ -1,16 +1,17 @@
-"""Client + Brand generator — 6 holding clients with ~10 brands between
-them, drawn from hand-curated holding-name and brand-name pools.
+"""Contract + Site generator — Mitie IFM overlay.
 
-Per plan/feature-enterprise-pitch-readiness-1.md task pitch-b4.
+Sourced from the `facilities-management` industry primer + Mitie org-brief.
+Classes retain their original `GeneratedClient` / `GeneratedBrand` names so
+callers in `pack.py` are unchanged; semantically they now represent an FM
+**Contract** (with a client) and the **Site** clusters delivered under it.
 
 Distribution (deterministic for a given seed):
-  * 6 clients: 2 enterprise, 3 mid-market, 1 smb
-  * brands per client: 2 (each enterprise), 1–2 (each mid-market), 1 (smb)
-    ⇒ ~10 brands total
-  * annual budget by tier:
-      enterprise   £5–20M
-      mid-market   £1–5M
-      smb          £100k–500k
+  * 6 contracts: 2 enterprise, 3 mid-market, 1 smb
+  * sites per contract: 2 (enterprise), 1–2 (mid-market), 1 (smb) ⇒ ~10 sites total
+  * annual contract value (ACV) by tier:
+      enterprise   £5–20M   (blue-chip / defence / CNI IFM contracts)
+      mid-market   £1–5M    (NHS trusts, local authorities, mid-corporate)
+      smb          £100k–500k (single-site cleaning or M&E)
 """
 from __future__ import annotations
 
@@ -27,44 +28,51 @@ __all__ = [
 
 # --- Hand-curated pools -------------------------------------------------------
 
-# Plausible-looking fictional holding-company names. Order is fixed so the
-# deterministic shuffle in generate_clients_and_brands stays stable.
+# Real Mitie customers surfaced in the FY23–FY26 news cadence, plus plausible
+# fillers. Order is fixed so the deterministic shuffle in
+# generate_clients_and_brands stays stable.
 _CLIENT_NAME_POOL: tuple[str, ...] = (
-    "Globex Corporation",
-    "Acme Holdings",
-    "Initech Group",
-    "Northwind Traders",
-    "Umbrella Worldwide",
-    "Stark Industries",
-    "Wayne Enterprises",
-    "Wonka Industries",
-    "Soylent Group",
-    "Tyrell Holdings",
-    "Cyberdyne Systems",
-    "Hooli Inc",
-    "Pied Piper Holdings",
-    "Massive Dynamic",
-    "Vandelay Industries",
+    "Network Rail",
+    "Home Office",
+    "Sellafield Ltd",
+    "Government Property Agency",
+    "AstraZeneca Macclesfield",
+    "Kingston and Richmond NHS FT",
+    "North Cumbria Integrated Care NHS FT",
+    "AWE Nuclear Security Technologies",
+    "Birmingham Airport",
+    "Staffordshire County Council",
+    "Ministry of Defence",
+    "Department for Work and Pensions",
+    "Lloyds Banking Group",
+    "National Grid",
+    "Diageo",
 )
 
-# Brand-name pool: each brand can be assigned to any tier/industry. We sample
-# without replacement so brand names stay unique within a single run.
+# Site pool: each site cluster represents a category of buildings under a
+# contract (an HQ campus, a portfolio of regional offices, a data centre, etc.).
+# Sampled without replacement so cluster names stay unique within a run.
 _BRAND_NAME_POOL: tuple[str, ...] = (
-    "Aurora", "Beacon", "Cascade", "Drift", "Ember",
-    "Flint", "Glide", "Halcyon", "Iris", "Junction",
-    "Keystone", "Lumen", "Meridian", "Nimbus", "Onyx",
-    "Pulse", "Quartz", "Reverie", "Solace", "Tide",
-    "Umbra", "Vertex", "Willow", "Xenon", "Yonder",
-    "Zephyr", "Atlas", "Brio", "Citrine", "Daze",
+    "Corporate HQ", "Regional Office Portfolio", "Data Centre Estate",
+    "Manufacturing Site", "R&D Campus", "Distribution Centre",
+    "Hospital Wing", "Outpatient Estate", "Detention Centre",
+    "Airport Terminal", "Rail Depot", "Nuclear Licensed Site",
+    "Defence Estate", "Retail Store Portfolio", "School Campus",
+    "University Halls", "Museum Estate", "Sports Venue",
+    "BESS Grid Connection", "Solar Farm", "Wind O&M Yard",
+    "Refrigeration Estate", "Fire & Security Portfolio", "Water Network",
+    "Custody Suite", "Front-of-House Portfolio", "Catering Contract",
+    "Cleaning Contract", "Landscape Contract", "Waste Contract",
 )
 
 _INDUSTRIES: tuple[str, ...] = (
-    "fmcg", "pharma", "fintech", "auto", "retail", "tech",
+    "central-government", "nhs", "defence", "cni",
+    "blue-chip-enterprise", "local-authority", "transport", "education",
 )
 
-_REGIONS: tuple[str, ...] = ("EMEA", "AMER", "APAC", "LATAM")
+_REGIONS: tuple[str, ...] = ("UK", "IE", "ES", "DK", "NO")
 
-_MARKET_SEGMENTS: tuple[str, ...] = ("mass", "premium", "niche")
+_MARKET_SEGMENTS: tuple[str, ...] = ("ifm", "hard-services", "soft-services", "compliance")
 
 # Tier composition is exact (totals exactly 6).
 _TIER_COMPOSITION: tuple[tuple[str, int], ...] = (

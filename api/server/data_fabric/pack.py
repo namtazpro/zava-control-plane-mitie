@@ -65,14 +65,15 @@ _REGION_PLACES: dict[str, tuple[str, str, str]] = {
 
 # Per-subsidiary metadata for the e3 first-class Subsidiary nodes.
 # Each entry: (id, display_name, country, headcount). The "ORG-mitie-group"
-# id stays as a plain Organisation (kind="holding"); the other 4 are
+# id stays as a plain Organisation (kind="holding"); the other 5 are
 # materialised as Subsidiary nodes and PART_OF →ORG-mitie-group.
 _SUBSIDIARY_META: tuple[tuple[str, str, str, int], ...] = (
-    ("ORG-mitie-creative",   "Mitie Creative",   "UK", 20),
-    ("ORG-mitie-media",      "Mitie Media",      "US", 20),
-    ("ORG-mitie-production", "Mitie Production", "DE", 20),
-    ("ORG-mitie-data",       "Mitie Data",       "UK", 20),
-    ("ORG-mitie-group",      "Mitie Group",      "UK", 20),
+    ("ORG-mitie-main",              "Mitie Limited",                          "GB", 20),
+    ("ORG-mitie-cleaning",          "Mitie Cleaning & Environmental Services", "GB", 20),
+    ("ORG-mitie-fm",                "Mitie FM Limited",                       "GB", 20),
+    ("ORG-mitie-care-custody",      "Mitie Care and Custody",                 "GB", 20),
+    ("ORG-mitie-aviation-security", "Mitie Aviation Security",                "GB", 20),
+    ("ORG-mitie-group",             "Mitie Group plc",                        "GB", 20),
 )
 _HOLDING_ID = "ORG-mitie-group"
 

@@ -18,12 +18,14 @@ from faker import Faker
 
 from api.shared.functions import FUNCTIONS, PersonaTree
 
-# 5 named subsidiaries — distribution target is ~even across these.
+# Mitie subsidiaries — top 5 by materiality from the org-brief, plus the
+# holding vehicle. Distribution target is ~even across these.
 SUBSIDIARIES: tuple[str, ...] = (
-    "ORG-mitie-creative",
-    "ORG-mitie-media",
-    "ORG-mitie-production",
-    "ORG-mitie-data",
+    "ORG-mitie-main",
+    "ORG-mitie-cleaning",
+    "ORG-mitie-fm",
+    "ORG-mitie-care-custody",
+    "ORG-mitie-aviation-security",
     "ORG-mitie-group",
 )
 

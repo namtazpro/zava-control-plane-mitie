@@ -28,33 +28,45 @@ class CadencedRitual:
 
 CADENCED_RITUALS: tuple[CadencedRitual, ...] = (
     CadencedRitual(
-        "weekly-pitch-review",
-        "weekly-pitch-review",
-        "0 9 * * 1",
-        "Monday 09:00 — pitch board reviews active opportunities",
+        "soc-shift-handover",
+        "soc-shift-handover",
+        "0 6 * * *",
+        "06:00 daily — Security Operations Centre shift handover",
     ),
     CadencedRitual(
-        "monthly-client-pnl",
-        "monthly-client-pnl",
-        "0 9 1 * *",
-        "1st of month 09:00 — client P&L close",
+        "weekly-safety-walk",
+        "hs-safety-walk",
+        "0 8 * * 1",
+        "Monday 08:00 — SHEQ weekly safety walk on nominated site",
     ),
     CadencedRitual(
-        "quarterly-creative-awards",
-        "quarterly-creative-awards",
-        "0 9 1 1,4,7,10 *",
-        "1st of quarter 09:00 — creative awards review",
-    ),
-    CadencedRitual(
-        "annual-budget-setting",
-        "annual-budget-setting",
-        "0 9 1 11 *",
-        "1 Nov 09:00 — annual budget cycle starts",
-    ),
-    CadencedRitual(
-        "new-business-pipeline-scrub",
-        "new-business-pipeline-scrub",
+        "weekly-bid-cab",
+        "bid-go-no-go",
         "0 14 * * 5",
-        "Friday 14:00 — pipeline scrub",
+        "Friday 14:00 — bid change-approval board and pipeline scrub",
+    ),
+    CadencedRitual(
+        "monthly-riddor-review",
+        "riddor-incident-report",
+        "0 9 1 * *",
+        "1st of month 09:00 — group RIDDOR incident review",
+    ),
+    CadencedRitual(
+        "quarterly-qbr",
+        "client-qbr",
+        "0 9 1 1,4,7,10 *",
+        "1st of quarter 09:00 — client quarterly business reviews",
+    ),
+    CadencedRitual(
+        "annual-iso-audit",
+        "iso-audit-cycle",
+        "0 9 1 9 *",
+        "1 Sep 09:00 — annual ISO 9001/14001/45001/27001 audit cycle",
+    ),
+    CadencedRitual(
+        "annual-secr-disclosure",
+        "secr-csrd-tcfd-disclosure",
+        "0 9 1 7 *",
+        "1 Jul 09:00 — Plan Zero SECR / CSRD / TCFD annual disclosure",
     ),
 )
