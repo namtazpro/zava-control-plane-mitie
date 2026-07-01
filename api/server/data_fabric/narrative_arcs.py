@@ -42,22 +42,24 @@ ARCS: tuple[PersonaArc, ...] = (
         name="Aisha Khan",
         role="finance_bp",
         photo_url="/assets/personae/aisha.png",
-        one_liner="Finance BP, over-promoted into a regional role",
+        one_liner="Finance BP embedded in Care & Custody, watching mobilisation burn",
         arc=(
-            "After two strong cycles she is one bad quarter from a downgrade. "
-            "Watch for risk-averse calls on borderline expense and vendor gates."
+            "Home Office IRC mobilisation is 6 weeks in with agency-hours "
+            "tracking ahead of plan. She flags every sub-vendor call-off and "
+            "pushes back on scope creep before it hits the P&L."
         ),
         function="finance",
     ),
     PersonaArc(
         employee_id="PERSON-EMP-0011",
-        name="Marcus Holt",
+        name="Simon Kirkhope",
         role="cfo",
-        photo_url="/assets/personae/marcus.png",
-        one_liner="New CFO mid-restructure, aggressive on cost",
+        photo_url="/assets/personae/simon.png",
+        one_liner="CFO, ex-Compass Group, running the FY26–FY28 tech-dividend plan",
         arc=(
-            "Six weeks in, mandate to cut 12% from run-rate. "
-            "Pushes thresholds down and escalates anything that smells like sprawl."
+            "Two years in, mandate to convert the AI stack into a 40bps "
+            "margin lift. Pushes ROIC on every bolt-on and personally chairs "
+            "the quarterly bid pipeline scrub."
         ),
         function="finance",
     ),
@@ -66,22 +68,24 @@ ARCS: tuple[PersonaArc, ...] = (
         name="Priya Raman",
         role="ap_clerk",
         photo_url="/assets/personae/priya.png",
-        one_liner="Senior AP clerk, the team's institutional memory",
+        one_liner="AP clerk in shared services, the team's Coupa memory",
         arc=(
-            "Has seen every vendor trick. Slow but almost never wrong. "
-            "Her reject rate spikes whenever a new category manager onboards."
+            "Has watched every sub-vendor trick in the book — duplicate PO "
+            "splits, retention withholds, MSA reset attempts. Her reject rate "
+            "spikes whenever a new mobilisation lead onboards."
         ),
         function="finance",
     ),
     PersonaArc(
         employee_id="PERSON-EMP-0037",
-        name="Daniel Owusu",
+        name="Rachael Wilkinson",
         role="controller",
-        photo_url="/assets/personae/daniel.png",
-        one_liner="Group controller, audit-anxious, conservative",
+        photo_url="/assets/personae/rachael.png",
+        one_liner="Group financial controller, IFRS-16 and SECR closer",
         arc=(
-            "PCAOB inspection landed last quarter. Treats every override as a "
-            "future audit finding and asks for a paper trail before signing."
+            "FRC review landed last quarter. Treats every contract-modification "
+            "override as a future audit finding and demands the Plan Zero "
+            "emissions delta before signing any Marlowe bolt-on close."
         ),
         function="finance",
     ),
@@ -90,10 +94,11 @@ ARCS: tuple[PersonaArc, ...] = (
         name="Lena Brandt",
         role="hr_bp",
         photo_url="/assets/personae/lena.png",
-        one_liner="HR BP for commercial, juggling two reorgs at once",
+        one_liner="HR BP for Technical Services, juggling GPA + Sellafield ramp",
         arc=(
-            "Backlog of 14 open reqs and a redeployment shortlist. "
-            "Decisions skew toward speed; she'll wave through borderline hires."
+            "Backlog of 40 open engineer reqs and a shrinking SIA-licensed "
+            "security pool. Decisions skew toward speed; she'll wave through "
+            "borderline vetting queries so mobilisation doesn't slip."
         ),
         function="hr",
     ),
@@ -102,34 +107,37 @@ ARCS: tuple[PersonaArc, ...] = (
         name="Sven Eriksen",
         role="recruiter",
         photo_url="/assets/personae/sven.png",
-        one_liner="Senior recruiter, quota-led, optimistic on candidate fit",
+        one_liner="Senior recruiter for frontline engineers, quota-led",
         arc=(
-            "Compensation tied to time-to-hire. Pushes interview loops to close "
-            "fast — pairs well with Lena, friction with the hiring managers."
+            "Compensation tied to time-to-hire on Gas Safe fitters and CSCS "
+            "electricians. Pushes vetting to close fast — pairs well with "
+            "Lena, friction with the SHEQ compliance leads."
         ),
         function="hr",
     ),
     PersonaArc(
         employee_id="PERSON-EMP-0081",
-        name="Naomi Carver",
+        name="Peter Dickinson",
         role="gc",
-        photo_url="/assets/personae/naomi.png",
-        one_liner="General counsel, new to the role, building the bench",
+        photo_url="/assets/personae/peter.png",
+        one_liner="Chief legal officer & company secretary, guarding public-sector redlines",
         arc=(
-            "Inherited a thin legal team. Risk-averse on contract redlines and "
-            "wants every privacy gate reviewed in person until DPO is hired."
+            "Ran the Marlowe carve-out. Cautious on Data Protection Impact "
+            "Assessments for AI-in-helpdesk pilots and will personally review "
+            "any change note affecting the Home Office IRC contract."
         ),
         function="legal",
     ),
     PersonaArc(
         employee_id="PERSON-EMP-0094",
-        name="Rafael Costa",
+        name="Andrew Peel",
         role="cpo",
-        photo_url="/assets/personae/rafael.png",
-        one_liner="Chief procurement officer, savings-driven, vendor-skeptic",
+        photo_url="/assets/personae/andrew.png",
+        one_liner="Chief procurement officer, sub-vendor consolidator, Plan-Zero-scope-3-conscious",
         arc=(
-            "Targeting 7% category savings this year. Slow-walks single-source "
-            "deals and asks for a competitive bid even on small renewals."
+            "Targeting 7% category savings while collapsing the sub-vendor "
+            "tail. Slow-walks single-source security awards and demands a "
+            "Scope 3 emissions delta on every renewal above £500k."
         ),
         function="procurement",
     ),
