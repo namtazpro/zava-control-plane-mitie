@@ -26,8 +26,8 @@ param azureOpenAiDeployment string = 'gpt-4.1'
 param azureOpenAiEmbedDeployment string = 'text-embedding-3-large'
 param azureOpenAiApiVersion string = '2024-10-21'
 param fleetManagerModel string = 'gpt-4.1'
-param simulatorRampDomains string = 'expense-claim'
-param personaAutoClose string = ''
+param simulatorRampDomains string = 'expense-claim,hiring,vendor-kyc,travel-preapproval,it-access-request'
+param personaAutoClose string = 'ALL'
 @allowed(['fake', 'azure'])
 param llmRuntime string = 'fake'
 
@@ -57,7 +57,7 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
     }
   }
   tags: {
-    'azd-service-name': 'zava'
+    'azd-service-name': 'mitie'
   }
   properties: {
     managedEnvironmentId: environmentId
@@ -142,6 +142,10 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
               mountPath: '/data'
             }
           ] : []
+          // Probes tuned for the FastAPI+Functions co-tenant: the process
+          // occasionally stalls the event loop under ramp load, so we widen
+          // timeouts and failure thresholds to avoid recycling the replica
+          // (which wipes in-memory workflow state).
           probes: [
             {
               type: 'Liveness'
@@ -150,10 +154,10 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
                 port: 80
                 scheme: 'HTTP'
               }
-              initialDelaySeconds: 30
-              periodSeconds: 30
-              timeoutSeconds: 5
-              failureThreshold: 3
+              initialDelaySeconds: 60
+              periodSeconds: 60
+              timeoutSeconds: 30
+              failureThreshold: 6
             }
             {
               type: 'Readiness'
@@ -162,10 +166,10 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
                 port: 80
                 scheme: 'HTTP'
               }
-              initialDelaySeconds: 10
-              periodSeconds: 10
-              timeoutSeconds: 5
-              failureThreshold: 3
+              initialDelaySeconds: 30
+              periodSeconds: 30
+              timeoutSeconds: 15
+              failureThreshold: 6
             }
             {
               type: 'Startup'
@@ -174,10 +178,10 @@ resource app 'Microsoft.App/containerApps@2024-03-01' = {
                 port: 80
                 scheme: 'HTTP'
               }
-              initialDelaySeconds: 10
-              periodSeconds: 5
-              timeoutSeconds: 5
-              failureThreshold: 30
+              initialDelaySeconds: 30
+              periodSeconds: 10
+              timeoutSeconds: 15
+              failureThreshold: 60
             }
           ]
         }

@@ -53,8 +53,7 @@ WORKDIR /app
 
 # Cache deps layer (pyproject + lockfile only — fastest rebuilds)
 COPY pyproject.toml uv.lock* ./
-RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-install-project --no-dev
+RUN uv sync --frozen --no-install-project --no-dev
 
 # Now copy app source + install project (kept lean — no SPAs here)
 COPY api ./api
@@ -66,8 +65,7 @@ COPY scripts ./scripts
 # in deploy/entrypoint.sh). Without these, the host reports "No job functions
 # found" and every workflow spawn returns 404.
 COPY function_app.py host.json ./
-RUN --mount=type=cache,target=/root/.cache/uv \
-    uv sync --frozen --no-dev
+RUN uv sync --frozen --no-dev
 
 
 ############################

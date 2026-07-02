@@ -50,10 +50,10 @@ param azureOpenAiApiVersion string = '2024-10-21'
 param fleetManagerModel string = 'gpt-4.1'
 
 @description('Optional override: comma-separated simulator ramp domains (Profile 1 vs 2)')
-param simulatorRampDomains string = 'expense-claim'
+param simulatorRampDomains string = 'expense-claim,hiring,vendor-kyc,travel-preapproval,it-access-request'
 
 @description('Optional override: comma-separated PERSONA_AUTO_CLOSE roles (Profile 2 demo experience)')
-param personaAutoClose string = ''
+param personaAutoClose string = 'ALL'
 
 @description('LLM runtime: "fake" (template responses, no LLM calls) or "azure"')
 @allowed(['fake', 'azure'])
